@@ -1,9 +1,11 @@
 #!/bin/sh
-# Baut mupen64plus (core, ui-console, audio-sdl, input-sdl, rsp-hle) und GLideN64
+# Baut mupen64plus (core, ui-console, audio-sdl, input-sdl, rsp-hle), Rice und GLideN64
 # fuer 32-bit PowerPC Linux ohne AltiVec.
 #
 #  Cross (im Container):  ./build-ppc32.sh [core|rsp-hle|audio-sdl|input-sdl|ui-console|video-rice|gliden64]
-#  Nativ auf PPC-Linux:   NATIVE=1 ./build-ppc32.sh
+#  Nativ auf PPC-Linux:   NATIVE=1 ./build-ppc32.sh        (Ergebnis in ./install/usr/local)
+#                         NATIVE=1 PREFIX=/usr OUT=/ ./build-ppc32.sh   (direkt ins System, als root)
+#  Optionen: PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec"  JOBS=4  OUT=<dir>  PREFIX=<prefix>
 set -e
 TOP=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$TOP/install}
@@ -12,15 +14,25 @@ if [ -z "$NATIVE" ]; then
   . "$TOP/docker/ppc32-env.sh"
   SYSFLAGS="--sysroot=$SYSROOT"
   CMAKE_TC="-DCMAKE_TOOLCHAIN_FILE=$TOP/docker/cross-ppc32.cmake"
+  BUILD_DIR=build-ppc32
+  HOST=ppc
+  STRIPFLAG="-s\\ --strip-program=${CROSS_COMPILE}strip"
 else
+  # Nativer Build auf der PPC-Maschine (z. B. Void Linux PPC, Debian ports)
   export CROSS_COMPILE=
-  export PPC_CPU_FLAGS=${PPC_CPU_FLAGS:--mcpu=powerpc -mno-altivec -mabi=no-altivec}
+  export PPC_CPU_FLAGS="${PPC_CPU_FLAGS--mcpu=powerpc -mno-altivec -mabi=no-altivec}"
   SYSFLAGS=
-  CMAKE_TC="-DCMAKE_C_FLAGS=$PPC_CPU_FLAGS -fsigned-char -DCMAKE_CXX_FLAGS=$PPC_CPU_FLAGS -fsigned-char"
+  # CMake liest die Flags beim ersten Konfigurieren aus der Umgebung
+  export CFLAGS="${CFLAGS:-} $PPC_CPU_FLAGS -fsigned-char"
+  export CXXFLAGS="${CXXFLAGS:-} $PPC_CPU_FLAGS -fsigned-char"
+  CMAKE_TC=
+  BUILD_DIR=build-native
+  HOST=${HOST_CPU:-$(uname -m)}
+  STRIPFLAG=-s   # auch fuer BusyBox-install (kein --strip-program)
 fi
-MAKEARGS="HOST_CPU=ppc CROSS_COMPILE=$CROSS_COMPILE PREFIX=/usr/local DESTDIR=$OUT \
-  TARGET_ARCH=$(echo $PPC_CPU_FLAGS $SYSFLAGS | sed 's/ /\\ /g') V=1 -j$JOBS \
-  INSTALL_STRIP_FLAG=-s\ --strip-program=${CROSS_COMPILE}strip"
+MAKEARGS="HOST_CPU=$HOST CROSS_COMPILE=$CROSS_COMPILE PREFIX=${PREFIX:-/usr/local} DESTDIR=$OUT \
+  TARGET_ARCH=$(echo $PPC_CPU_FLAGS $SYSFLAGS | sed 's/ /\\ /g') V=1 -j$JOBS VULKAN=${VULKAN:-0} \
+  INSTALL_STRIP_FLAG=$STRIPFLAG"
 APIDIR=$TOP/mupen64plus-core/src/api
 only=${1:-all}
 for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
@@ -35,12 +47,13 @@ for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
 done
 if [ "$only" = all ] || [ "$only" = gliden64 ]; then
   echo "===== GLideN64 ====="
-  B=$TOP/GLideN64/build-ppc32
+  B=$TOP/GLideN64/$BUILD_DIR
   cmake -S "$TOP/GLideN64/src" -B "$B" $CMAKE_TC -DCMAKE_BUILD_TYPE=Release \
         -DMUPENPLUSAPI=ON -DUSE_SYSTEM_LIBS=ON -DNO_OSD=OFF
   cmake --build "$B" -j"$JOBS"
-  mkdir -p "$OUT/usr/local/lib/mupen64plus"
-  cp "$B"/plugin/Release/mupen64plus-video-GLideN64.so "$OUT/usr/local/lib/mupen64plus/"
-  cp "$TOP/GLideN64/ini/GLideN64.custom.ini" "$OUT/usr/local/share/mupen64plus/" 2>/dev/null || true
+  P=${PREFIX:-/usr/local}
+  mkdir -p "$OUT$P/lib/mupen64plus" "$OUT$P/share/mupen64plus"
+  cp "$B"/plugin/Release/mupen64plus-video-GLideN64.so "$OUT$P/lib/mupen64plus/"
+  cp "$TOP/GLideN64/ini/GLideN64.custom.ini" "$OUT$P/share/mupen64plus/"
 fi
 echo "Fertig. Ergebnis in $OUT"

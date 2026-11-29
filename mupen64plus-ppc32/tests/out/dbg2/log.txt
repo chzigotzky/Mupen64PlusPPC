@@ -1,0 +1,2 @@
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+qemu-ppc: QEMU: Terminated via GDBstub

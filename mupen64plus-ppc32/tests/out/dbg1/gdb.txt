@@ -1,0 +1,82 @@
+The target architecture is set to "powerpc:common".
+0x408349f0 in ?? () from /ppcroot/lib/ld.so.1
+[New Thread 9.24]
+
+Thread 1 received signal SIGTRAP, Trace/breakpoint trap.
+get_dirty (vaddr=vaddr@entry=872415232, flags=flags@entry=4294967295, r4300=<optimized out>) at ../../src/device/r4300/new_dynarec/new_dynarec.c:2649
+2649	    head=head->next;
+r0             0x4211c3a8          1108460456
+r1             0x407fe260          1082122848
+r2             0x4080a7a0          1082173344
+r3             0x34000000          872415232
+r4             0xffffffff          4294967295
+r5             0x2                 2
+r6             0x2                 2
+r7             0x42173000          1108815872
+r8             0x459fde50          1168105040
+r9             0xa40007ec          2751465452
+r10            0x2000              8192
+r11            0x0                 0
+r12            0x88002288          2281710216
+r13            0x41fff4            4325364
+r14            0xfffffc18          4294966296
+r15            0x0                 0
+r16            0xaaa               2730
+r17            0x0                 0
+r18            0x0                 0
+r19            0x0                 0
+r20            0x0                 0
+r21            0x0                 0
+r22            0x62000000          1644167168
+r23            0x4268c4bc          1114162364
+r24            0x4553de50          1163124304
+r25            0x800               2048
+r26            0x34000             212992
+r27            0x800               2048
+r28            0xffffffff          4294967295
+r29            0x34000000          872415232
+r30            0x42177718          1108834072
+r31            0xac6130            11297072
+pc             0x420e7fbc          0x420e7fbc <get_dirty+192>
+msr            0x6940              26944
+cr             0x48002288          1207968392
+lr             0x420e7f0c          0x420e7f0c <get_dirty+16>
+ctr            0x0                 0
+xer            0x0                 0
+fpscr          0x82008000          -2113896448
+   0x420e7f8c <get_dirty+144>:	slwi    r10,r27,2
+   0x420e7f90 <get_dirty+148>:	addis   r9,r24,69
+   0x420e7f94 <get_dirty+152>:	add     r9,r9,r10
+   0x420e7f98 <get_dirty+156>:	lwz     r31,20496(r9)
+   0x420e7f9c <get_dirty+160>:	cmpwi   r31,0
+   0x420e7fa0 <get_dirty+164>:	beq     0x420e80a4 <get_dirty+424>
+   0x420e7fa4 <get_dirty+168>:	lwz     r9,-32752(r30)
+   0x420e7fa8 <get_dirty+172>:	stw     r22,8(r1)
+   0x420e7fac <get_dirty+176>:	lis     r22,25088
+   0x420e7fb0 <get_dirty+180>:	stw     r23,12(r1)
+   0x420e7fb4 <get_dirty+184>:	lwz     r23,0(r9)
+   0x420e7fb8 <get_dirty+188>:	b       0x420e7fc8 <get_dirty+204>
+=> 0x420e7fbc <get_dirty+192>:	lwz     r31,12(r31)
+   0x420e7fc0 <get_dirty+196>:	cmpwi   r31,0
+   0x420e7fc4 <get_dirty+200>:	beq     0x420e80f4 <get_dirty+504>
+   0x420e7fc8 <get_dirty+204>:	lwz     r9,16(r31)
+   0x420e7fcc <get_dirty+208>:	cmpw    r29,r9
+   0x420e7fd0 <get_dirty+212>:	bne     0x420e7fbc <get_dirty+192>
+   0x420e7fd4 <get_dirty+216>:	lwz     r9,20(r31)
+   0x420e7fd8 <get_dirty+220>:	and.    r9,r28,r9
+   0x420e7fdc <get_dirty+224>:	bne     0x420e7fbc <get_dirty+192>
+   0x420e7fe0 <get_dirty+228>:	lwz     r9,0(r31)
+   0x420e7fe4 <get_dirty+232>:	subf    r9,r23,r9
+   0x420e7fe8 <get_dirty+236>:	slwi    r9,r9,7
+#0  get_dirty (vaddr=vaddr@entry=872415232, flags=flags@entry=4294967295, r4300=<optimized out>) at ../../src/device/r4300/new_dynarec/new_dynarec.c:2649
+#1  0x4211c3a8 in get_addr (vaddr=872415232) at ../../src/device/r4300/new_dynarec/new_dynarec.c:2802
+#2  0x44672230 in g_dev () from /src/mupen64plus-core/projects/unix/libmupen64plus-dynarec.so.2.0.0
+#3  0x4211c330 in new_dyna_start () at ../../src/device/r4300/new_dynarec/ppc/assem_ppc.c:2616
+#4  0x420c88fc in run_r4300 (r4300=0x42173000 <g_dev>, r4300@entry=0x0) at ../../src/device/r4300/r4300_core.c:158
+#5  0x42099460 in run_device (dev=dev@entry=0x0) at ../../src/device/device.c:264
+#6  0x420d0a54 in main_run () at ../../src/main/main.c:1980
+#7  0x4208fb94 in CoreDoCommand (Command=<optimized out>, ParamInt=0, ParamPtr=<optimized out>) at ../../src/api/frontend.c:273
+0xac6130:	0x4267be84	0x4267be90	0x00acafa0	0x00a93a20
+0xac6140:	0xa40007ec	0x00000000	0xa4000778	0x000003f4
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 9) killed]

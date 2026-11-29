@@ -234,6 +234,40 @@ index 4e5d1c0..8a66eec 100644
  };
  
  // GBI commands
+diff --git a/src/GLideNHQ/CMakeLists.txt b/src/GLideNHQ/CMakeLists.txt
+index 46c524f..eb61717 100644
+--- a/src/GLideNHQ/CMakeLists.txt
++++ b/src/GLideNHQ/CMakeLists.txt
+@@ -97,7 +97,13 @@ if( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
+   if(MINGW OR BCMHOST OR APPLE OR USE_SYSTEM_LIBS)
+     FIND_PACKAGE( ZLIB REQUIRED )
+     FIND_PACKAGE( PNG REQUIRED )
+-    FIND_PACKAGE( zstd REQUIRED )
++    # zstdConfig.cmake is missing on some distributions (Alpine, possibly Void):
++    # fall back to the plain library, GLideNHQ links against "zstd" anyway
++    FIND_PACKAGE( zstd QUIET )
++    if(NOT zstd_FOUND)
++      find_library(ZSTD_LIBRARY NAMES zstd REQUIRED)
++      find_path(ZSTD_INCLUDE_DIR zstd.h REQUIRED)
++    endif()
+     target_link_libraries(GLideNHQd
+       ${PNG_LIBRARIES}
+       ${ZLIB_LIBRARIES}
+@@ -139,7 +145,13 @@ else( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
+   elseif(BCMHOST OR MINGW OR APPLE OR USE_SYSTEM_LIBS)
+     FIND_PACKAGE( ZLIB REQUIRED )
+     FIND_PACKAGE( PNG REQUIRED )
+-    FIND_PACKAGE( zstd REQUIRED )
++    # zstdConfig.cmake is missing on some distributions (Alpine, possibly Void):
++    # fall back to the plain library, GLideNHQ links against "zstd" anyway
++    FIND_PACKAGE( zstd QUIET )
++    if(NOT zstd_FOUND)
++      find_library(ZSTD_LIBRARY NAMES zstd REQUIRED)
++      find_path(ZSTD_INCLUDE_DIR zstd.h REQUIRED)
++    endif()
+     target_link_libraries(GLideNHQ
+       ${PNG_LIBRARIES}
+       ${ZLIB_LIBRARIES}
 diff --git a/src/Graphics/ColorBufferReader.cpp b/src/Graphics/ColorBufferReader.cpp
 index d55cc6e..150f974 100644
 --- a/src/Graphics/ColorBufferReader.cpp

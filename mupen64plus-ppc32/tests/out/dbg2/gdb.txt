@@ -1,0 +1,113 @@
+The target architecture is set to "powerpc:common".
+0x408349f0 in ?? () from /ppcroot/lib/ld.so.1
+Function "generic_jump_to" not defined.
+Breakpoint 1 (generic_jump_to) pending.
+[New Thread 8.23]
+
+Thread 1 hit Breakpoint 1.1, generic_jump_to (r4300=r4300@entry=0x42173000 <g_dev>, address=address@entry=2147484032) at ../../src/device/r4300/r4300_core.c:428
+428	    switch(r4300->emumode)
+#0  generic_jump_to (r4300=r4300@entry=0x42173000 <g_dev>, address=address@entry=2147484032) at ../../src/device/r4300/r4300_core.c:428
+#1  0x420b7fb0 in exception_general (r4300=0x42173000 <g_dev>) at ../../src/device/r4300/cp0.c:317
+#2  0x420b8ffc in check_int_handler (opaque=<optimized out>) at ../../src/device/r4300/interrupt.c:416
+#3  0x420b9624 in call_interrupt_handler (cp0=0x44c744e4 <g_dev+45094116>, index=2) at ../../src/device/r4300/interrupt.c:532
+#4  gen_interrupt (r4300=r4300@entry=0x42173000 <g_dev>) at ../../src/device/r4300/interrupt.c:597
+#5  0x420aa4c8 in cached_interp_MTC0 () at ../../src/device/r4300/mips_instructions.def:1399
+#6  0x420e72cc in MTC0_new (copr=12, count=6, pcaddr=<optimized out>) at ../../src/device/r4300/new_dynarec/new_dynarec.c:2185
+#7  0x42687b60 in g_dev () from /src/mupen64plus-core/projects/unix/libmupen64plus-dynarec.so.2.0.0
+exception_general (r4300=0x42173000 <g_dev>) at ../../src/device/r4300/cp0.c:319
+319	    r4300->cp0.last_addr = *r4300_pc(r4300);
+0x420b8ffc in check_int_handler (opaque=<optimized out>) at ../../src/device/r4300/interrupt.c:417
+417	}
+call_interrupt_handler (cp0=<optimized out>, index=<optimized out>) at ../../src/device/r4300/interrupt.c:598
+598	            break;
+gen_interrupt (r4300=r4300@entry=0x42173000 <g_dev>) at ../../src/device/r4300/interrupt.c:666
+666	    if (!r4300->cp0.interrupt_unsafe_state)
+$1 = 0
+$2 = 0x800d1adc
+   0x420b9560 <gen_interrupt+516>:	mr      r3,r31
+   0x420b9564 <gen_interrupt+520>:	bl      0x420b7f20 <exception_general>
+=> 0x420b9568 <gen_interrupt+524>:	lwz     r9,5348(r29)
+   0x420b956c <gen_interrupt+528>:	cmpwi   r9,0
+   0x420b9570 <gen_interrupt+532>:	bne     0x420b94dc <gen_interrupt+384>
+   0x420b9574 <gen_interrupt+536>:	bl      0x420dd308 <savestates_get_job>
+   0x420b9578 <gen_interrupt+540>:	cmpwi   r3,2
+   0x420b957c <gen_interrupt+544>:	bne     0x420b94dc <gen_interrupt+384>
+   0x420b9580 <gen_interrupt+548>:	bl      0x420dd7d8 <savestates_save>
+   0x420b9584 <gen_interrupt+552>:	b       0x420b94dc <gen_interrupt+384>
+   0x420b9588 <gen_interrupt+556>:	mr      r3,r25
+   0x420b958c <gen_interrupt+560>:	bl      0x420b87e8 <remove_interrupt_event>
+r0             0x420b9624          1108055588
+r1             0x407fe1f0          1082122736
+r2             0x4080a7a0          1082173344
+r3             0x44874050          1149714512
+r4             0x80000180          2147484032
+r5             0x4                 4
+r6             0x4                 4
+r7             0x400               1024
+r8             0x2                 2
+r9             0x800d1adc          2148342492
+r10            0x2                 2
+r11            0x0                 0
+r12            0x42173098          1108816024
+r13            0x41fff4            4325364
+r14            0xfff3a0c0          4294156480
+r15            0x800cc3f8          2148320248
+r16            0x800cc3f8          2148320248
+r17            0x448744d4          1149715668
+r18            0xf18b4000          4052434944
+r19            0x800cc3f8          2148320248
+r20            0x400               1024
+r21            0xffffffff          4294967295
+r22            0xffffffff          4294967295
+r23            0x0                 0
+r24            0x0                 0
+r25            0x44c744e4          1153909988
+r26            0x44874190          1149714832
+r27            0x44c745f0          1153910256
+r28            0x44874048          1149714504
+r29            0x44c73000          1153904640
+r30            0x42176cb0          1108831408
+r31            0x42173000          1108815872
+pc             0x420b9568          0x420b9568 <gen_interrupt+524>
+msr            0x6940              26944
+cr             0x22002282          570434178
+lr             0x420b9624          0x420b9624 <gen_interrupt+712>
+ctr            0x420b8fd8          1108053976
+xer            0x0                 0
+fpscr          0xa6104100          -1508884224
+   0x420b9538 <gen_interrupt+476>:	b       0x420b9568 <gen_interrupt+524>
+   0x420b953c <gen_interrupt+480>:	stw     r9,0(r27)
+   0x420b9540 <gen_interrupt+484>:	li      r9,0
+   0x420b9544 <gen_interrupt+488>:	b       0x420b94cc <gen_interrupt+368>
+   0x420b9548 <gen_interrupt+492>:	lwz     r4,-32752(r30)
+   0x420b954c <gen_interrupt+496>:	li      r3,1
+   0x420b9550 <gen_interrupt+500>:	crclr   4*cr1+eq
+   0x420b9554 <gen_interrupt+504>:	bl      0x4208b384 <DebugMessage>
+   0x420b9558 <gen_interrupt+508>:	mr      r3,r25
+   0x420b955c <gen_interrupt+512>:	bl      0x420b87e8 <remove_interrupt_event>
+   0x420b9560 <gen_interrupt+516>:	mr      r3,r31
+   0x420b9564 <gen_interrupt+520>:	bl      0x420b7f20 <exception_general>
+=> 0x420b9568 <gen_interrupt+524>:	lwz     r9,5348(r29)
+   0x420b956c <gen_interrupt+528>:	cmpwi   r9,0
+   0x420b9570 <gen_interrupt+532>:	bne     0x420b94dc <gen_interrupt+384>
+   0x420b9574 <gen_interrupt+536>:	bl      0x420dd308 <savestates_get_job>
+   0x420b9578 <gen_interrupt+540>:	cmpwi   r3,2
+   0x420b957c <gen_interrupt+544>:	bne     0x420b94dc <gen_interrupt+384>
+   0x420b9580 <gen_interrupt+548>:	bl      0x420dd7d8 <savestates_save>
+   0x420b9584 <gen_interrupt+552>:	b       0x420b94dc <gen_interrupt+384>
+   0x420b9588 <gen_interrupt+556>:	mr      r3,r25
+   0x420b958c <gen_interrupt+560>:	bl      0x420b87e8 <remove_interrupt_event>
+   0x420b9590 <gen_interrupt+564>:	lwz     r9,5744(r29)
+   0x420b9594 <gen_interrupt+568>:	lwz     r3,5740(r29)
+#0  gen_interrupt (r4300=r4300@entry=0x42173000 <g_dev>) at ../../src/device/r4300/interrupt.c:666
+#1  0x420aa4c8 in cached_interp_MTC0 () at ../../src/device/r4300/mips_instructions.def:1399
+#2  0x420e72cc in MTC0_new (copr=12, count=6, pcaddr=<optimized out>) at ../../src/device/r4300/new_dynarec/new_dynarec.c:2185
+#3  0x42687b60 in g_dev () from /src/mupen64plus-core/projects/unix/libmupen64plus-dynarec.so.2.0.0
+#4  0x4211cfac in new_dyna_start () at ../../src/device/r4300/new_dynarec/ppc/assem_ppc.c:2616
+#5  0x420c899c in run_r4300 (r4300=0x42173000 <g_dev>, r4300@entry=0x800cc3f8) at ../../src/device/r4300/r4300_core.c:158
+#6  0x42099500 in run_device (dev=dev@entry=0x800cc3f8) at ../../src/device/device.c:264
+#7  0x420d0af4 in main_run () at ../../src/main/main.c:1980
+0x42173000 <g_dev>:	0x00000000	0x00000000	0x00000000	0x00000000
+0x42173010 <g_dev+16>:	0x00000000	0x00000000	0x00000000	0x00000000
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 8) killed]

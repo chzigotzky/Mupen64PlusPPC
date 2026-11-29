@@ -81,7 +81,10 @@ ifneq ("$(filter ppc macppc socppc powerpc,$(HOST_CPU))","")
   ARCH_DETECTED := 32BITS
   BIG_ENDIAN := 1
   PIC ?= 1
-  NO_ASM := 1
+  # NO_ASM also disables the dynarec paths of the core (generic_jump_to, ...)
+  ifneq ($(PPC_DYNAREC), 1)
+    NO_ASM := 1
+  endif
   $(warning Architecture "$(HOST_CPU)" not officially supported.)
 endif
 ifneq ("$(filter ppc64 powerpc64,$(HOST_CPU))","")
@@ -695,6 +698,13 @@ ifneq ($(NO_ASM), 1)
   endif
 endif
 
+# 32-bit PowerPC: experimental new_dynarec backend, opt-in with PPC_DYNAREC=1
+# (see src/device/r4300/new_dynarec/ppc/DESIGN.md)
+ifeq ($(CPU)$(ARCH_DETECTED)$(PPC_DYNAREC), PPC32BITS1)
+  DYNAREC = ppc
+  NEW_DYNAREC := 1
+endif
+
 ifneq ($(DYNAREC), )
   CFLAGS += -DDYNAREC
 
@@ -716,6 +726,9 @@ ifneq ($(DYNAREC), )
       CFLAGS += -DNEW_DYNAREC=4
       SOURCE += \
        $(SRCDIR)/device/r4300/new_dynarec/arm64/linkage_arm64.S
+    else ifeq ($(DYNAREC), ppc)
+      # linkage routines are generated at run time (ppc/assem_ppc.c)
+      CFLAGS += -DNEW_DYNAREC=5
     else
         $(error NEW_DYNAREC is not supported on this architecture)
     endif

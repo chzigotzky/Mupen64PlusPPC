@@ -24,6 +24,30 @@ NATIVE=1 ./build-ppc32.sh
 
 Das Ergebnis landet in `install/usr/local/...`.
 
+### Void Linux PPC (glibc oder musl)
+
+Abhängigkeiten installieren (als root):
+
+```bash
+xbps-install -S base-devel cmake pkg-config SDL2-devel libpng-devel zlib-devel freetype-devel MesaLib-devel glu-devel libzstd-devel libsamplerate-devel speexdsp-devel
+```
+
+Falls ein Paketname abweicht, hilft `xbps-query -Rs <name>`. Danach im entpackten Quellbaum:
+
+```bash
+NATIVE=1 ./build-ppc32.sh
+```
+
+Das Ergebnis landet in `install/usr/local/...`. Ins System installieren (als root):
+
+```bash
+NATIVE=1 PREFIX=/usr OUT=/ ./build-ppc32.sh
+```
+
+Optionen: `JOBS=4`, `PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec"` (X5000) bzw. `"-mcpu=7450 -mno-altivec"`.
+Getestet ist der native Weg als Ersatz auf x86 mit glibc (Debian) und mit musl (Alpine), jeweils aus dem
+Quellpaket heraus; minizip ist eingebaut, Vulkan ist aus.
+
 ### Cross-Build auf x86_64 mit Docker
 
 ```bash
@@ -152,6 +176,27 @@ unter `qemu-ppc` mit dem Root-Dateisystem aus dem Image `m64p-ppc-run`. Ein Save
 (`M64P_TEST_SAVESTATE_AT`) bringt PPC schnell an die interessante Stelle. Mit `RICE_TX_DEBUG=1` gibt Rice
 für jede umgewandelte Textur eine Prüfsumme aus. Mario Kart 64, Fahrerauswahl und Rennen: alle Prüfsummen
 identisch.
+
+## Dynamischer Recompiler (experimentell)
+
+Für 32-bit PowerPC gibt es ein neues Backend für den `new_dynarec` (Ari64) in
+`mupen64plus-core/src/device/r4300/new_dynarec/ppc/` (Entwurf und Stand: `ppc/DESIGN.md`).
+Ohne Option bleibt alles wie bisher (Interpreter). Einschalten beim Bauen:
+
+```
+NATIVE=1 PPC_DYNAREC=1 ./build-ppc32.sh core
+```
+
+(bei einem schon vorhandenen Interpreter-Build vorher `make -C mupen64plus-core/projects/unix clean`).
+Starten mit `--emumode 2`, zurück zum Interpreter mit `--emumode 1`.
+
+- Nur klassischer PowerPC-Befehlssatz (kein AltiVec, kein `isel`): läuft auf G3, G4, e300, e500mc und e5500.
+- Ganzzahl-Befehle, Speicherzugriffe, Sprünge, MULT/DIV und COP0 werden direkt in PPC-Code übersetzt.
+  FPU-Befehle, 64-Bit-MULT/DIV und SWL/SWR/SDL/SDR laufen vorerst über C-Hilfsfunktionen.
+- Getestet unter qemu-ppc: Mario Kart 64 bootet; die Bilder in Frame 30, 90 und 200 sind identisch mit
+  der x86-Referenz (x86_64-new_dynarec). Auf echter Hardware noch nicht getestet.
+- Fehlersuche: `ND_TRACE=<datei>` schreibt Kompilierungen, Interrupts und MFC0/MTC0 mit Registerprüfsummen
+  (Vergleich mit x86: `tests/diff-trace.sh`).
 
 ## Offene Punkte
 

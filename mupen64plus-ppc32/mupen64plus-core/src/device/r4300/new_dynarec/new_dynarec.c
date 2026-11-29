@@ -88,6 +88,27 @@ void recomp_dbg_cleanup(void);
 void recomp_dbg_block(int addr);
 #endif
 
+
+/* Host endianness. The core keeps RDRAM as host-native 32-bit words: on a
+ * little-endian host byte a of a word is at host address a^3, halfword at a^2.
+ * 64-bit values in memory: on big-endian hosts the high half comes first.
+ * (PowerPC backend, see ppc/DESIGN.md) */
+#ifdef M64P_BIG_ENDIAN
+#define ND_BYTE_XOR     0
+#define ND_HALF_XOR     0
+#define ND_LO_OFS       4   /* low 32 bits of a 64-bit value  */
+#define ND_HI_OFS       0   /* high 32 bits of a 64-bit value */
+#define ND_LO_HALF_OFS  6   /* low 16 bits of a 64-bit value  */
+#define ND_LO_BYTE_OFS  7   /* low 8 bits of a 64-bit value   */
+#else
+#define ND_BYTE_XOR     3
+#define ND_HALF_XOR     2
+#define ND_LO_OFS       0
+#define ND_HI_OFS       4
+#define ND_LO_HALF_OFS  0
+#define ND_LO_BYTE_OFS  0
+#endif
+
 #if NEW_DYNAREC == NEW_DYNAREC_X86
 #include "x86/assem_x86.h"
 #elif  NEW_DYNAREC == NEW_DYNAREC_X64
@@ -97,6 +118,8 @@ void recomp_dbg_block(int addr);
 #include "arm/assem_arm.h"
 #elif  NEW_DYNAREC == NEW_DYNAREC_ARM64
 #include "arm64/assem_arm64.h"
+#elif  NEW_DYNAREC == NEW_DYNAREC_PPC
+#include "ppc/assem_ppc.h"
 #else
 #error Unsupported dynarec architecture
 #endif
@@ -2142,12 +2165,14 @@ static void TLBWR_new(int pcaddr, int count)
   UPDATE_COUNT_OUT
 }
 
+static void nd_trace(const char *what, u_int addr);
 static void MFC0_new(int copr, int count)
 {
   UPDATE_COUNT_IN
   state->fake_pc.f.r.nrd = copr;
   cached_interp_MFC0();
   UPDATE_COUNT_OUT
+  nd_trace("mfc0",copr|((u_int)state->rt<<8));
 }
 
 static void MTC0_new(int copr, int count, int pcaddr)
@@ -2155,6 +2180,7 @@ static void MTC0_new(int copr, int count, int pcaddr)
   UPDATE_COUNT_IN
   state->pcaddr = pcaddr;
   r4300->delay_slot = 0;
+  nd_trace("mtc0",copr|((u_int)state->rt<<8));
   state->fake_pc.f.r.nrd = copr;
   cached_interp_MTC0();
   UPDATE_COUNT_OUT
@@ -2380,6 +2406,8 @@ static void SDR_new(int pcaddr, int count)
 #include "arm/assem_arm.c"
 #elif  NEW_DYNAREC == NEW_DYNAREC_ARM64
 #include "arm64/assem_arm64.c"
+#elif  NEW_DYNAREC == NEW_DYNAREC_PPC
+#include "ppc/assem_ppc.c"
 #else
 #error Unsupported dynarec architecture
 #endif
@@ -3143,6 +3171,34 @@ void* cop1_unusable(void)
     return get_addr_ht(state->pcaddr);
 }
 
+/* Differential trace (host independent values only): ND_TRACE=<file> */
+static FILE *nd_trace_file;
+static int nd_trace_init;
+static void nd_trace(const char *what, u_int addr)
+{
+  if(!nd_trace_init) {
+    const char *f=getenv("ND_TRACE");
+    nd_trace_init=1;
+    if(f) nd_trace_file=fopen(f,"w");
+    if(nd_trace_file) setvbuf(nd_trace_file,NULL,_IOLBF,0);
+  }
+  if(!nd_trace_file) return;
+  struct new_dynarec_hot_state* st=&g_dev.r4300.new_dynarec_hot_state;
+  uint64_t h=1469598103934665603ULL;
+  int k;
+  for(k=0;k<32;k++) { h^=(uint64_t)st->regs[k]; h*=1099511628211ULL; }
+  h^=(uint64_t)st->hi; h*=1099511628211ULL;
+  h^=(uint64_t)st->lo; h*=1099511628211ULL;
+  fprintf(nd_trace_file,"%s %08x pc=%08x cc=%d count=%08x status=%08x epc=%08x cause=%08x h=%016llx\n",
+    what,addr,st->pcaddr,st->cycle_count,st->cp0_regs[CP0_COUNT_REG],st->cp0_regs[CP0_STATUS_REG],
+    st->cp0_regs[CP0_EPC_REG],st->cp0_regs[CP0_CAUSE_REG],(unsigned long long)h);
+  static int nd_lines;
+  if(nd_lines++<40) {
+    for(k=0;k<32;k++) fprintf(nd_trace_file," r%d=%llx",k,(unsigned long long)st->regs[k]);
+    fprintf(nd_trace_file," hi=%llx lo=%llx\n",(unsigned long long)st->hi,(unsigned long long)st->lo);
+  }
+}
+
 void dynarec_gen_interrupt(void)
 {
     struct r4300_core* r4300 = &g_dev.r4300;
@@ -3163,7 +3219,9 @@ void dynarec_gen_interrupt(void)
         *candidate = 0;
     }
 
+    nd_trace("int",state->cp0_regs[CP0_COUNT_REG]);
     gen_interrupt(r4300);
+    nd_trace("int-done",state->pending_exception);
 }
 
 /**** Register allocation ****/
@@ -4955,16 +5013,16 @@ static void do_readstub(int n)
     assert(rt>=0);
     assert(rth>=0);
     ftable=(intptr_t)LDL_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==LOADDR_STUB)
   {
     assert(rt>=0);
     assert(rth>=0);
     ftable=(intptr_t)LDR_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
 
   int cc=get_reg(i_regmap,CCREG);
@@ -5000,20 +5058,20 @@ static void do_readstub(int n)
 
   if(rt>=0) {
     if(type==LOADB_STUB)
-      emit_movsbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movsbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_BYTE_OFS,rt);
     else if(type==LOADBU_STUB)
-      emit_movzbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movzbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_BYTE_OFS,rt);
     else if(type==LOADH_STUB)
-      emit_movswl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movswl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_HALF_OFS,rt);
     else if(type==LOADHU_STUB)
-      emit_movzwl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movzwl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_HALF_OFS,rt);
     else if(type==LOADW_STUB||type==LOADWU_STUB||type==LOADWL_STUB||type==LOADWR_STUB) {
-      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_OFS,rt);
       if(type==LOADWU_STUB) emit_zeroreg(rth);
     }
     else if(type==LOADD_STUB||type==LOADDL_STUB||type==LOADDR_STUB) {
-      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
-      if(rth>=0) emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+4,rth);
+      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_OFS,rt);
+      if(rth>=0) emit_readword(((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_HI_OFS),rth);
     }
   }
   emit_jmp(stubs[n][2]); // return address
@@ -5061,16 +5119,16 @@ static void inline_readstub(int type, int i, u_int addr_const, char addr, struct
     assert(rt>=0);
     assert(rth>=0);
     ftable=(intptr_t)LDL_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==LOADDR_STUB)
   {
     assert(rt>=0);
     assert(rth>=0);
     ftable=(intptr_t)LDR_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(rth,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
 
   int cc=get_reg(i_regs->regmap,CCREG);
@@ -5112,20 +5170,20 @@ static void inline_readstub(int type, int i, u_int addr_const, char addr, struct
 
   if(rt>=0) {
     if(type==LOADB_STUB)
-      emit_movsbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movsbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_BYTE_OFS,rt);
     else if(type==LOADBU_STUB)
-      emit_movzbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movzbl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_BYTE_OFS,rt);
     else if(type==LOADH_STUB)
-      emit_movswl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movswl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_HALF_OFS,rt);
     else if(type==LOADHU_STUB)
-      emit_movzwl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_movzwl((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_HALF_OFS,rt);
     else if(type==LOADW_STUB||type==LOADWU_STUB||type==LOADWL_STUB||type==LOADWR_STUB) {
-      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
+      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_OFS,rt);
       if(type==LOADWU_STUB) emit_zeroreg(rth);
     }
     else if(type==LOADD_STUB||type==LOADDL_STUB||type==LOADDR_STUB) {
-      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword,rt);
-      if(rth>=0) emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+4,rth);
+      emit_readword((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_LO_OFS,rt);
+      if(rth>=0) emit_readword(((intptr_t)&g_dev.r4300.new_dynarec_hot_state.rdword+ND_HI_OFS),rth);
     }
   }
 }
@@ -5169,8 +5227,8 @@ static void do_writestub(int n)
   }
   else if(type==STORED_STUB){
     ftable=(intptr_t)write_dword_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==STOREWL_STUB){
     ftable=(intptr_t)SWL_new;
@@ -5182,13 +5240,13 @@ static void do_writestub(int n)
   }
   else if(type==STOREDL_STUB){
     ftable=(intptr_t)SDL_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==STOREDR_STUB){
     ftable=(intptr_t)SDR_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(r?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
 
   int cc=get_reg(i_regmap,CCREG);
@@ -5260,8 +5318,8 @@ static void inline_writestub(int type, int i, u_int addr_const, char addr, struc
   }
   else if(type==STORED_STUB){
     ftable=(intptr_t)write_dword_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==STOREWL_STUB){
     ftable=(intptr_t)SWL_new;
@@ -5273,13 +5331,13 @@ static void inline_writestub(int type, int i, u_int addr_const, char addr, struc
   }
   else if(type==STOREDL_STUB){
     ftable=(intptr_t)SDL_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
   else if(type==STOREDR_STUB){
     ftable=(intptr_t)SDR_new;
-    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword);
-    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword)+4);
+    emit_writeword(rt,(intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_LO_OFS);
+    emit_writeword(target?rth:rt,((intptr_t)&g_dev.r4300.new_dynarec_hot_state.wdword+ND_HI_OFS));
   }
 
   int cc=get_reg(i_regs->regmap,CCREG);
@@ -5360,7 +5418,7 @@ static void cop0_assemble(int i,struct regstat *i_regs)
 #endif
 
         restore_regs(reglist);
-        emit_readword((uintptr_t)&g_dev.r4300.new_dynarec_hot_state.rt,t);
+        emit_readword((uintptr_t)&g_dev.r4300.new_dynarec_hot_state.rt+ND_LO_OFS,t);
       }
     }
   }
@@ -5370,7 +5428,7 @@ static void cop0_assemble(int i,struct regstat *i_regs)
     char copr=(source[i]>>11)&0x1f;
     assert(s>=0);
 
-    emit_writeword(s,(uintptr_t)&g_dev.r4300.new_dynarec_hot_state.rt);
+    emit_writeword(s,(uintptr_t)&g_dev.r4300.new_dynarec_hot_state.rt+ND_LO_OFS);
 
     int cc=get_reg(i_regs->regmap,CCREG);
     if(cc>=0) {
@@ -5511,8 +5569,8 @@ static void cop1_assemble(int i,struct regstat *i_regs)
     signed char th=get_reg(i_regs->regmap,rt1[i]|64);
     if(tl>=0) {
       emit_readptr((intptr_t)&g_dev.r4300.new_dynarec_hot_state.cp1_regs_double[(source[i]>>11)&0x1f],tl);
-      if(th>=0) emit_readword_indexed(4,tl,th);
-      emit_readword_indexed(0,tl,tl);
+      if(th>=0) emit_readword_indexed(ND_HI_OFS,tl,th);
+      emit_readword_indexed(ND_LO_OFS,tl,tl);
     }
   }
   else if (opcode2[i]==4) { // MTC1
@@ -5526,8 +5584,8 @@ static void cop1_assemble(int i,struct regstat *i_regs)
     signed char sh=rs1[i]>0?get_reg(i_regs->regmap,rs1[i]|64):sl;
     signed char temp=get_reg(i_regs->regmap,-1);
     emit_readptr((intptr_t)&g_dev.r4300.new_dynarec_hot_state.cp1_regs_double[(source[i]>>11)&0x1f],temp);
-    emit_writeword_indexed(sh,4,temp);
-    emit_writeword_indexed(sl,0,temp);
+    emit_writeword_indexed(sh,ND_HI_OFS,temp);
+    emit_writeword_indexed(sl,ND_LO_OFS,temp);
   }
   else if (opcode2[i]==2) // CFC1
   {
@@ -6317,26 +6375,26 @@ static void load_assemble(int i,struct regstat *i_regs)
     if (opcode[i]==0x20) { // LB
       #ifdef HOST_IMM_ADDR32
       if(c)
-        emit_movsbl_tlb((constmap[i][s]+offset)^3,map,tl);
+        emit_movsbl_tlb((constmap[i][s]+offset)^ND_BYTE_XOR,map,tl);
       else
       #endif
       {
         int x=0;
-        if(!c) emit_xorimm(addr,3,temp);
-        else x=((constmap[i][s]+offset)^3)-(constmap[i][s]+offset);
+        if(!c) emit_xorimm(addr,ND_BYTE_XOR,temp);
+        else x=((constmap[i][s]+offset)^ND_BYTE_XOR)-(constmap[i][s]+offset);
         emit_movsbl_indexed_tlb(x,temp,map,tl);
       }
     }
     else if (opcode[i]==0x21) { // LH
       #ifdef HOST_IMM_ADDR32
       if(c)
-        emit_movswl_tlb((constmap[i][s]+offset)^2,map,tl);
+        emit_movswl_tlb((constmap[i][s]+offset)^ND_HALF_XOR,map,tl);
       else
       #endif
       {
         int x=0;
-        if(!c) emit_xorimm(addr,2,temp);
-        else x=((constmap[i][s]+offset)^2)-(constmap[i][s]+offset);
+        if(!c) emit_xorimm(addr,ND_HALF_XOR,temp);
+        else x=((constmap[i][s]+offset)^ND_HALF_XOR)-(constmap[i][s]+offset);
         emit_movswl_indexed_tlb(x,temp,map,tl);
       }
     }
@@ -6351,26 +6409,26 @@ static void load_assemble(int i,struct regstat *i_regs)
     else if (opcode[i]==0x24) { // LBU
       #ifdef HOST_IMM_ADDR32
       if(c)
-        emit_movzbl_tlb((constmap[i][s]+offset)^3,map,tl);
+        emit_movzbl_tlb((constmap[i][s]+offset)^ND_BYTE_XOR,map,tl);
       else
       #endif
       {
         int x=0;
-        if(!c) emit_xorimm(addr,3,temp);
-        else x=((constmap[i][s]+offset)^3)-(constmap[i][s]+offset);
+        if(!c) emit_xorimm(addr,ND_BYTE_XOR,temp);
+        else x=((constmap[i][s]+offset)^ND_BYTE_XOR)-(constmap[i][s]+offset);
         emit_movzbl_indexed_tlb(x,temp,map,tl);
       }
     }
     else if (opcode[i]==0x25) { // LHU
       #ifdef HOST_IMM_ADDR32
       if(c)
-        emit_movzwl_tlb((constmap[i][s]+offset)^2,map,tl);
+        emit_movzwl_tlb((constmap[i][s]+offset)^ND_HALF_XOR,map,tl);
       else
       #endif
       {
         int x=0;
-        if(!c) emit_xorimm(addr,2,temp);
-        else x=((constmap[i][s]+offset)^2)-(constmap[i][s]+offset);
+        if(!c) emit_xorimm(addr,ND_HALF_XOR,temp);
+        else x=((constmap[i][s]+offset)^ND_HALF_XOR)-(constmap[i][s]+offset);
         emit_movzwl_indexed_tlb(x,temp,map,tl);
       }
     }
@@ -6493,14 +6551,14 @@ static void store_assemble(int i,struct regstat *i_regs)
   if(!c||memtarget) {
     if (opcode[i]==0x28) { // SB
       int x=0;
-      if(!c) emit_xorimm(addr,3,temp);
-      else x=((constmap[i][s]+offset)^3)-(constmap[i][s]+offset);
+      if(!c) emit_xorimm(addr,ND_BYTE_XOR,temp);
+      else x=((constmap[i][s]+offset)^ND_BYTE_XOR)-(constmap[i][s]+offset);
       emit_writebyte_indexed_tlb(tl,x,temp,map);
     }
     else if (opcode[i]==0x29) { // SH
       int x=0;
-      if(!c) emit_xorimm(addr,2,temp);
-      else x=((constmap[i][s]+offset)^2)-(constmap[i][s]+offset);
+      if(!c) emit_xorimm(addr,ND_HALF_XOR,temp);
+      else x=((constmap[i][s]+offset)^ND_HALF_XOR)-(constmap[i][s]+offset);
       emit_writehword_indexed_tlb(tl,x,temp,map);
     }
     else if (opcode[i]==0x2B) { // SW
@@ -6891,8 +6949,8 @@ static void c1ls_assemble(int i,struct regstat *i_regs)
   }
   else if (opcode[i]==0x3D) { // SDC1 (get double address)
     emit_readptr((intptr_t)&g_dev.r4300.new_dynarec_hot_state.cp1_regs_double[(source[i]>>16)&0x1f],tl);
-    emit_readword_indexed(4,tl,th);
-    emit_readword_indexed(0,tl,tl);
+    emit_readword_indexed(ND_HI_OFS,tl,th);
+    emit_readword_indexed(ND_LO_OFS,tl,tl);
   }
 
 #ifndef INTERPRET_C1LS
@@ -7003,8 +7061,8 @@ static void c1ls_assemble(int i,struct regstat *i_regs)
   }
   else if (opcode[i]==0x35) { // LDC1 (write double)
     emit_readptr((intptr_t)&g_dev.r4300.new_dynarec_hot_state.cp1_regs_double[(source[i]>>16)&0x1f],temp);
-    emit_writeword_indexed(th,4,temp);
-    emit_writeword_indexed(tl,0,temp);
+    emit_writeword_indexed(th,ND_HI_OFS,temp);
+    emit_writeword_indexed(tl,ND_LO_OFS,temp);
   }
 }
 
@@ -12034,6 +12092,7 @@ static int new_recompile_block_impl(int addr)
 int new_recompile_block(int addr)
 {
   jit_write_begin();
+  nd_trace("compile",(u_int)addr);
   int ret = new_recompile_block_impl(addr);
   jit_write_end();
   return ret;
