@@ -6,6 +6,7 @@
 #  Nativ auf PPC-Linux:   NATIVE=1 ./build-ppc32.sh        (Ergebnis in ./install/usr/local)
 #                         NATIVE=1 PREFIX=/usr OUT=/ ./build-ppc32.sh   (direkt ins System, als root)
 #  Optionen: PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec"  JOBS=4  OUT=<dir>  PREFIX=<prefix>
+#            PPC_DYNAREC=1  (dynamischer Recompiler, Start mit --emumode 2)
 set -e
 TOP=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$TOP/install}
@@ -42,6 +43,17 @@ for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
   EXTRA=
   # Rice sucht SDL ueber sdl2-config, das es im Cross-Sysroot nicht gibt
   [ "$p" = video-rice ] && EXTRA="SDL_CFLAGS=\"$(pkg-config --cflags sdl2)\" SDL_LDLIBS=\"$(pkg-config --libs sdl2)\""
+  # Kern komplett neu bauen, wenn sich Dynarec-Schalter oder CPU-Flags geaendert haben
+  # (make erkennt geaenderte Optionen nicht; alte Objekte ohne -DDYNAREC fallen still auf den Interpreter zurueck)
+  if [ "$p" = core ]; then
+    STAMP="$TOP/mupen64plus-core/projects/unix/.build-config"
+    CONF="PPC_DYNAREC=${PPC_DYNAREC:-0} FLAGS=$PPC_CPU_FLAGS"
+    if [ "$(cat "$STAMP" 2>/dev/null)" != "$CONF" ]; then
+      echo "Kern-Konfiguration geaendert ($CONF): make clean"
+      make -C "$TOP/mupen64plus-core/projects/unix" clean >/dev/null 2>&1 || true
+      echo "$CONF" > "$STAMP"
+    fi
+  fi
   eval make -C "$TOP/mupen64plus-$p/projects/unix" $MAKEARGS APIDIR=$APIDIR BUNDLED_MINIZIP=${BUNDLED_MINIZIP:-1} $EXTRA all
   eval make -C "$TOP/mupen64plus-$p/projects/unix" $MAKEARGS APIDIR=$APIDIR BUNDLED_MINIZIP=${BUNDLED_MINIZIP:-1} $EXTRA install
 done
