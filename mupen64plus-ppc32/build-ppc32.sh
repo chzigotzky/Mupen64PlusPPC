@@ -29,6 +29,11 @@ else
   CMAKE_TC=
   BUILD_DIR=build-native
   HOST=${HOST_CPU:-$(uname -m)}
+  # 64-Bit-Kernel mit 32-Bit-System (z. B. e5500/AmigaOne X5000): uname -m meldet ppc64,
+  # gebaut wird aber fuer 32-bit PowerPC
+  case "$HOST" in
+    ppc64|powerpc64) [ "$(getconf LONG_BIT 2>/dev/null)" = 32 ] && HOST=ppc ;;
+  esac
   STRIPFLAG=-s   # auch fuer BusyBox-install (kein --strip-program)
 fi
 MAKEARGS="HOST_CPU=$HOST CROSS_COMPILE=$CROSS_COMPILE PREFIX=${PREFIX:-/usr/local} DESTDIR=$OUT \
@@ -47,7 +52,7 @@ for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
   # (make erkennt geaenderte Optionen nicht; alte Objekte ohne -DDYNAREC fallen still auf den Interpreter zurueck)
   if [ "$p" = core ]; then
     STAMP="$TOP/mupen64plus-core/projects/unix/.build-config"
-    CONF="PPC_DYNAREC=${PPC_DYNAREC:-0} FLAGS=$PPC_CPU_FLAGS"
+    CONF="PPC_DYNAREC=${PPC_DYNAREC:-0} HOST=$HOST FLAGS=$PPC_CPU_FLAGS"
     if [ "$(cat "$STAMP" 2>/dev/null)" != "$CONF" ]; then
       echo "Kern-Konfiguration geaendert ($CONF): make clean"
       make -C "$TOP/mupen64plus-core/projects/unix" clean >/dev/null 2>&1 || true
@@ -56,6 +61,14 @@ for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
   fi
   eval make -C "$TOP/mupen64plus-$p/projects/unix" $MAKEARGS APIDIR=$APIDIR BUNDLED_MINIZIP=${BUNDLED_MINIZIP:-1} $EXTRA all
   eval make -C "$TOP/mupen64plus-$p/projects/unix" $MAKEARGS APIDIR=$APIDIR BUNDLED_MINIZIP=${BUNDLED_MINIZIP:-1} $EXTRA install
+  if [ "$p" = core ] && [ "${PPC_DYNAREC:-0}" = 1 ]; then
+    if grep -q "Init new dynarec" "$TOP/mupen64plus-core/projects/unix/libmupen64plus.so.2.0.0"; then
+      echo "Kern mit dynamischem Recompiler gebaut (HOST=$HOST)."
+    else
+      echo "FEHLER: PPC_DYNAREC=1, aber der Kern enthaelt keinen Dynarec (HOST=$HOST, erwartet ppc)." >&2
+      exit 1
+    fi
+  fi
 done
 if [ "$only" = all ] || [ "$only" = gliden64 ]; then
   echo "===== GLideN64 ====="
