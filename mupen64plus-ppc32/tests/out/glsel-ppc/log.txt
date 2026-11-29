@@ -1,0 +1,5 @@
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+GLideN64: big-endian RGBA8 pixel mode: rev
+GLideN64: microcode by CRC: type 30, crc 0x0ace4c3f
+GLideN64: big-endian host, 16-bit texture formats disabled (all textures RGBA8, GLIDEN64_BE_FORCE32=0 to enable)
+input-script: poll 50

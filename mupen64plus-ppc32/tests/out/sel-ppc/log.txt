@@ -1,0 +1,21 @@
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+input-script: poll 50
+input-script: poll 100
+input-script: poll 150
+input-script: poll 200
+input-script: poll 250
+input-script: poll 300
+input-script: poll 350
+input-script: poll 400
+input-script: poll 450
+input-script: poll 500
+input-script: poll 550
+input-script: poll 600
+input-script: poll 650
+input-script: poll 700
+input-script: poll 750
+input-script: poll 800
+input-script: poll 850
+input-script: poll 900
+input-script: poll 950
+input-script: poll 1000

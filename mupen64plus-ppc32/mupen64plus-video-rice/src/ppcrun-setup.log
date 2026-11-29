@@ -1,0 +1,14 @@
+apt=0
+mm=0
+I: cleaning package lists and apt cache...
+I: success in 7.7940 seconds
+apple_dri.so
+armada-drm_dri.so
+exynos_dri.so
+gm12u320_dri.so
+hdlcd_dri.so
+hx8357d_dri.so
+ili9163_dri.so
+ili9225_dri.so
+ili9341_dri.so
+ili9486_dri.so

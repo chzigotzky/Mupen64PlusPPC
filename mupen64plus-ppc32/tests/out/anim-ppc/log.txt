@@ -1,0 +1,62 @@
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+input-script: poll 50
+input-script: poll 100
+input-script: poll 150
+ __  __                         __   _  _   ____  _             
+|  \/  |_   _ _ __   ___ _ __  / /_ | || | |  _ \| |_   _ ___ 
+| |\/| | | | | '_ \ / _ \ '_ \| '_ \| || |_| |_) | | | | / __|  
+| |  | | |_| | |_) |  __/ | | | (_) |__   _|  __/| | |_| \__ \  
+|_|  |_|\__,_| .__/ \___|_| |_|\___/   |_| |_|   |_|\__,_|___/  
+             |_|         https://mupen64plus.org/               
+Mupen64Plus Console User-Interface Version 2.6.0
+
+UI-Console: attached to core library 'Mupen64Plus Core' version 2.6.0
+Core: Couldn't open configuration file '/tmp/cfg/mupen64plus.cfg'.  Using defaults.
+Core Warning: No version number in 'Core' config section. Setting defaults.
+Core Warning: No version number in 'CoreEvents' config section. Setting defaults.
+Core: Using full mem base
+UI-Console Warning: No version number in 'UI-Console' config section. Setting defaults.
+Core: Goodname: Mario Kart 64 (U) [!]
+Core: Name: MARIOKART64         
+Core: MD5: 3A67D9986F54EB282924FCA4CD5F6DFF
+Core: CRC: 3E5055B6 2E92DA52
+Core: Imagetype: .z64 (native)
+Core: Rom size: 12582912 bytes (or 12 Mb or 96 Megabits)
+Core: Version: 1446
+Core: Manufacturer: Nintendo
+Core: Country: USA
+UI-Console Status: Cheat codes disabled.
+Video Warning: No version number in 'Rice-Video' config section. Setting defaults.
+Video Warning: Old parameter config version detected : 0, updating to 1;
+UI-Console: using Video plugin: 'Mupen64Plus OpenGL Video Plugin by Rice' v2.6.0
+UI-Console: using Audio plugin: <dummy>
+UI-Console: using Input plugin: 'Scripted input (tests)' v1.0.0
+RSP Warning: No version number in 'Rsp-HLE' config section. Setting defaults.
+UI-Console: using RSP plugin: 'Hacktarux/Azimer High-Level Emulation RSP Plugin' v2.6.0
+Core Warning: Input plugin does not contain VRU support.
+Core: input plugin did not specify a render callback; there will be no on screen display by the input plugin.
+RSP: RSP Fallback disabled !
+Core Warning: No audio plugin attached.  There will be no sound output.
+Core: Using video capture backend: dummy
+Core: Game controller 0 (Standard controller) has nothing plugged in
+Core: Game controller 1 (Standard controller) has nothing plugged in
+Core: Game controller 2 (Standard controller) has nothing plugged in
+Core: Game controller 3 (Standard controller) has nothing plugged in
+Core: Using CIC type X102
+Video: Disabled SSE processing.
+Video: Found ROM 'Mario Kart 64', CRC b655503e52da922e-45
+Video: Enabled hacks for game: 'MARIOKART64'
+Video: Initializing OpenGL Device Context.
+Core: Setting 32-bit video mode: 640x480
+Video Warning: Failed to set GL_DOUBLEBUFFER to 1. (it's 0)
+Video: Using OpenGL: softpipe - 3.3 (Compatibility Profile) Mesa 26.2.7-1 : Mesa
+Core: Initializing 4 RDRAM modules for a total of 8 MB
+Core: Starting R4300 emulator: Cached Interpreter
+Core Status: State loaded from: mk64-860.st
+Core: Captured screenshot for frame 60.
+Core: Captured screenshot for frame 90.
+Core: Captured screenshot for frame 120.
+Core: Captured screenshot for frame 150.
+Core Status: Stopping emulation.
+Core: R4300 emulator finished.
+Core Status: Rom closed.

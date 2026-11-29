@@ -1,0 +1,1800 @@
+Rice TX: --- frame 0
+Rice TX: addr 0036A780 fmt 0 siz 2 load 320x240+0+0 pitch 640 create 320x240 tlut 32768 pal 0 swapped 0 tile -1 tmem 0 crc 1
+Rice TXC: addr 0036A780 fmt 0 siz 2 320x240 tlut 0 hash 6AD58DC5
+Rice TX: addr 0031F780 fmt 0 siz 2 load 320x240+0+0 pitch 640 create 320x240 tlut 32768 pal 0 swapped 0 tile -1 tmem 0 crc 1
+Rice TXC: addr 0031F780 fmt 0 siz 2 320x240 tlut 0 hash 6AD58DC5
+Rice TX: --- frame 1
+Rice TX: addr 00000000 fmt 0 siz 0 load 0x0+0+0 pitch 0 create 1x1 tlut 0 pal 0 swapped 1 tile 0 tmem 1 crc 1
+Rice TXC: addr 00000000 fmt 0 siz 0 0x0 tlut 0 hash 811C9DC5
+Rice TX: addr 00000000 fmt 0 siz 0 load 0x0+0+0 pitch 0 create 1x1 tlut 0 pal 0 swapped 1 tile 1 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001FE1F0 fmt 4 siz 0 64x32 tlut 0 hash 5A8D1DE2
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001FE9F0 fmt 4 siz 0 64x32 tlut 0 hash 33A5BB04
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0026CDF8 fmt 0 siz 2 64x32 tlut 0 hash 0398ADD6
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0026CDF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0026DDF8 fmt 0 siz 2 64x32 tlut 0 hash 8E11273C
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0026DDF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002625F8 fmt 0 siz 2 64x32 tlut 0 hash BD0CAEC5
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 002625F8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002635F8 fmt 0 siz 2 64x32 tlut 0 hash 9DC801C5
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 002635F8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 00264DF8 fmt 0 siz 2 64x32 tlut 0 hash DDF34E3B
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 00264DF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 00265DF8 fmt 0 siz 2 64x32 tlut 0 hash CFC555C3
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 00265DF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0026EDF8 fmt 0 siz 2 64x32 tlut 0 hash 27FC187D
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0026EDF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0026FDF8 fmt 0 siz 2 64x32 tlut 0 hash 278DB6C5
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0026FDF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025ADF8 fmt 0 siz 2 32x32 tlut 0 hash 8190FC85
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025ADF8 fmt 0 siz 0 1x1 tlut 0 hash F565DCD4
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002645F8 fmt 0 siz 2 32x32 tlut 0 hash 3CAF6456
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 002645F8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 00266DF8 fmt 0 siz 2 64x32 tlut 0 hash 07CB7326
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 00266DF8 fmt 0 siz 0 1x1 tlut 0 hash 77106D42
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002685F8 fmt 0 siz 2 64x32 tlut 0 hash 2E748EE8
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 002685F8 fmt 0 siz 0 1x1 tlut 0 hash 9DE27636
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002695F8 fmt 0 siz 2 64x32 tlut 0 hash 278059B9
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 002695F8 fmt 0 siz 0 1x1 tlut 0 hash 099A2199
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025F5F8 fmt 0 siz 2 32x32 tlut 0 hash 9D3CD3DC
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025F5F8 fmt 0 siz 0 1x1 tlut 0 hash 2BDE6613
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025CDF8 fmt 0 siz 2 32x32 tlut 0 hash C0AF017D
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025CDF8 fmt 0 siz 0 1x1 tlut 0 hash 9954B1BC
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 00267DF8 fmt 0 siz 2 32x32 tlut 0 hash D085C8BF
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 00267DF8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025A5F8 fmt 0 siz 2 32x32 tlut 0 hash 1E286F45
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025A5F8 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025FDF8 fmt 0 siz 2 32x32 tlut 0 hash 42AF9785
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025FDF8 fmt 0 siz 0 1x1 tlut 0 hash 050C5D1F
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025BDF8 fmt 0 siz 2 32x32 tlut 0 hash 3203B755
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025BDF8 fmt 0 siz 0 1x1 tlut 0 hash C026BAB0
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0025D5F8 fmt 0 siz 2 32x32 tlut 0 hash 40A8C0EF
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0025D5F8 fmt 0 siz 0 1x1 tlut 0 hash 1C37E5C8
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0021CB00 fmt 0 siz 2 32x32 tlut 0 hash AD92A9C5
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0021CB00 fmt 0 siz 0 1x1 tlut 0 hash 9DE27636
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0021D300 fmt 0 siz 2 32x32 tlut 0 hash 4C737885
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 0021D300 fmt 0 siz 0 1x1 tlut 0 hash 1C37E5C8
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 0021DB00 fmt 2 siz 1 32x64 tlut 2 hash 572C6389
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001D3E08 fmt 0 siz 2 32x64 tlut 0 hash CE3DC27C
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 001D3E08 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001D4E08 fmt 0 siz 2 32x64 tlut 0 hash AB90D533
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TXC: addr 001D4E08 fmt 0 siz 0 1x1 tlut 0 hash F9F3A14E
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001E8570 fmt 4 siz 1 64x32 tlut 0 hash 25EC9023
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001E8D70 fmt 4 siz 1 64x32 tlut 0 hash 7F77D852
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002CFB80 fmt 2 siz 1 64x32 tlut 2 hash 2492726E
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 66C459FD
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C0B80 fmt 2 siz 1 64x32 tlut 2 hash 906899AA
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash 8400364E
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D1B80 fmt 2 siz 1 64x32 tlut 2 hash 6BA93A5B
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash F67D731E
+Rice TX: addr 002C2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C2B80 fmt 2 siz 1 64x32 tlut 2 hash 9195676B
+Rice TX: addr 002C3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3340 fmt 2 siz 1 64x32 tlut 2 hash 51FCCAAF
+Rice TX: addr 002D3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3B80 fmt 2 siz 1 64x32 tlut 2 hash 2140D7A9
+Rice TX: addr 002D4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4340 fmt 2 siz 1 64x32 tlut 2 hash 3EB49267
+Rice TX: addr 002C4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4B80 fmt 2 siz 1 64x32 tlut 2 hash 549F88D6
+Rice TX: addr 002C5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5340 fmt 2 siz 1 64x32 tlut 2 hash A74DD53F
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5B80 fmt 2 siz 1 64x32 tlut 2 hash 68409B80
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 2D7559B6
+Rice TX: addr 002C6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6B80 fmt 2 siz 1 64x32 tlut 2 hash EB7F4834
+Rice TX: addr 002C7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C7340 fmt 2 siz 1 64x32 tlut 2 hash 06A2FBC8
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001CB998 fmt 4 siz 1 32x32 tlut 0 hash 743F916B
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001CBD98 fmt 4 siz 1 32x32 tlut 0 hash 0C130A31
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 001CB598 fmt 4 siz 1 32x32 tlut 0 hash B9DB133F
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 2
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash C5909B6A
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash B5CCF3BF
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash 986FC98D
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2B80 fmt 2 siz 1 64x32 tlut 2 hash F891BDAA
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash 63AAE2C0
+Rice TX: addr 002C3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3B80 fmt 2 siz 1 64x32 tlut 2 hash A9C12B39
+Rice TX: addr 002C4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4340 fmt 2 siz 1 64x32 tlut 2 hash DB86B277
+Rice TX: addr 002D4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4B80 fmt 2 siz 1 64x32 tlut 2 hash 65470B13
+Rice TX: addr 002D5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5340 fmt 2 siz 1 64x32 tlut 2 hash 666AD55A
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 2E13782E
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D6B80 fmt 2 siz 1 64x32 tlut 2 hash FDE187F7
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash E895F6A7
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 3
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 79F174C2
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash D79D5896
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash 1714C789
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash B0D2864F
+Rice TX: addr 002D3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3B80 fmt 2 siz 1 64x32 tlut 2 hash AD06C0E9
+Rice TX: addr 002D4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4340 fmt 2 siz 1 64x32 tlut 2 hash B3C867F8
+Rice TX: addr 002C4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4B80 fmt 2 siz 1 64x32 tlut 2 hash DD4B5908
+Rice TX: addr 002C5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5340 fmt 2 siz 1 64x32 tlut 2 hash 8C7F3F90
+Rice TX: addr 002D5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5B80 fmt 2 siz 1 64x32 tlut 2 hash 3E02588A
+Rice TX: addr 002D6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D6340 fmt 2 siz 1 64x32 tlut 2 hash 8EA1D866
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash 7D1DDA14
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 4
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 130208D7
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash 8FB2781E
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash E77E77D1
+Rice TX: addr 002C2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C2B80 fmt 2 siz 1 64x32 tlut 2 hash 06136CCD
+Rice TX: addr 002C3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3340 fmt 2 siz 1 64x32 tlut 2 hash 463E77B0
+Rice TX: addr 002C3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3B80 fmt 2 siz 1 64x32 tlut 2 hash 84B7AC4B
+Rice TX: addr 002C4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4340 fmt 2 siz 1 64x32 tlut 2 hash F12DF02A
+Rice TX: addr 002D4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4B80 fmt 2 siz 1 64x32 tlut 2 hash 153903B2
+Rice TX: addr 002D5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5340 fmt 2 siz 1 64x32 tlut 2 hash D998B754
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5B80 fmt 2 siz 1 64x32 tlut 2 hash E3B3FE95
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 9A2C88A4
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash 3CAE2EFC
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 5
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 66C459FD
+Rice TX: addr 002D0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0B80 fmt 2 siz 1 64x32 tlut 2 hash A8F9E47B
+Rice TX: addr 002D1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D1340 fmt 2 siz 1 64x32 tlut 2 hash 106E39C2
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash F67D731E
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2B80 fmt 2 siz 1 64x32 tlut 2 hash 81AAEEE1
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash D58B423B
+Rice TX: addr 002D3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3B80 fmt 2 siz 1 64x32 tlut 2 hash 17B7B2BE
+Rice TX: addr 002D4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4340 fmt 2 siz 1 64x32 tlut 2 hash FC3EF164
+Rice TX: addr 002C4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4B80 fmt 2 siz 1 64x32 tlut 2 hash F067D2B3
+Rice TX: addr 002C5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5340 fmt 2 siz 1 64x32 tlut 2 hash 63399C12
+Rice TX: addr 002D5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5B80 fmt 2 siz 1 64x32 tlut 2 hash 24C3051F
+Rice TX: addr 002D6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D6340 fmt 2 siz 1 64x32 tlut 2 hash DB9F6372
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash 5BE96C46
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 6
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash C5909B6A
+Rice TX: addr 002D0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D1340 fmt 2 siz 1 64x32 tlut 2 hash 8DA9B2E6
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash 986FC98D
+Rice TX: addr 002C2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C2B80 fmt 2 siz 1 64x32 tlut 2 hash C6FC2AEF
+Rice TX: addr 002C3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3340 fmt 2 siz 1 64x32 tlut 2 hash B29B3D95
+Rice TX: addr 002C3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3B80 fmt 2 siz 1 64x32 tlut 2 hash 8DAE8409
+Rice TX: addr 002C4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4340 fmt 2 siz 1 64x32 tlut 2 hash 5469C41C
+Rice TX: addr 002D4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5340 fmt 2 siz 1 64x32 tlut 2 hash 3C6D63F5
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5B80 fmt 2 siz 1 64x32 tlut 2 hash 775E0136
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 54E5F204
+Rice TX: addr 002C6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C7340 fmt 2 siz 1 64x32 tlut 2 hash 60ED91CC
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 7
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 79F174C2
+Rice TX: addr 002D0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D1340 fmt 2 siz 1 64x32 tlut 2 hash 1493E4B8
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash 1714C789
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2B80 fmt 2 siz 1 64x32 tlut 2 hash 23CF06B4
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash 1CE7BDD1
+Rice TX: addr 002D3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3B80 fmt 2 siz 1 64x32 tlut 2 hash 8E73437D
+Rice TX: addr 002D4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4340 fmt 2 siz 1 64x32 tlut 2 hash 44631020
+Rice TX: addr 002C4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4B80 fmt 2 siz 1 64x32 tlut 2 hash A139F256
+Rice TX: addr 002C5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5340 fmt 2 siz 1 64x32 tlut 2 hash FEBFCBBD
+Rice TX: addr 002D5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5B80 fmt 2 siz 1 64x32 tlut 2 hash DFE15AC5
+Rice TX: addr 002D6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D6340 fmt 2 siz 1 64x32 tlut 2 hash F837161A
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D6B80 fmt 2 siz 1 64x32 tlut 2 hash 7C13F1EB
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash 52FC546D
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 8
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 130208D7
+Rice TX: addr 002D0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D1340 fmt 2 siz 1 64x32 tlut 2 hash 3385CD1D
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash E77E77D1
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash CE4A5316
+Rice TX: addr 002C3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4340 fmt 2 siz 1 64x32 tlut 2 hash 04DFF678
+Rice TX: addr 002D4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4B80 fmt 2 siz 1 64x32 tlut 2 hash F8778414
+Rice TX: addr 002D5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5340 fmt 2 siz 1 64x32 tlut 2 hash 9745CDEB
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5B80 fmt 2 siz 1 64x32 tlut 2 hash 58AF2041
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 9743C6D2
+Rice TX: addr 002D6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D7340 fmt 2 siz 1 64x32 tlut 2 hash 25A56808
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 9
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash 66C459FD
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C0B80 fmt 2 siz 1 64x32 tlut 2 hash EA53EC79
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash 590673B4
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash F67D731E
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash 30795D2E
+Rice TX: addr 002D3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3B80 fmt 2 siz 1 64x32 tlut 2 hash F986AE0E
+Rice TX: addr 002D4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4340 fmt 2 siz 1 64x32 tlut 2 hash 0BE036A9
+Rice TX: addr 002C4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4B80 fmt 2 siz 1 64x32 tlut 2 hash 549F88D6
+Rice TX: addr 002C5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C5340 fmt 2 siz 1 64x32 tlut 2 hash A74DD53F
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash AD99A038
+Rice TX: addr 002C6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6B80 fmt 2 siz 1 64x32 tlut 2 hash FAD0301A
+Rice TX: addr 002C7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C7340 fmt 2 siz 1 64x32 tlut 2 hash C2E37B54
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: --- frame 10
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE1F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001FE9F0 fmt 4 siz 0 load 64x32+0+0 pitch 32 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026DDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00264DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00265DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026EDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0026FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002645F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025ADF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00266DF8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002625F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002635F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002685F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 2 load 64x32+0+0 pitch 128 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002695F8 fmt 0 siz 0 load 1x1+0+0 pitch 128 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025CDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025F5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 00267DF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025A5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025FDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025BDF8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0025D5F8 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021CB00 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 2 load 32x32+0+0 pitch 64 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021D300 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 0021DB00 fmt 2 siz 1 load 32x64+0+0 pitch 32 create 32x64 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D3E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 2 load 32x64+0+0 pitch 64 create 32x64 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001D4E08 fmt 0 siz 0 load 1x1+0+0 pitch 64 create 1x1 tlut 0 pal 0 swapped 0 tile 1 tmem 1 crc 1
+Rice TX: addr 001E8570 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001E8D70 fmt 4 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002CFB80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D0340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D0340 fmt 2 siz 1 64x32 tlut 2 hash C5909B6A
+Rice TX: addr 002C0B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C1340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C1340 fmt 2 siz 1 64x32 tlut 2 hash 39870CA7
+Rice TX: addr 002D1B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D2340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D2340 fmt 2 siz 1 64x32 tlut 2 hash 986FC98D
+Rice TX: addr 002D2B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002D3340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D3340 fmt 2 siz 1 64x32 tlut 2 hash 36BCA850
+Rice TX: addr 002C3B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C3B80 fmt 2 siz 1 64x32 tlut 2 hash 48BFB547
+Rice TX: addr 002C4340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C4340 fmt 2 siz 1 64x32 tlut 2 hash 6BB5AFE1
+Rice TX: addr 002D4B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D4B80 fmt 2 siz 1 64x32 tlut 2 hash 40B02494
+Rice TX: addr 002D5340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002D5340 fmt 2 siz 1 64x32 tlut 2 hash 6DDBB208
+Rice TX: addr 002C5B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C6340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C6340 fmt 2 siz 1 64x32 tlut 2 hash 1B6EADB7
+Rice TX: addr 002C6B80 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 002C7340 fmt 2 siz 1 load 64x32+0+0 pitch 64 create 64x32 tlut 32768 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TXC: addr 002C7340 fmt 2 siz 1 64x32 tlut 2 hash 12DC6DC1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB998 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CBD98 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+Rice TX: addr 001CB598 fmt 4 siz 1 load 32x32+0+0 pitch 32 create 32x32 tlut 0 pal 0 swapped 0 tile 0 tmem 1 crc 1
+ __  __                         __   _  _   ____  _             
+|  \/  |_   _ _ __   ___ _ __  / /_ | || | |  _ \| |_   _ ___ 
+| |\/| | | | | '_ \ / _ \ '_ \| '_ \| || |_| |_) | | | | / __|  
+| |  | | |_| | |_) |  __/ | | | (_) |__   _|  __/| | |_| \__ \  
+|_|  |_|\__,_| .__/ \___|_| |_|\___/   |_| |_|   |_|\__,_|___/  
+             |_|         https://mupen64plus.org/               
+Mupen64Plus Console User-Interface Version 2.6.0
+
+UI-Console: attached to core library 'Mupen64Plus Core' version 2.6.0
+Core: Couldn't open configuration file '/tmp/cfg/mupen64plus.cfg'.  Using defaults.
+Core Warning: No version number in 'Core' config section. Setting defaults.
+Core Warning: No version number in 'CoreEvents' config section. Setting defaults.
+Core: Using full mem base
+UI-Console Warning: No version number in 'UI-Console' config section. Setting defaults.
+Core: Goodname: Mario Kart 64 (U) [!]
+Core: Name: MARIOKART64         
+Core: MD5: 3A67D9986F54EB282924FCA4CD5F6DFF
+Core: CRC: 3E5055B6 2E92DA52
+Core: Imagetype: .z64 (native)
+Core: Rom size: 12582912 bytes (or 12 Mb or 96 Megabits)
+Core: Version: 1446
+Core: Manufacturer: Nintendo
+Core: Country: USA
+UI-Console Status: Cheat codes disabled.
+Video Warning: No version number in 'Rice-Video' config section. Setting defaults.
+Video Warning: Old parameter config version detected : 0, updating to 1;
+UI-Console: using Video plugin: 'Mupen64Plus OpenGL Video Plugin by Rice' v2.6.0
+UI-Console: using Audio plugin: <dummy>
+UI-Console: using Input plugin: 'Scripted input (tests)' v1.0.0
+RSP Warning: No version number in 'Rsp-HLE' config section. Setting defaults.
+UI-Console: using RSP plugin: 'Hacktarux/Azimer High-Level Emulation RSP Plugin' v2.6.0
+Core Warning: Input plugin does not contain VRU support.
+Core: input plugin did not specify a render callback; there will be no on screen display by the input plugin.
+RSP: RSP Fallback disabled !
+Core Warning: No audio plugin attached.  There will be no sound output.
+Core: Using video capture backend: dummy
+Core: Game controller 0 (Standard controller) has nothing plugged in
+Core: Game controller 1 (Standard controller) has nothing plugged in
+Core: Game controller 2 (Standard controller) has nothing plugged in
+Core: Game controller 3 (Standard controller) has nothing plugged in
+Core: Using CIC type X102
+Video: Disabled SSE processing.
+Video: Found ROM 'Mario Kart 64', CRC b655503e52da922e-45
+Video: Enabled hacks for game: 'MARIOKART64'
+Video: Initializing OpenGL Device Context.
+Core: Setting 32-bit video mode: 640x480
+Video Warning: Failed to set GL_DOUBLEBUFFER to 1. (it's 0)
+Video: Using OpenGL: llvmpipe (LLVM 19.1.7, 256 bits) - 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1 : Mesa
+Core: Initializing 4 RDRAM modules for a total of 8 MB
+Core: Starting R4300 emulator: Cached Interpreter
+Core Status: State loaded from: mk64-640-race.st
+Core: Captured screenshot for frame 8.
+Core Status: Stopping emulation.
+Core: R4300 emulator finished.
+Core Status: Rom closed.

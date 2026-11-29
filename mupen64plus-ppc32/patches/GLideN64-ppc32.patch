@@ -1,0 +1,3128 @@
+diff --git a/src/BufferCopy/ColorBufferToRDRAM.cpp b/src/BufferCopy/ColorBufferToRDRAM.cpp
+index 66c8f62..c7ca192 100644
+--- a/src/BufferCopy/ColorBufferToRDRAM.cpp
++++ b/src/BufferCopy/ColorBufferToRDRAM.cpp
+@@ -218,11 +218,11 @@ void ColorBufferToRDRAM::_copy(u32 _startAddress, u32 _endAddress, bool _sync)
+ 			copyWhiteToRDRAM(m_pCurFrameBuffer);
+ 			gDP.m_subscreen = false;
+ 		} else
+-			writeToRdram<u32, u16>(ptr_src, ptr_dst, &ColorBufferToRDRAM::_RGBAtoRGBA16, dummyTester<u32>, 1, width, height, numPixels, _startAddress, m_pCurFrameBuffer->m_startAddress, m_pCurFrameBuffer->m_size);
++			writeToRdram<u32, u16>(ptr_src, ptr_dst, &ColorBufferToRDRAM::_RGBAtoRGBA16, dummyTester<u32>, HALFIDX_XOR, width, height, numPixels, _startAddress, m_pCurFrameBuffer->m_startAddress, m_pCurFrameBuffer->m_size);
+ 	} else if (m_pCurFrameBuffer->m_size == G_IM_SIZ_8b) {
+ 		u8 *ptr_src = (u8*)pPixels;
+ 		u8 *ptr_dst = RDRAM + _startAddress;
+-		writeToRdram<u8, u8>(ptr_src, ptr_dst, &ColorBufferToRDRAM::_RGBAtoR8, dummyTester<u8>, 3, width, height, numPixels, _startAddress, m_pCurFrameBuffer->m_startAddress, m_pCurFrameBuffer->m_size);
++		writeToRdram<u8, u8>(ptr_src, ptr_dst, &ColorBufferToRDRAM::_RGBAtoR8, dummyTester<u8>, BYTE_XOR, width, height, numPixels, _startAddress, m_pCurFrameBuffer->m_startAddress, m_pCurFrameBuffer->m_size);
+ 	}
+ 
+ 	m_pCurFrameBuffer->m_copiedToRdram = true;
+@@ -278,7 +278,7 @@ void copyWhiteToRDRAM(FrameBuffer * _pBuffer)
+ 
+ 		for (u32 y = 0; y < VI.height; ++y) {
+ 			for (u32 x = 0; x < VI.width; ++x) {
+-				ptr_dst[(x + y*VI.width) ^ 1] = 0xFFFF;
++				ptr_dst[(x + y*VI.width) ^ HALFIDX_XOR] = 0xFFFF;
+ 			}
+ 		}
+ 	}
+diff --git a/src/BufferCopy/ColorBufferToRDRAM.h b/src/BufferCopy/ColorBufferToRDRAM.h
+index dd48096..aba8044 100644
+--- a/src/BufferCopy/ColorBufferToRDRAM.h
++++ b/src/BufferCopy/ColorBufferToRDRAM.h
+@@ -31,7 +31,7 @@ private:
+ 
+ 	union RGBA {
+ 		struct {
+-			u8 r, g, b, a;
++			N64_WORD4(u8 r, u8 g, u8 b, u8 a); // red in the lowest byte of raw on every host
+ 		};
+ 		u32 raw;
+ 	};
+diff --git a/src/BufferCopy/DepthBufferToRDRAM.cpp b/src/BufferCopy/DepthBufferToRDRAM.cpp
+index 626490a..394f6f6 100644
+--- a/src/BufferCopy/DepthBufferToRDRAM.cpp
++++ b/src/BufferCopy/DepthBufferToRDRAM.cpp
+@@ -256,7 +256,7 @@ bool DepthBufferToRDRAM::_copy(u32 _startAddress, u32 _endAddress)
+ 						   ptr_dst,
+ 						   &DepthBufferToRDRAM::_FloatToUInt16,
+ 						   dummyTester<f32>,
+-						   1,
++						   HALFIDX_XOR,
+ 						   width,
+ 						   height,
+ 						   numPixels,
+diff --git a/src/BufferCopy/RDRAMtoColorBuffer.cpp b/src/BufferCopy/RDRAMtoColorBuffer.cpp
+index f54776e..96c3341 100644
+--- a/src/BufferCopy/RDRAMtoColorBuffer.cpp
++++ b/src/BufferCopy/RDRAMtoColorBuffer.cpp
+@@ -222,12 +222,12 @@ void RDRAMtoColorBuffer::_copyFromRDRAM(u32 _height, bool _fullAlpha)
+ 	bool bCopy;
+ 	if (m_vecAddress.empty()) {
+ 		if (m_pCurBuffer->m_size == G_IM_SIZ_16b)
+-			bCopy = _copyBufferFromRdram<u16>(address, pDst, RGBA16ToABGR32, 1, x0, y0, width, height, _fullAlpha);
++			bCopy = _copyBufferFromRdram<u16>(address, pDst, RGBA16ToABGR32, HALFIDX_XOR, x0, y0, width, height, _fullAlpha);
+ 		else
+ 			bCopy = _copyBufferFromRdram<u32>(address, pDst, RGBA32ToABGR32, 0, x0, y0, width, height, _fullAlpha);
+ 	} else {
+ 		if (m_pCurBuffer->m_size == G_IM_SIZ_16b)
+-			bCopy = _copyPixelsFromRdram<u16>(address, m_vecAddress, pDst, RGBA16ToABGR32, 1, width, height, _fullAlpha);
++			bCopy = _copyPixelsFromRdram<u16>(address, m_vecAddress, pDst, RGBA16ToABGR32, HALFIDX_XOR, width, height, _fullAlpha);
+ 		else
+ 			bCopy = _copyPixelsFromRdram<u32>(address, m_vecAddress, pDst, RGBA32ToABGR32, 0, width, height, _fullAlpha);
+ 	}
+@@ -239,7 +239,8 @@ void RDRAMtoColorBuffer::_copyFromRDRAM(u32 _height, bool _fullAlpha)
+ 		const u32 widthPixels = width*4;
+ 		for (unsigned int heightIndex = 0; heightIndex < height; ++heightIndex) {
+ 			for (unsigned int widthIndex = 0; widthIndex < widthPixels; ++widthIndex) {
+-				u8& src = *(byteData + heightIndex*widthPixels + widthIndex);
++				// byteData holds u32 pixels with red in the lowest byte.
++				u8& src = *(byteData + heightIndex*widthPixels + (widthIndex ^ LEIMG_XOR));
+ 				float& dst = *(floatData + heightIndex*widthPixels + widthIndex);
+ 				dst = src/255.0f;
+ 			}
+diff --git a/src/DepthBufferRender/DepthBufferRender.cpp b/src/DepthBufferRender/DepthBufferRender.cpp
+index 801193a..3ac0f38 100644
+--- a/src/DepthBufferRender/DepthBufferRender.cpp
++++ b/src/DepthBufferRender/DepthBufferRender.cpp
+@@ -231,7 +231,7 @@ void Rasterize(vertexi * vtx, int vertices, int dzdx)
+ 				if (trueZ < 0)
+ 					trueZ = 0;
+ 				u16 encodedZ = zLUT[trueZ];
+-				int idx = (shift + x) ^ 1;
++				int idx = (shift + x) ^ HALFIDX_XOR;
+ 				if (encodedZ < destptr[idx])
+ 					destptr[idx] = encodedZ;
+ 				z = isumm(z, dzdx);
+diff --git a/src/GBI.cpp b/src/GBI.cpp
+index 0423612..7134bdd 100644
+--- a/src/GBI.cpp
++++ b/src/GBI.cpp
+@@ -5,6 +5,14 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include "convert.h"
++
++// Big-endian port: show which microcode was detected (stderr, once per microcode)
++#ifdef GLIDEN64_BIG_ENDIAN
++#include <cstdio>
++#define BE_UCODE_TRACE(how, type, crc) fprintf(stderr, "GLideN64: microcode %s: type %d, crc 0x%08x\n", how, int(type), unsigned(crc))
++#else
++#define BE_UCODE_TRACE(how, type, crc) do {} while (0)
++#endif
+ #include "N64.h"
+ #include "GLideN64.h"
+ #include "GBI.h"
+@@ -398,7 +406,10 @@ void GBIInfo::loadMicrocode(u32 uc_start, u32 uc_dstart, u16 uc_dsize)
+ 	current.type = NONE;
+ 
+ 	// See if we can identify it by CRC
+-	const u32 uc_crc = CRC_Calculate_Strict( 0xFFFFFFFF, &RDRAM[uc_start & 0x1FFFFFFF], 4096 );
++	// The known-microcode table holds CRCs of the little-endian host byte image.
++	u8 uc_image[4096];
++	CopyRdramToLEImage(uc_image, &RDRAM[uc_start & 0x1FFFFFFF], 4096);
++	const u32 uc_crc = CRC_Calculate_Strict( 0xFFFFFFFF, uc_image, 4096 );
+ 	SpecialMicrocodeInfo infoToSearch;
+ 	infoToSearch.crc = uc_crc;
+ 	auto it = std::lower_bound(specialMicrocodes.begin(), specialMicrocodes.end(), infoToSearch,
+@@ -411,6 +422,7 @@ void GBIInfo::loadMicrocode(u32 uc_start, u32 uc_dstart, u16 uc_dsize)
+ 		current.fast3DPersp = info.fast3DPerspNorm;
+ 		current.f3dex3.legacyVertexPipeline = info.legacyVertexPipeline;
+ 		LOG(LOG_VERBOSE, "Load microcode type: %d crc: 0x%08x romname: %s", current.type, uc_crc, RSP.romname);
++		BE_UCODE_TRACE("by CRC", current.type, uc_crc);
+ 		_makeCurrent(&current);
+ 		return;
+ 	}
+@@ -466,6 +478,7 @@ void GBIInfo::loadMicrocode(u32 uc_start, u32 uc_dstart, u16 uc_dsize)
+ 			current.f3dex3.version = version;
+ 
+ 			LOG(LOG_VERBOSE, "Load microcode (%s) type: %d crc: 0x%08x romname: %s\n", uc_str, current.type, uc_crc, RSP.romname);
++			BE_UCODE_TRACE(uc_str, current.type, uc_crc);
+ 			_makeCurrent(&current);
+ 			return;
+ 		}
+@@ -561,5 +574,6 @@ void GBIInfo::loadMicrocode(u32 uc_start, u32 uc_dstart, u16 uc_dsize)
+ 	}
+ 
+ 	assert(false && "unknown ucode!!!'n");
++	BE_UCODE_TRACE("NOT RECOGNIZED", current.type, uc_crc);
+ 	_makeCurrent(&current);
+ }
+diff --git a/src/GBI.h b/src/GBI.h
+index 4e5d1c0..8a66eec 100644
+--- a/src/GBI.h
++++ b/src/GBI.h
+@@ -428,63 +428,54 @@ extern u32 G_TRISTRIP, G_TRIFAN, G_LIGHTTORDP, G_RELSEGMENT;
+ #define G_DL_PUSH		0x00
+ #define G_DL_NOPUSH		0x01
+ 
++// Structures overlaid on RDRAM. Fields inside each 32-bit word are listed in
++// little-endian host order; N64_WORD* reverses them on big-endian hosts.
+ typedef struct
+ {
+-	s16 y;
+-	s16 x;
++	N64_WORD2(s16 y, s16 x);
+ 
+-	u16 flag;
+-	s16 z;
++	N64_WORD2(u16 flag, s16 z);
+ 
+-	s16 t;
+-	s16 s;
++	N64_WORD2(s16 t, s16 s);
+ 
+ 	union {
+ 		struct
+ 		{
+-			u8 a;
+-			u8 b;
+-			u8 g;
+-			u8 r;
++			N64_WORD4(u8 a, u8 b, u8 g, u8 r);
+ 		} color;
+ 		struct
+ 		{
+-			s8 a;
+-			s8 z;	// b
+-			s8 y;	//g
+-			s8 x;	//r
++			N64_WORD4(s8 a, s8 z /* b */, s8 y /* g */, s8 x /* r */);
+ 		} normal;
+ 	};
+ } Vertex;
+ 
+ typedef struct
+ {
+-	s16 y, x;
+-	u16	ci;
+-	s16 z;
+-	s16 t, s;
++	N64_WORD2(s16 y, s16 x);
++	N64_WORD2(u16 ci, s16 z);
++	N64_WORD2(s16 t, s16 s);
+ } PDVertex;
+ 
+ typedef struct
+ {
+-	u8		v2, v1, v0, flag;
+-	s16		t0, s0;
+-	s16		t1, s1;
+-	s16		t2, s2;
++	N64_WORD4(u8 v2, u8 v1, u8 v0, u8 flag);
++	N64_WORD2(s16 t0, s16 s0);
++	N64_WORD2(s16 t1, s16 s1);
++	N64_WORD2(s16 t2, s16 s2);
+ } DKRTriangle;
+ 
+ typedef struct
+ {
+-	s16 y, x;
+-	u16 flag;
+-	s16 z;
++	N64_WORD2(s16 y, s16 x);
++	N64_WORD2(u16 flag, s16 z);
+ } SWVertex;
+ 
+ struct Light
+ {
+-	u8 type, b, g, r;
+-	u8 pad1, b2, g2, r2;
+-	s8 pad2, z, y, x;
++	N64_WORD4(u8 type, u8 b, u8 g, u8 r);
++	N64_WORD4(u8 pad1, u8 b2, u8 g2, u8 r2);
++	N64_WORD4(s8 pad2, s8 z, s8 y, s8 x);
+ };
+ 
+ // GBI commands
+diff --git a/src/Graphics/ColorBufferReader.cpp b/src/Graphics/ColorBufferReader.cpp
+index d55cc6e..150f974 100644
+--- a/src/Graphics/ColorBufferReader.cpp
++++ b/src/Graphics/ColorBufferReader.cpp
+@@ -57,7 +57,8 @@ namespace graphics {
+ 
+ 		for (u32 heightIndex = 0; heightIndex < _height; ++heightIndex) {
+ 			for (u32 widthIndex = 0; widthIndex < widthPixels; ++widthIndex) {
+-				u8& dest = *(pixelDataAlloc + heightIndex*widthPixels + widthIndex);
++				// Consumers read the result as u32 pixels with red in the lowest byte.
++				u8& dest = *(pixelDataAlloc + heightIndex*widthPixels + (widthIndex ^ LEIMG_XOR));
+ 				const float& src = *(pixelData + (heightIndex+_heightOffset)*stridePixels + widthIndex);
+ 				dest = static_cast<u8>(src*255.0);
+ 			}
+diff --git a/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp b/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp
+index 1c30b6e..716efcd 100644
+--- a/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp
++++ b/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.cpp
+@@ -1,7 +1,12 @@
+ #include "opengl_Wrapper.h"
+ #include "opengl_WrappedFunctions.h"
+ #include "Graphics/OpenGLContext/GLFunctions.h"
++#include "Types.h"
+ #include <memory>
++#include <vector>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ #include <set>
+ 
+ namespace opengl {
+@@ -257,8 +262,74 @@ namespace opengl {
+ 			ptrBindTexture(target, texture);
+ 	}
+ 
++
++	bool g_rgbaWordsAsNativeInts = true;
++
++	// GLideN64 builds RGBA8 pixels as u32 values with red in the lowest byte
++	// and hands them to GL as GL_RGBA/GL_UNSIGNED_BYTE, which is only right on
++	// little-endian hosts. Big-endian hosts (desktop GL), selected with the
++	// environment variable GLIDEN64_BE_RGBA:
++	//   rev  (default) let GL read/write native u32 pixels (GL_UNSIGNED_INT_8_8_8_8_REV)
++	//   swap           byte-swap uploads on the CPU and keep GL_UNSIGNED_BYTE
++	//   off            no conversion (diagnostics only, colors will be wrong)
++	enum class BePixelMode { Rev, Swap, Off };
++	static BePixelMode bePixelMode()
++	{
++		static const BePixelMode mode = [] {
++			const char * env = getenv("GLIDEN64_BE_RGBA");
++			BePixelMode m = BePixelMode::Rev;
++			if (env != nullptr && strcmp(env, "swap") == 0) m = BePixelMode::Swap;
++			else if (env != nullptr && strcmp(env, "off") == 0) m = BePixelMode::Off;
++#ifdef GLIDEN64_BIG_ENDIAN
++			fprintf(stderr, "GLideN64: big-endian RGBA8 pixel mode: %s\n",
++				m == BePixelMode::Rev ? "rev" : (m == BePixelMode::Swap ? "swap" : "off"));
++#endif
++			return m;
++		}();
++		return mode;
++	}
++
++	static inline bool isRgba8(GLenum format, GLenum type)
++	{
++		return type == GL_UNSIGNED_BYTE && (format == GL_RGBA || format == GL_BGRA);
++	}
++
++	static inline GLenum hostPixelType(GLenum format, GLenum type)
++	{
++#ifdef GLIDEN64_BIG_ENDIAN
++		// readbacks always use rev unless conversion is off: the caller reads u32 values
++		if (g_rgbaWordsAsNativeInts && isRgba8(format, type) && bePixelMode() != BePixelMode::Off)
++			return GL_UNSIGNED_INT_8_8_8_8_REV;
++#endif
++		return type;
++	}
++
++	// For uploads from client memory. Returns the pixel pointer to pass to GL.
++	static inline const void * hostUpload(GLenum format, GLenum & type, GLsizei width, GLsizei height,
++		const void * pixels, std::vector<u32> & tmp)
++	{
++#ifdef GLIDEN64_BIG_ENDIAN
++		if (!g_rgbaWordsAsNativeInts || !isRgba8(format, type) || bePixelMode() == BePixelMode::Off)
++			return pixels;
++		if (bePixelMode() == BePixelMode::Rev || pixels == nullptr) {
++			type = GL_UNSIGNED_INT_8_8_8_8_REV;
++			return pixels;
++		}
++		const size_t count = size_t(width) * size_t(height);
++		tmp.resize(count);
++		const u32 * src = reinterpret_cast<const u32*>(pixels);
++		for (size_t i = 0; i < count; ++i)
++			tmp[i] = __builtin_bswap32(src[i]);
++		return tmp.data();
++#else
++		return pixels;
++#endif
++	}
++
+ 	void FunctionWrapper::wrTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *pixels)
+ 	{
++		std::vector<u32> beTmp;
++		pixels = hostUpload(format, type, width, height, pixels, beTmp);
+ 		if (m_threaded_wrapper) {
+ 			int totalBytes = getTextureBytes(format, type, width, height);
+ 
+@@ -308,6 +379,7 @@ namespace opengl {
+ 
+ 	void FunctionWrapper::wrReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels)
+ 	{
++		type = hostPixelType(format, type);
+ 		if (m_threaded_wrapper)
+ 			if (pixels == nullptr) {
+ 				GlReadPixelsAsyncCommand::setBoundBuffer(GlBindBufferCommand::getBoundBuffer(GL_PIXEL_PACK_BUFFER));
+@@ -321,6 +393,8 @@ namespace opengl {
+ 
+ 	void  FunctionWrapper::wrTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels)
+ 	{
++		std::vector<u32> beTmp;
++		pixels = hostUpload(format, type, width, height, pixels, beTmp);
+ 		if (m_threaded_wrapper) {
+ 			int totalBytes = getTextureBytes(format, type, width, height);
+ 
+@@ -1283,6 +1357,8 @@ namespace opengl {
+ 
+ 	void  FunctionWrapper::wrTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels)
+ 	{
++		std::vector<u32> beTmp;
++		pixels = hostUpload(format, type, width, height, pixels, beTmp);
+ 		if (m_threaded_wrapper) {
+ 			PoolBufferPointer data;
+ 			int totalBytes = getTextureBytes(format, type, width, height);
+diff --git a/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.h b/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.h
+index ee010b4..e0421f3 100644
+--- a/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.h
++++ b/src/Graphics/OpenGLContext/ThreadedOpenGl/opengl_Wrapper.h
+@@ -16,6 +16,9 @@ using namespace moodycamel;
+ 
+ namespace opengl {
+ 
++	// false on GLES (no GL_UNSIGNED_INT_8_8_8_8_REV), see hostPixelType()
++	extern bool g_rgbaWordsAsNativeInts;
++
+ 	class FunctionWrapper
+ 	{
+ 	private:
+diff --git a/src/Graphics/OpenGLContext/opengl_GLInfo.cpp b/src/Graphics/OpenGLContext/opengl_GLInfo.cpp
+index c41c6a4..a2c3937 100644
+--- a/src/Graphics/OpenGLContext/opengl_GLInfo.cpp
++++ b/src/Graphics/OpenGLContext/opengl_GLInfo.cpp
+@@ -29,8 +29,17 @@ void APIENTRY on_gl_error(GLenum source,
+ 
+ void GLInfo::init() {
+ 	const char * strDriverVersion = reinterpret_cast<const char *>(glGetString(GL_VERSION));
++	if (strDriverVersion == nullptr) {
++		LOG(LOG_ERROR, "glGetString(GL_VERSION) returned NULL - no current OpenGL context (OpenGL 3.3 core profile required)");
++		strDriverVersion = "";
++	}
+ 	isGLESX = strstr(strDriverVersion, "OpenGL ES") != nullptr;
+ 	isGLES2 = strstr(strDriverVersion, "OpenGL ES 2") != nullptr;
++#ifdef GLIDEN64_BIG_ENDIAN
++	g_rgbaWordsAsNativeInts = !isGLESX;
++	if (isGLESX)
++		LOG(LOG_WARNING, "Big-endian host with OpenGL ES: RGBA8 pixel data is not converted, colors will be wrong.");
++#endif
+ 	if (isGLES2) {
+ 		majorVersion = 2;
+ 		minorVersion = 0;
+diff --git a/src/GraphicsDrawer.cpp b/src/GraphicsDrawer.cpp
+index 9f7796f..9cbf114 100644
+--- a/src/GraphicsDrawer.cpp
++++ b/src/GraphicsDrawer.cpp
+@@ -1241,7 +1241,7 @@ bool texturedRectDepthBufferCopy(const GraphicsDrawer::TexturedRectParams & _par
+ 		u16 * pSrc = reinterpret_cast<u16*>(TMEM) + _params.s/32;
+ 		u16 *pDst = reinterpret_cast<u16*>(RDRAM + gDP.colorImage.address);
+ 		for (u32 x = 0; x < width; ++x)
+-			pDst[(ulx + x) ^ 1] = swapword(pSrc[x]);
++			pDst[(ulx + x) ^ HALFIDX_XOR] = swapword(LE16(pSrc[x]));
+ 
+ 		return true;
+ 	}
+@@ -1322,7 +1322,7 @@ bool texturedRectPaletteMod(const GraphicsDrawer::TexturedRectParams & _params)
+ 	u16 * src = reinterpret_cast<u16*>(&TMEM[256]);
+ 	u16 * dst = reinterpret_cast<u16*>(RDRAM + gDP.colorImage.address);
+ 	for (u32 i = 0; i < 16; ++i)
+-		dst[i ^ 1] = (src[i << 2] & 0x100) ? prim16 : env16;
++		dst[i ^ HALFIDX_XOR] = (LE16(src[i << 2]) & 0x100) ? prim16 : env16;
+ 	return true;
+ }
+ 
+diff --git a/src/PaletteTexture.cpp b/src/PaletteTexture.cpp
+index 372f565..98d2cad 100644
+--- a/src/PaletteTexture.cpp
++++ b/src/PaletteTexture.cpp
+@@ -88,7 +88,7 @@ void PaletteTexture::update()
+ 	u32 * palette = (u32*)m_pbuf;
+ 	u16 *src = (u16*)&TMEM[256];
+ 	for (int i = 0; i < 256; ++i)
+-		palette[i] = swapword(src[i * 4]);
++		palette[i] = swapword(LE16(src[i * 4]));
+ 
+ 	const FramebufferTextureFormats & fbTexFormats = gfxContext.getFramebufferTextureFormats();
+ 	Context::UpdateTextureDataParams params;
+diff --git a/src/RSP.cpp b/src/RSP.cpp
+index b66c782..c43615d 100644
+--- a/src/RSP.cpp
++++ b/src/RSP.cpp
+@@ -283,7 +283,7 @@ void RSP_Init()
+ 	// get the name of the ROM
+ 	char romname[21];
+ 	for (int i = 0; i < 20; ++i)
+-		romname[i] = HEADER[(32 + i) ^ 3];
++		romname[i] = HEADER[(32 + i) ^ BYTE_XOR];
+ 	romname[20] = 0;
+ 
+ 	// remove all trailing spaces
+diff --git a/src/RSP_LoadMatrix.cpp b/src/RSP_LoadMatrix.cpp
+index 3463bdc..dd50f7a 100644
+--- a/src/RSP_LoadMatrix.cpp
++++ b/src/RSP_LoadMatrix.cpp
+@@ -21,7 +21,7 @@ bool RSP_LoadMatrix( f32 mtx[4][4], u32 address )
+ 	for (u32 i = 0; i < 4; i++) {
+ 		for (u32 j = 0; j < 4; j++) {
+ 			// Halfwords are swapped within each 32-bit word of RDRAM, hence j ^ 1.
+-			const u32 element = (i * 4 + (j ^ 1)) * 2;
++			const u32 element = (i * 4 + (j ^ HALFIDX_XOR)) * 2;
+ 			s16 integer;
+ 			u16 fraction;
+ 			memcpy(&integer, src + element, sizeof(integer));
+diff --git a/src/Textures.cpp b/src/Textures.cpp
+index 847289a..e28d943 100644
+--- a/src/Textures.cpp
++++ b/src/Textures.cpp
+@@ -1,3 +1,5 @@
++#include <cstdio>
++#include <cstdlib>
+ #include <assert.h>
+ #include <memory.h>
+ #include <algorithm>
+@@ -25,6 +27,27 @@
+ using namespace std;
+ using namespace graphics;
+ 
++
++// Big-endian hosts: decode all textures to RGBA8 by default. Mesa on big-endian
++// PowerPC swaps red and blue when unpacking GL_UNSIGNED_SHORT_5_5_5_1 /
++// GL_UNSIGNED_SHORT_4_4_4_4 textures, although the u16 values are correct.
++// GLIDEN64_BE_FORCE32=0 uses the 16-bit formats again (for fixed drivers).
++static bool beForce32bitTextures()
++{
++#ifdef GLIDEN64_BIG_ENDIAN
++	static const bool force = [] {
++		const char * env = getenv("GLIDEN64_BE_FORCE32");
++		const bool f = !(env != nullptr && env[0] == '0');
++		fprintf(stderr, "GLideN64: big-endian host, 16-bit texture formats %s\n",
++			f ? "disabled (all textures RGBA8, GLIDEN64_BE_FORCE32=0 to enable)" : "enabled");
++		return f;
++	}();
++	return force;
++#else
++	return false;
++#endif
++}
++
+ u32 GetNone(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	return 0x00000000;
+@@ -53,9 +76,9 @@ u32 GetCI4IA_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ 	const u8 color4B = Get4BitPaletteColor(offset, x, i);
+ 
+ 	if (x & 1)
+-		return IA88_RGBA4444(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF] & 0xFFFF));
++		return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF]) & 0xFFFF));
+ 	else
+-		return IA88_RGBA4444(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF] & 0xFFFF));
++		return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4IA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -63,9 +86,9 @@ u32 GetCI4IA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ 	const u8 color4B = Get4BitPaletteColor(offset, x, i);
+ 
+ 	if (x & 1)
+-		return IA88_RGBA8888(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF] & 0xFFFF));
++		return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF]) & 0xFFFF));
+ 	else
+-		return IA88_RGBA8888(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF] & 0xFFFF));
++		return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4RGBA_RGBA5551(u16 offset, u16 x, u16 i, u8 palette)
+@@ -73,9 +96,9 @@ u32 GetCI4RGBA_RGBA5551(u16 offset, u16 x, u16 i, u8 palette)
+ 	const u8 color4B = Get4BitPaletteColor(offset, x, i);
+ 
+ 	if (x & 1)
+-		return RGBA5551_RGBA5551(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF] & 0xFFFF));
++		return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF]) & 0xFFFF));
+ 	else
+-		return RGBA5551_RGBA5551(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF] & 0xFFFF));
++		return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4RGBA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -83,9 +106,9 @@ u32 GetCI4RGBA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ 	const u8 color4B = Get4BitPaletteColor(offset, x, i);
+ 
+ 	if (x & 1)
+-		return RGBA5551_RGBA8888(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF] & 0xFFFF));
++		return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B & 0x0F)) & 0x1FF]) & 0xFFFF));
+ 	else
+-		return RGBA5551_RGBA8888(static_cast<u16>(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF] & 0xFFFF));
++		return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + (palette << 4) + (color4B >> 4)) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetIA31_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -121,25 +144,25 @@ inline u8 Get8BitPaletteColor(u16 offset, u16 x, u16 i)
+ u32 GetCI8IA_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u8 color = Get8BitPaletteColor(offset, x, i);
+-	return IA88_RGBA4444(static_cast<u16>(TMEM[(0x100 + color) & 0x1FF] & 0xFFFF));
++	return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[(0x100 + color) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8IA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u8 color = Get8BitPaletteColor(offset, x, i);
+-	return IA88_RGBA8888(static_cast<u16>(TMEM[(0x100 + color) & 0x1FF] & 0xFFFF));
++	return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + color) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8RGBA_RGBA5551(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u8 color = Get8BitPaletteColor(offset, x, i);
+-	return RGBA5551_RGBA5551(static_cast<u16>(TMEM[(0x100 + color) & 0x1FF] & 0xFFFF));
++	return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[(0x100 + color) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8RGBA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u8 color = Get8BitPaletteColor(offset, x, i);
+-	return RGBA5551_RGBA8888(static_cast<u16>(TMEM[(0x100 + color) & 0x1FF] & 0xFFFF));
++	return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[(0x100 + color) & 0x1FF]) & 0xFFFF));
+ }
+ 
+ u32 GetIA44_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -168,7 +191,7 @@ u32 GetI8_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ inline u16 Get16BitColor(u16 offset, u16 x, u16 i)
+ {
+ 	u16* tmem16 = reinterpret_cast<u16*>(TMEM);
+-	return tmem16[((offset << 2) + (x ^ i)) & 0x7FF];
++	return LE16(tmem16[((offset << 2) + (x ^ i)) & 0x7FF]);
+ }
+ 
+ u32 GetI16_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -194,7 +217,7 @@ u32 GetI16_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ u32 GetCI16IA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u16 tex = Get16BitColor(offset, x, i);
+-	const u16 col = (static_cast<u16>(TMEM[0x100 + (tex & 0xFF)] & 0xFFFF));
++	const u16 col = (static_cast<u16>(LE64(TMEM[0x100 + (tex & 0xFF)]) & 0xFFFF));
+ 	const u16 c = col >> 8;
+ 	const u16 a = col & 0xFF;
+ 	return (a << 24) | (c << 16) | (c << 8) | c;
+@@ -203,7 +226,7 @@ u32 GetCI16IA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ u32 GetCI16IA_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u16 tex = Get16BitColor(offset, x, i);
+-	const u16 col = (static_cast<u16>(TMEM[0x100 + (tex & 0xFF)] & 0xFFFF));
++	const u16 col = (static_cast<u16>(LE64(TMEM[0x100 + (tex & 0xFF)]) & 0xFFFF));
+ 	const u16 c = col >> 12;
+ 	const u16 a = col & 0x0F;
+ 	return (a << 12) | (c << 8) | (c << 4) | c;
+@@ -212,13 +235,13 @@ u32 GetCI16IA_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ u32 GetCI16RGBA_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u16 tex = Get16BitColor(offset, x, i) & 0xFF;
+-	return RGBA5551_RGBA8888(((u16*)&TMEM[0x100])[tex << 2]);
++	return RGBA5551_RGBA8888(LE16(((u16*)&TMEM[0x100])[tex << 2]));
+ }
+ 
+ u32 GetCI16RGBA_RGBA5551(u16 offset, u16 x, u16 i, u8 palette)
+ {
+ 	const u16 tex = Get16BitColor(offset, x, i) & 0xFF;
+-	return RGBA5551_RGBA5551(((u16*)&TMEM[0x100])[tex << 2]);
++	return RGBA5551_RGBA5551(LE16(((u16*)&TMEM[0x100])[tex << 2]));
+ }
+ 
+ u32 GetRGBA5551_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -248,7 +271,7 @@ u32 GetIA88_RGBA4444(u16 offset, u16 x, u16 i, u8 palette)
+ inline u32 Get32BitColor(u16 offset, u16 x, u16 i)
+ {
+ 	u32* tmem32 = reinterpret_cast<u32*>(TMEM);
+-	return tmem32[((offset << 1) + (x ^ i)) & 0x3FF];
++	return LE32(tmem32[((offset << 1) + (x ^ i)) & 0x3FF]);
+ }
+ 
+ u32 GetRGBA8888_RGBA8888(u16 offset, u16 x, u16 i, u8 palette)
+@@ -269,7 +292,7 @@ inline u32 YUV_RGBA8888(u8 y, u8 u, u8 v)
+ 
+ void GetYUV_RGBA8888(u64 * src, u32 * dst, u16 x)
+ {
+-	const u32 t = (((u32*)src)[x]);
++	const u32 t = LE32(((u32*)src)[x]);
+ 	u8 y1 = (u8)t & 0xFF;
+ 	u8 v = (u8)(t >> 8) & 0xFF;
+ 	u8 y0 = (u8)(t >> 16) & 0xFF;
+@@ -304,9 +327,9 @@ u32 GetCI4IA_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 	u8 color4B = ((u8*)src)[(x >> 1) ^ (i << 1)];
+ 
+ 	if (x & 1)
+-		return IA88_RGBA4444(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B & 0x0F)] & 0xFFFF));
++		return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B & 0x0F)]) & 0xFFFF));
+ 	else
+-		return IA88_RGBA4444(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B >> 4)] & 0xFFFF));
++		return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B >> 4)]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4IA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+@@ -314,9 +337,9 @@ u32 GetCI4IA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 	u8 color4B = ((u8*)src)[(x >> 1) ^ (i << 1)];
+ 
+ 	if (x & 1)
+-		return IA88_RGBA8888(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B & 0x0F)] & 0xFFFF));
++		return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B & 0x0F)]) & 0xFFFF));
+ 	else
+-		return IA88_RGBA8888(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B >> 4)] & 0xFFFF));
++		return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B >> 4)]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4RGBA_RGBA5551_BG(u64 *src, u16 x, u16 i, u8 palette)
+@@ -324,9 +347,9 @@ u32 GetCI4RGBA_RGBA5551_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 	u8 color4B = ((u8*)src)[(x >> 1) ^ (i << 1)];
+ 
+ 	if (x & 1)
+-		return RGBA5551_RGBA5551(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B & 0x0F)] & 0xFFFF));
++		return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B & 0x0F)]) & 0xFFFF));
+ 	else
+-		return RGBA5551_RGBA5551(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B >> 4)] & 0xFFFF));
++		return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B >> 4)]) & 0xFFFF));
+ }
+ 
+ u32 GetCI4RGBA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+@@ -334,9 +357,9 @@ u32 GetCI4RGBA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 	u8 color4B = ((u8*)src)[(x >> 1) ^ (i << 1)];
+ 
+ 	if (x & 1)
+-		return RGBA5551_RGBA8888(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B & 0x0F)] & 0xFFFF));
++		return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B & 0x0F)]) & 0xFFFF));
+ 	else
+-		return RGBA5551_RGBA8888(static_cast<u16>(TMEM[256 + (palette << 4) + (color4B >> 4)] & 0xFFFF));
++		return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[256 + (palette << 4) + (color4B >> 4)]) & 0xFFFF));
+ }
+ 
+ u32 GetIA31_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+@@ -369,22 +392,22 @@ u32 GetI4_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetCI8IA_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return IA88_RGBA4444(static_cast<u16>(TMEM[256 + ((u8*)src)[x ^ (i << 1)]] & 0xFFFF));
++	return IA88_RGBA4444(static_cast<u16>(LE64(TMEM[256 + ((u8*)src)[x ^ (i << 1)]]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8IA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return IA88_RGBA8888(static_cast<u16>(TMEM[256 + ((u8*)src)[x ^ (i << 1)]] & 0xFFFF));
++	return IA88_RGBA8888(static_cast<u16>(LE64(TMEM[256 + ((u8*)src)[x ^ (i << 1)]]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8RGBA_RGBA5551_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return RGBA5551_RGBA5551(static_cast<u16>(TMEM[256 + ((u8*)src)[x ^ (i << 1)]] & 0xFFFF));
++	return RGBA5551_RGBA5551(static_cast<u16>(LE64(TMEM[256 + ((u8*)src)[x ^ (i << 1)]]) & 0xFFFF));
+ }
+ 
+ u32 GetCI8RGBA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return RGBA5551_RGBA8888(static_cast<u16>(TMEM[256 + ((u8*)src)[x ^ (i << 1)]] & 0xFFFF));
++	return RGBA5551_RGBA8888(static_cast<u16>(LE64(TMEM[256 + ((u8*)src)[x ^ (i << 1)]]) & 0xFFFF));
+ }
+ 
+ u32 GetIA44_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+@@ -409,7 +432,7 @@ u32 GetI8_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetI16_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = ((u16*)src)[x^i];
++	const u16 tex = LE16(((u16*)src)[x^i]);
+ 	u32 r = tex >> 8;
+ 	u32 g = tex & 0xFF;
+ 	u32 b = r;
+@@ -419,7 +442,7 @@ u32 GetI16_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetI16_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = ((u16*)src)[x^i];
++	const u16 tex = LE16(((u16*)src)[x^i]);
+ 	u16 r = tex >> 12;
+ 	u16 g = tex & 0x0F;
+ 	u16 b = r;
+@@ -429,8 +452,8 @@ u32 GetI16_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetCI16IA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = ((u16*)src)[x^i];
+-	const u16 col = (static_cast<u16>(TMEM[256 + (tex & 0xFF)] & 0xFFFF));
++	const u16 tex = LE16(((u16*)src)[x^i]);
++	const u16 col = (static_cast<u16>(LE64(TMEM[256 + (tex & 0xFF)]) & 0xFFFF));
+ 	const u16 c = col >> 8;
+ 	const u16 a = col & 0xFF;
+ 	return (a << 24) | (c << 16) | (c << 8) | c;
+@@ -438,8 +461,8 @@ u32 GetCI16IA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetCI16IA_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = ((u16*)src)[x^i];
+-	const u16 col = (static_cast<u16>(TMEM[256 + (tex & 0xFF)] & 0xFFFF));
++	const u16 tex = LE16(((u16*)src)[x^i]);
++	const u16 col = (static_cast<u16>(LE64(TMEM[256 + (tex & 0xFF)]) & 0xFFFF));
+ 	const u16 c = col >> 12;
+ 	const u16 a = col & 0x0F;
+ 	return (a << 12) | (c << 8) | (c << 4) | c;
+@@ -447,46 +470,46 @@ u32 GetCI16IA_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ 
+ u32 GetCI16RGBA_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = (((u16*)src)[x^i]) & 0xFF;
+-	return RGBA5551_RGBA8888(((u16*)&TMEM[256])[tex << 2]);
++	const u16 tex = (LE16(((u16*)src)[x^i])) & 0xFF;
++	return RGBA5551_RGBA8888(LE16(((u16*)&TMEM[256])[tex << 2]));
+ }
+ 
+ u32 GetCI16RGBA_RGBA5551_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	const u16 tex = (((u16*)src)[x^i]) & 0xFF;
+-	return RGBA5551_RGBA5551(((u16*)&TMEM[256])[tex << 2]);
++	const u16 tex = (LE16(((u16*)src)[x^i])) & 0xFF;
++	return RGBA5551_RGBA5551(LE16(((u16*)&TMEM[256])[tex << 2]));
+ }
+ 
+ u32 GetRGBA5551_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	u16 tex = ((u16*)src)[x^i];
++	u16 tex = LE16(((u16*)src)[x^i]);
+ 	return RGBA5551_RGBA8888(tex);
+ }
+ 
+ u32 GetRGBA5551_RGBA5551_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	u16 tex = ((u16*)src)[x^i];
++	u16 tex = LE16(((u16*)src)[x^i]);
+ 	return RGBA5551_RGBA5551(tex);
+ }
+ 
+ u32 GetIA88_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return IA88_RGBA8888(((u16*)src)[x^i]);
++	return IA88_RGBA8888(LE16(((u16*)src)[x^i]));
+ }
+ 
+ u32 GetIA88_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return IA88_RGBA4444(((u16*)src)[x^i]);
++	return IA88_RGBA4444(LE16(((u16*)src)[x^i]));
+ }
+ 
+ u32 GetRGBA8888_RGBA8888_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return ((u32*)src)[x^i];
++	return LE32(((u32*)src)[x^i]);
+ }
+ 
+ u32 GetRGBA8888_RGBA4444_BG(u64 *src, u16 x, u16 i, u8 palette)
+ {
+-	return RGBA8888_RGBA4444(((u32*)src)[x^i]);
++	return RGBA8888_RGBA4444(LE32(((u32*)src)[x^i]));
+ }
+ 
+ struct TextureLoadParameters
+@@ -1040,7 +1063,7 @@ void TextureCache::_loadBackground(CachedTexture *pTexture)
+ 
+ 	const TextureLoadParameters & loadParams =
+ 			ImageFormat::get().tlp[pTexture->format == 2 ? G_TT_RGBA16 : G_TT_NONE][pTexture->size][pTexture->format];
+-	if (loadParams.autoFormat == internalcolorFormat::RGBA8) {
++	if (beForce32bitTextures() || loadParams.autoFormat == internalcolorFormat::RGBA8) {
+ 		pTexture->textureBytes = (pTexture->width * pTexture->height) << 2;
+ 		GetTexel = loadParams.Get32BG;
+ 		glInternalFormat = loadParams.glInternalFormat32;
+@@ -1339,8 +1362,8 @@ void TextureCache::_getTextureDestData(CachedTexture& tmptex,
+ 				tx = min(x, clampSClamp) & maskSMask;
+ 
+ 				u32 taddr = ((tline + tx) ^ xorval) & 0x3ff;
+-				gr = swapword(tmem16[taddr]);
+-				ab = swapword(tmem16[taddr | 0x400]);
++				gr = swapword(LE16(tmem16[taddr]));
++				ab = swapword(LE16(tmem16[taddr | 0x400]));
+ 				pDest[j++] = (ab << 16) | gr;
+ 			}
+ 		}
+@@ -1430,7 +1453,7 @@ void TextureCache::_loadFast(u32 _tile, CachedTexture *_pTexture)
+ 	{
+ 		const TextureLoadParameters & loadParams =
+ 				ImageFormat::get().tlp[gDP.otherMode.textureLUT][_pTexture->size][_pTexture->format];
+-		if (force32bitFormat || loadParams.autoFormat == internalcolorFormat::RGBA8)
++		if (force32bitFormat || beForce32bitTextures() || loadParams.autoFormat == internalcolorFormat::RGBA8)
+ 			sizeShift = 2;
+ 	}
+ 	_pTexture->textureBytes = (_pTexture->width * _pTexture->height) << sizeShift;
+@@ -1450,7 +1473,7 @@ void TextureCache::_loadFast(u32 _tile, CachedTexture *_pTexture)
+ 	{
+ 		const TextureLoadParameters & loadParams =
+ 				ImageFormat::get().tlp[gDP.otherMode.textureLUT][_size][_format];
+-		if (force32bitFormat || loadParams.autoFormat == internalcolorFormat::RGBA8) {
++		if (force32bitFormat || beForce32bitTextures() || loadParams.autoFormat == internalcolorFormat::RGBA8) {
+ 			GetTexel = loadParams.Get32;
+ 			glInternalFormat = loadParams.glInternalFormat32;
+ 			glType = loadParams.glType32;
+@@ -1624,7 +1647,7 @@ void TextureCache::_loadAccurate(u32 _tile, CachedTexture *_pTexture)
+ 	{
+ 		const TextureLoadParameters & loadParams =
+ 			ImageFormat::get().tlp[gDP.otherMode.textureLUT][_pTexture->size][_pTexture->format];
+-		if (force32bitFormat || loadParams.autoFormat == internalcolorFormat::RGBA8)
++		if (force32bitFormat || beForce32bitTextures() || loadParams.autoFormat == internalcolorFormat::RGBA8)
+ 			sizeShift = 2;
+ 	}
+ 	_pTexture->textureBytes = (_pTexture->width * _pTexture->height) << sizeShift;
+@@ -1644,7 +1667,7 @@ void TextureCache::_loadAccurate(u32 _tile, CachedTexture *_pTexture)
+ 	{
+ 		const TextureLoadParameters & loadParams =
+ 			ImageFormat::get().tlp[gDP.otherMode.textureLUT][_size][_format];
+-		if (force32bitFormat || loadParams.autoFormat == internalcolorFormat::RGBA8) {
++		if (force32bitFormat || beForce32bitTextures() || loadParams.autoFormat == internalcolorFormat::RGBA8) {
+ 			GetTexel = loadParams.Get32;
+ 			glInternalFormat = loadParams.glInternalFormat32;
+ 			glType = loadParams.glType32;
+diff --git a/src/Types.h b/src/Types.h
+index ed1130b..8ee82a1 100644
+--- a/src/Types.h
++++ b/src/Types.h
+@@ -1,6 +1,8 @@
+ #ifndef TYPES_H
+ #define TYPES_H
+ 
++#include <stdint.h>
++
+ typedef unsigned char			u8;	/* unsigned  8-bit */
+ typedef unsigned short			u16;	/* unsigned 16-bit */
+ typedef unsigned int			u32;	/* unsigned 32-bit */
+@@ -40,6 +42,68 @@ typedef double				f64;	/* double prec floating point */
+ #define PLUGIN_PATH_SIZE 260
+ #endif
+ 
++/*
++ * Host endianness support.
++ *
++ * The emulator core keeps N64 memory (RDRAM, DMEM, IMEM, ROM header) as an
++ * array of host-native 32-bit words. Aligned 32-bit reads therefore give the
++ * same value on every host, but the position of bytes and halfwords inside a
++ * word depends on the host byte order:
++ *   little-endian host: N64 byte a is at host byte a ^ 3, halfword at a ^ 2
++ *   big-endian host:    N64 byte a is at host byte a (no swizzle)
++ *
++ * Porting rule for big-endian hosts: every value computed by the plugin must
++ * be identical to the value a little-endian host computes. Fixes are applied
++ * only at the borders: sub-word access to N64 memory (the XOR constants below),
++ * structs overlaid on N64 memory (N64_WORD* field order), buffers whose byte
++ * image must match the little-endian one, such as TMEM (LE16/LE32/LE64), and
++ * pixel data handed to OpenGL.
++ */
++#if defined(M64P_BIG_ENDIAN) || (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__) || \
++	defined(__BIG_ENDIAN__) || defined(_BIG_ENDIAN)
++#define GLIDEN64_BIG_ENDIAN 1
++#endif
++
++#ifdef GLIDEN64_BIG_ENDIAN
++#define BYTE_XOR	0	/* byte address of an 8-bit value in N64 memory     */
++#define HALF_XOR	0	/* byte address of a 16-bit value in N64 memory     */
++#define HALFIDX_XOR	0	/* index into N64 memory viewed as a u16 array      */
++#define LEIMG_XOR	3	/* host byte address -> byte a LE host would see    */
++#define LEIMG_HALFIDX_XOR 1	/* u16 index -> halfword a LE host would see */
++
++/* Fields of one 32-bit word of an N64 structure, written in little-endian
++ * host order (as GLideN64 does); reversed on big-endian hosts. */
++#define N64_WORD2(a, b)			b; a
++#define N64_WORD3(a, b, c)		c; b; a
++#define N64_WORD4(a, b, c, d)	d; c; b; a
++
++static inline u16 LE16(u16 v) { return static_cast<u16>((v << 8) | (v >> 8)); }
++static inline u32 LE32(u32 v) { return __builtin_bswap32(v); }
++static inline u64 LE64(u64 v) { return __builtin_bswap64(v); }
++#else
++#define BYTE_XOR	3
++#define HALF_XOR	2
++#define HALFIDX_XOR	1
++#define LEIMG_XOR	0
++#define LEIMG_HALFIDX_XOR 0
++
++#define N64_WORD2(a, b)			a; b
++#define N64_WORD3(a, b, c)		a; b; c
++#define N64_WORD4(a, b, c, d)	a; b; c; d
++
++/* Value a little-endian host reads from / must write to a buffer whose byte
++ * image has to be the same on all hosts (TMEM, CPU-side pixel buffers). */
++static inline u16 LE16(u16 v) { return v; }
++static inline u32 LE32(u32 v) { return v; }
++static inline u64 LE64(u64 v) { return v; }
++#endif
++
++/* Pointer into N64 memory -> the location a little-endian host would access
++ * through the same host pointer (for code that walks N64 memory positionally). */
++static inline u16 * leImg16(u16 * p) { return reinterpret_cast<u16*>(reinterpret_cast<uintptr_t>(p) ^ (LEIMG_HALFIDX_XOR << 1)); }
++static inline u8 * leImg8(u8 * p) { return reinterpret_cast<u8*>(reinterpret_cast<uintptr_t>(p) ^ LEIMG_XOR); }
++static inline const u8 * leImg8(const u8 * p) { return reinterpret_cast<const u8*>(reinterpret_cast<uintptr_t>(p) ^ LEIMG_XOR); }
++
+ template <typename T>
+ class ValueKeeper
+ {
+diff --git a/src/convert.cpp b/src/convert.cpp
+index 137c33d..c705ae5 100644
+--- a/src/convert.cpp
++++ b/src/convert.cpp
+@@ -1,3 +1,4 @@
++#include <string.h>
+ #include "convert.h"
+ 
+ const volatile unsigned char Five2Eight[32] =
+@@ -101,6 +102,13 @@ const volatile unsigned char One2Eight[2] =
+ 
+ void UnswapCopyWrap(const u8 *src, u32 srcIdx, u8 *dest, u32 destIdx, u32 destMask, u32 numBytes)
+ {
++#ifdef GLIDEN64_BIG_ENDIAN
++	// RDRAM bytes are already in N64 order on big-endian hosts, which is the
++	// byte order this function produces: a plain copy with destination wrap.
++	for (u32 i = 0; i < numBytes; ++i)
++		dest[(destIdx + i) & destMask] = src[srcIdx + i];
++	return;
++#endif
+ 	// copy leading bytes
+ 	u32 leadingBytes = srcIdx & 3;
+ 	if (leadingBytes != 0) {
+@@ -151,3 +159,19 @@ void DWordInterleaveWrap(u32 *src, u32 srcIdx, u32 srcMask, u32 numQWords)
+ 		src[idx1] = p0;
+ 	}
+ }
++
++
++void CopyRdramToLEImage(u8 *dest, const u8 *src, u32 numBytes)
++{
++#ifdef GLIDEN64_BIG_ENDIAN
++	// Produce the byte image a little-endian host gets from memcpy of the same
++	// RDRAM range (RDRAM is stored as host-native 32-bit words).
++	const uintptr_t srcAddr = reinterpret_cast<uintptr_t>(src);
++	const u8 *srcBase = src - (srcAddr & 3);
++	const u32 srcOffset = static_cast<u32>(srcAddr & 3);
++	for (u32 i = 0; i < numBytes; ++i)
++		dest[i] = srcBase[(srcOffset + i) ^ 3];
++#else
++	memcpy(dest, src, numBytes);
++#endif
++}
+diff --git a/src/convert.h b/src/convert.h
+index d5cf2a0..313fae6 100644
+--- a/src/convert.h
++++ b/src/convert.h
+@@ -15,6 +15,10 @@ void UnswapCopyWrap(const u8 *src, u32 srcIdx, u8 *dest, u32 destIdx, u32 destMa
+ 
+ void DWordInterleaveWrap(u32 *src, u32 srcIdx, u32 srcMask, u32 numQWords);
+ 
++// Copies RDRAM into a buffer whose byte image matches the one a little-endian
++// host gets with memcpy (identity on little-endian hosts).
++void CopyRdramToLEImage(u8 *dest, const u8 *src, u32 numBytes);
++
+ inline u16 swapword( u16 value )
+ {
+ #ifdef WIN32_ASM
+diff --git a/src/gDP.cpp b/src/gDP.cpp
+index a2805c4..8b5f020 100644
+--- a/src/gDP.cpp
++++ b/src/gDP.cpp
+@@ -196,7 +196,7 @@ void gDPSetTextureImage(u32 format, u32 size, u32 width, u32 address)
+ 	if (gSP.DMAOffsets.tex_offset != 0) {
+ 		if (format == G_IM_FMT_RGBA) {
+ 			u16 * t = reinterpret_cast<u16*>(RDRAM + gSP.DMAOffsets.tex_offset);
+-			gSP.DMAOffsets.tex_shift = t[gSP.DMAOffsets.tex_count ^ 1];
++			gSP.DMAOffsets.tex_shift = t[gSP.DMAOffsets.tex_count ^ HALFIDX_XOR];
+ 			gDP.textureImage.address += gSP.DMAOffsets.tex_shift;
+ 		} else {
+ 			gSP.DMAOffsets.tex_offset = 0;
+@@ -480,8 +480,8 @@ void gDPLoadTile32b(u32 uls, u32 ult, u32 lrs, u32 lrt)
+ 		for (u32 i = 0; i < width; ++i) {
+ 			c = src[addr + s + i];
+ 			ptr = ((tline + i) ^ xorval) & 0x3ff;
+-			tmem16[ptr] = c >> 16;
+-			tmem16[ptr | 0x400] = c & 0xffff;
++			tmem16[ptr] = LE16(static_cast<u16>(c >> 16));
++			tmem16[ptr | 0x400] = LE16(static_cast<u16>(c & 0xffff));
+ 		}
+ 	}
+ }
+@@ -622,12 +622,12 @@ void gDPLoadBlock32(u32 uls,u32 lrs, u32 dxt)
+ 				i += line;
+ 			ptr = ((tb + i) ^ t) & 0x3ff;
+ 			c = src[addr + i];
+-			tmem16[ptr] = c >> 16;
+-			tmem16[ptr | 0x400] = c & 0xffff;
++			tmem16[ptr] = LE16(static_cast<u16>(c >> 16));
++			tmem16[ptr | 0x400] = LE16(static_cast<u16>(c & 0xffff));
+ 			ptr = ((tb + i + 1) ^ t) & 0x3ff;
+ 			c = src[addr + i + 1];
+-			tmem16[ptr] = c >> 16;
+-			tmem16[ptr | 0x400] = c & 0xffff;
++			tmem16[ptr] = LE16(static_cast<u16>(c >> 16));
++			tmem16[ptr | 0x400] = LE16(static_cast<u16>(c & 0xffff));
+ 			j += dxt;
+ 		}
+ 	} else {
+@@ -635,8 +635,8 @@ void gDPLoadBlock32(u32 uls,u32 lrs, u32 dxt)
+ 		for (u32 i = 0; i < width; i++) {
+ 			ptr = ((tb + i) ^ 1) & 0x3ff;
+ 			c = src[addr + i];
+-			tmem16[ptr] = c >> 16;
+-			tmem16[ptr | 0x400] = c & 0xffff;
++			tmem16[ptr] = LE16(static_cast<u16>(c >> 16));
++			tmem16[ptr | 0x400] = LE16(static_cast<u16>(c & 0xffff));
+ 		}
+ 	}
+ }
+@@ -699,7 +699,7 @@ void gDPLoadBlock(u32 tile, u32 uls, u32 ult, u32 lrs, u32 dxt)
+ 	if (gDP.loadTile->size == G_IM_SIZ_32b)
+ 		gDPLoadBlock32(gDP.loadTile->uls, gDP.loadTile->lrs, dxt);
+ 	else if (gDP.loadTile->format == G_IM_FMT_YUV)
+-		memcpy(TMEM, &RDRAM[address], bytes & 0xFFF); // HACK!
++		CopyRdramToLEImage(reinterpret_cast<u8*>(TMEM), &RDRAM[address], bytes & 0xFFF); // HACK!
+ 	else {
+ 		u32 tmemAddr = gDP.loadTile->tmem;
+ 		UnswapCopyWrap(RDRAM, address, reinterpret_cast<u8*>(TMEM), tmemAddr << 3, 0xFFF, bytes);
+@@ -750,7 +750,7 @@ void gDPLoadTLUT( u32 tile, u32 uls, u32 ult, u32 lrs, u32 lrt )
+ 	int i = 0;
+ 	while (i < count) {
+ 		for (u16 j = 0; (j < 16) && (i < count); ++j, ++i) {
+-			dest[(destIdx | 0x0400) & 0x07FF] = swapword(*reinterpret_cast<u16*>(RDRAM + (address ^ 2)));
++			dest[(destIdx | 0x0400) & 0x07FF] = LE16(swapword(*reinterpret_cast<u16*>(RDRAM + (address ^ HALF_XOR))));
+ 			address += 2;
+ 			destIdx += 4;
+ 		}
+diff --git a/src/gDP.h b/src/gDP.h
+index 3e5c701..8ae6355 100644
+--- a/src/gDP.h
++++ b/src/gDP.h
+@@ -26,10 +26,16 @@
+ #define LOADTYPE_BLOCK			0
+ #define LOADTYPE_TILE			1
+ 
++// Bitfield unions over 32/64-bit RDP words. GCC allocates bitfields from the
++// least significant bit on little-endian hosts and from the most significant
++// bit on big-endian hosts. The big-endian variants list all fields (and the
++// 32-bit halves) in reverse order, so that bit positions and the u64 value are
++// the same on both hosts.
+ struct gDPCombine
+ {
+ 	union
+ 	{
++#ifndef GLIDEN64_BIG_ENDIAN
+ 		struct
+ 		{
+ 			// muxs1
+@@ -57,6 +63,33 @@ struct gDPCombine
+ 		{
+ 			u32			muxs1, muxs0;
+ 		};
++#else
++		struct
++		{
++			unsigned	_pad_muxs0	: 8;
++			unsigned	saRGB0	: 4;
++			unsigned	mRGB0	: 5;
++			unsigned	saA0	: 3;
++			unsigned	mA0	: 3;
++			unsigned	saRGB1	: 4;
++			unsigned	mRGB1	: 5;
++			unsigned	sbRGB0	: 4;
++			unsigned	sbRGB1	: 4;
++			unsigned	saA1	: 3;
++			unsigned	mA1	: 3;
++			unsigned	aRGB0	: 3;
++			unsigned	sbA0	: 3;
++			unsigned	aA0	: 3;
++			unsigned	aRGB1	: 3;
++			unsigned	sbA1	: 3;
++			unsigned	aA1	: 3;
++		};
++
++		struct
++		{
++			u32			muxs0, muxs1;
++		};
++#endif
+ 
+ 		u64				mux;
+ 	};
+@@ -69,6 +102,7 @@ struct gDPTile
+ 
+ 	union
+ 	{
++#ifndef GLIDEN64_BIG_ENDIAN
+ 		struct
+ 		{
+ 			unsigned	mirrort	: 1;
+@@ -79,6 +113,18 @@ struct gDPTile
+ 			unsigned	clamps	: 1;
+ 			unsigned	pad1	: 30;
+ 		};
++#else
++		struct
++		{
++			unsigned	pad0	: 30;
++			unsigned	clampt	: 1;
++			unsigned	mirrort	: 1;
++
++			unsigned	pad1	: 30;
++			unsigned	clamps	: 1;
++			unsigned	mirrors	: 1;
++		};
++#endif
+ 
+ 		struct
+ 		{
+@@ -140,6 +186,7 @@ struct gDPInfo
+ 	{
+ 		union
+ 		{
++#ifndef GLIDEN64_BIG_ENDIAN
+ 			struct
+ 			{
+ 				unsigned int alphaCompare : 2;
+@@ -198,11 +245,58 @@ struct gDPInfo
+ 
+ 			};
+ 
++#else
++			struct
++			{
++				unsigned int pad : 8;
++				unsigned int pipelineMode : 1;
++				unsigned int unusedColorDither : 1;
++				unsigned int cycleType : 2;
++				unsigned int texturePersp : 1;
++				unsigned int textureDetail : 2;
++				unsigned int textureLOD : 1;
++				unsigned int textureLUT : 2;
++				unsigned int textureFilter : 2;
++				unsigned int bi_lerp0 : 1;
++				unsigned int bi_lerp1 : 1;
++				unsigned int convert_one : 1;
++				unsigned int combineKey : 1;
++				unsigned int colorDither : 2;
++				unsigned int alphaDither : 2;
++				unsigned int blendMask : 4;
++				unsigned int c1_m1a : 2;
++				unsigned int c2_m1a : 2;
++				unsigned int c1_m1b : 2;
++				unsigned int c2_m1b : 2;
++				unsigned int c1_m2a : 2;
++				unsigned int c2_m2a : 2;
++				unsigned int c1_m2b : 2;
++				unsigned int c2_m2b : 2;
++				unsigned int textureEdge : 1;
++				unsigned int forceBlender : 1;
++				unsigned int alphaCvgSel : 1;
++				unsigned int cvgXAlpha : 1;
++				unsigned int depthMode : 2;
++				unsigned int cvgDest : 2;
++				unsigned int colorOnCvg : 1;
++				unsigned int imageRead : 1;
++				unsigned int depthUpdate : 1;
++				unsigned int depthCompare : 1;
++				unsigned int AAEnable : 1;
++				unsigned int depthSource : 1;
++				unsigned int alphaCompare : 2;
++			};
++
++#endif
+ 			u64			_u64;
+ 
+ 			struct
+ 			{
++#ifndef GLIDEN64_BIG_ENDIAN
+ 				u32			l, h;
++#else
++				u32			h, l;
++#endif
+ 			};
+ 		};
+ 	} otherMode;
+diff --git a/src/gSP.cpp b/src/gSP.cpp
+index ab5ada9..672b909 100644
+--- a/src/gSP.cpp
++++ b/src/gSP.cpp
+@@ -262,14 +262,15 @@ void gSPViewport( u32 v )
+ 		return;
+ 	}
+ 
+-	gSP.viewport.vscale[0] = _FIXED2FLOAT( *(s16*)&RDRAM[address +  2], 2 );
+-	gSP.viewport.vscale[1] = _FIXED2FLOAT( *(s16*)&RDRAM[address     ], 2 );
+-	gSP.viewport.vscale[2] = _FIXED2FLOAT( *(s16*)&RDRAM[address +  6], 10 );// * 0.00097847357f;
+-	gSP.viewport.vscale[3] = *(s16*)&RDRAM[address +  4];
+-	gSP.viewport.vtrans[0] = _FIXED2FLOAT( *(s16*)&RDRAM[address + 10], 2 );
+-	gSP.viewport.vtrans[1] = _FIXED2FLOAT( *(s16*)&RDRAM[address +  8], 2 );
+-	gSP.viewport.vtrans[2] = _FIXED2FLOAT( *(s16*)&RDRAM[address + 14], 10 );// * 0.00097847357f;
+-	gSP.viewport.vtrans[3] = *(s16*)&RDRAM[address + 12];
++	// Vp_t: s16 vscale[4], vtrans[4] at N64 offsets 0..14 (halfword XOR, see Types.h)
++	gSP.viewport.vscale[0] = _FIXED2FLOAT( *(s16*)&RDRAM[(address +  0) ^ HALF_XOR], 2 );
++	gSP.viewport.vscale[1] = _FIXED2FLOAT( *(s16*)&RDRAM[(address +  2) ^ HALF_XOR], 2 );
++	gSP.viewport.vscale[2] = _FIXED2FLOAT( *(s16*)&RDRAM[(address +  4) ^ HALF_XOR], 10 );// * 0.00097847357f;
++	gSP.viewport.vscale[3] = *(s16*)&RDRAM[(address +  6) ^ HALF_XOR];
++	gSP.viewport.vtrans[0] = _FIXED2FLOAT( *(s16*)&RDRAM[(address +  8) ^ HALF_XOR], 2 );
++	gSP.viewport.vtrans[1] = _FIXED2FLOAT( *(s16*)&RDRAM[(address + 10) ^ HALF_XOR], 2 );
++	gSP.viewport.vtrans[2] = _FIXED2FLOAT( *(s16*)&RDRAM[(address + 12) ^ HALF_XOR], 10 );// * 0.00097847357f;
++	gSP.viewport.vtrans[3] = *(s16*)&RDRAM[(address + 14) ^ HALF_XOR];
+ 
+ 	if (gSP.viewport.vscale[1] < 0.0f) {
+ 		if (!GBI.isNegativeY()) {
+@@ -345,13 +346,13 @@ void gSPLight( u32 l, s32 n )
+ 
+ 		Normalize( gSP.lights.xyz[n] );
+ 		u32 addrShort = addrByte >> 1;
+-		gSP.lights.pos_xyzw[n][X] = (float)(((short*)RDRAM)[(addrShort+4)^1]);
+-		gSP.lights.pos_xyzw[n][Y] = (float)(((short*)RDRAM)[(addrShort+5)^1]);
+-		gSP.lights.pos_xyzw[n][Z] = (float)(((short*)RDRAM)[(addrShort+6)^1]);
+-		gSP.lights.ca[n] = (float)(RDRAM[(addrByte +  3) ^ 3]);
+-		gSP.lights.la[n] = (float)(RDRAM[(addrByte +  7) ^ 3]);
+-		gSP.lights.qa[n] = (float)(RDRAM[(addrByte + 14) ^ 3]);
+-		gSP.lights.specularSize[n] = RDRAM[(addrByte + 15) ^ 3];
++		gSP.lights.pos_xyzw[n][X] = (float)(((short*)RDRAM)[(addrShort+4)^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Y] = (float)(((short*)RDRAM)[(addrShort+5)^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Z] = (float)(((short*)RDRAM)[(addrShort+6)^ HALFIDX_XOR]);
++		gSP.lights.ca[n] = (float)(RDRAM[(addrByte +  3) ^ BYTE_XOR]);
++		gSP.lights.la[n] = (float)(RDRAM[(addrByte +  7) ^ BYTE_XOR]);
++		gSP.lights.qa[n] = (float)(RDRAM[(addrByte + 14) ^ BYTE_XOR]);
++		gSP.lights.specularSize[n] = RDRAM[(addrByte + 15) ^ BYTE_XOR];
+ 	}
+ 
+ 	gSP.changed |= CHANGED_LIGHT;
+@@ -390,11 +391,11 @@ void gSPLightCBFD( u32 l, s32 n )
+ 
+ 		Normalize( gSP.lights.xyz[n] );
+ 		u32 addrShort = addrByte >> 1;
+-		gSP.lights.pos_xyzw[n][X] = (float)(((short*)RDRAM)[(addrShort+16)^1]);
+-		gSP.lights.pos_xyzw[n][Y] = (float)(((short*)RDRAM)[(addrShort+17)^1]);
+-		gSP.lights.pos_xyzw[n][Z] = (float)(((short*)RDRAM)[(addrShort+18)^1]);
+-		gSP.lights.pos_xyzw[n][W] = (float)(((short*)RDRAM)[(addrShort+19)^1]);
+-		gSP.lights.ca[n] = (float)(RDRAM[(addrByte + 12) ^ 3]) / 16.0f;
++		gSP.lights.pos_xyzw[n][X] = (float)(((short*)RDRAM)[(addrShort+16)^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Y] = (float)(((short*)RDRAM)[(addrShort+17)^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Z] = (float)(((short*)RDRAM)[(addrShort+18)^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][W] = (float)(((short*)RDRAM)[(addrShort+19)^ HALFIDX_XOR]);
++		gSP.lights.ca[n] = (float)(RDRAM[(addrByte + 12) ^ BYTE_XOR]) / 16.0f;
+ 	}
+ 
+ 	gSP.changed |= CHANGED_LIGHT;
+@@ -412,15 +413,15 @@ void gSPLightAcclaim(u32 l, s32 n)
+ 
+ 	if (n < 10) {
+ 		const u32 addrShort = addrByte >> 1;
+-		gSP.lights.pos_xyzw[n][X] = (f32)(((s16*)RDRAM)[(addrShort + 0) ^ 1]);
+-		gSP.lights.pos_xyzw[n][Y] = (f32)(((s16*)RDRAM)[(addrShort + 1) ^ 1]);
+-		gSP.lights.pos_xyzw[n][Z] = (f32)(((s16*)RDRAM)[(addrShort + 2) ^ 1]);
+-		gSP.lights.ca[n] = (f32)(((s16*)RDRAM)[(addrShort + 5) ^ 1]);
+-		gSP.lights.la[n] = _FIXED2FLOAT((((u16*)RDRAM)[(addrShort + 6) ^ 1]), 16);
+-		gSP.lights.qa[n] = (f32)(((u16*)RDRAM)[(addrShort + 7) ^ 1]);
+-		gSP.lights.rgb[n][R] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 6) ^ 3]), 8);
+-		gSP.lights.rgb[n][G] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 7) ^ 3]), 8);
+-		gSP.lights.rgb[n][B] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 8) ^ 3]), 8);
++		gSP.lights.pos_xyzw[n][X] = (f32)(((s16*)RDRAM)[(addrShort + 0) ^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Y] = (f32)(((s16*)RDRAM)[(addrShort + 1) ^ HALFIDX_XOR]);
++		gSP.lights.pos_xyzw[n][Z] = (f32)(((s16*)RDRAM)[(addrShort + 2) ^ HALFIDX_XOR]);
++		gSP.lights.ca[n] = (f32)(((s16*)RDRAM)[(addrShort + 5) ^ HALFIDX_XOR]);
++		gSP.lights.la[n] = _FIXED2FLOAT((((u16*)RDRAM)[(addrShort + 6) ^ HALFIDX_XOR]), 16);
++		gSP.lights.qa[n] = (f32)(((u16*)RDRAM)[(addrShort + 7) ^ HALFIDX_XOR]);
++		gSP.lights.rgb[n][R] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 6) ^ BYTE_XOR]), 8);
++		gSP.lights.rgb[n][G] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 7) ^ BYTE_XOR]), 8);
++		gSP.lights.rgb[n][B] = _FIXED2FLOATCOLOR((RDRAM[(addrByte + 8) ^ BYTE_XOR]), 8);
+ 		gSP.lights.rgb2[n][R] = gSP.lights.rgb[n][R];
+ 		gSP.lights.rgb2[n][G] = gSP.lights.rgb[n][G];
+ 		gSP.lights.rgb2[n][B] = gSP.lights.rgb[n][B];
+@@ -1225,7 +1226,7 @@ void gSPProcessVertex(u32 v, SPVertex * spVtx)
+ 					SPVertex & vtx = spVtx[v+i];
+ 					const f32 intensity = DotProduct(gSP.lookat.i_xyz[0], &vtx.nx) * 128.0f;
+ 					const s16 index = static_cast<s16>(intensity);
+-					vtx.a = _FIXED2FLOATCOLOR(RDRAM[(gSP.DMAIO_address + 128 + index) ^ 3], 8);
++					vtx.a = _FIXED2FLOATCOLOR(RDRAM[(gSP.DMAIO_address + 128 + index) ^ BYTE_XOR], 8);
+ 				}
+ 			}
+ 		}
+@@ -1346,20 +1347,20 @@ u32 gSPLoadCIVertexData(const PDVertex *orgVtx, SPVertex * spVtx, u32 v0, u32 vi
+ 			u8 *color = &RDRAM[gSP.vertexColorBase + (orgVtx->ci & 0xff)];
+ 
+ 			if (gSP.geometryMode & G_LIGHTING) {
+-				vtx.nx = _FIXED2FLOATCOLOR((s8)color[3], 7);
+-				vtx.ny = _FIXED2FLOATCOLOR((s8)color[2], 7);
+-				vtx.nz = _FIXED2FLOATCOLOR((s8)color[1], 7);
++				vtx.nx = _FIXED2FLOATCOLOR((s8)color[3 ^ LEIMG_XOR], 7);
++				vtx.ny = _FIXED2FLOATCOLOR((s8)color[2 ^ LEIMG_XOR], 7);
++				vtx.nz = _FIXED2FLOATCOLOR((s8)color[1 ^ LEIMG_XOR], 7);
+ 				if (isHWLightingAllowed()) {
+-					vtx.r = (s8)color[3];
+-					vtx.g = (s8)color[2];
+-					vtx.b = (s8)color[1];
++					vtx.r = (s8)color[3 ^ LEIMG_XOR];
++					vtx.g = (s8)color[2 ^ LEIMG_XOR];
++					vtx.b = (s8)color[1 ^ LEIMG_XOR];
+ 				}
+ 			} else {
+-				vtx.r = _FIXED2FLOATCOLOR(color[3], 8);
+-				vtx.g = _FIXED2FLOATCOLOR(color[2], 8);
+-				vtx.b = _FIXED2FLOATCOLOR(color[1], 8);
++				vtx.r = _FIXED2FLOATCOLOR(color[3 ^ LEIMG_XOR], 8);
++				vtx.g = _FIXED2FLOATCOLOR(color[2 ^ LEIMG_XOR], 8);
++				vtx.b = _FIXED2FLOATCOLOR(color[1 ^ LEIMG_XOR], 8);
+ 			}
+-			vtx.a = _FIXED2FLOATCOLOR(color[0], 8);
++			vtx.a = _FIXED2FLOATCOLOR(color[0 ^ LEIMG_XOR], 8);
+ 
+ 			++orgVtx;
+ 		}
+@@ -1407,14 +1408,14 @@ u32 gSPLoadDMAVertexData(u32 address, SPVertex * spVtx, u32 v0, u32 vi, u32 n)
+ 	for (; vi < end; vi += VNUM) {
+ 		for(u32 j = 0; j < VNUM; ++j) {
+ 			SPVertex & vtx = spVtx[vi+j];
+-			vtx.x = *(s16*)&RDRAM[address ^ 2];
+-			vtx.y = *(s16*)&RDRAM[(address + 2) ^ 2];
+-			vtx.z = *(s16*)&RDRAM[(address + 4) ^ 2];
++			vtx.x = *(s16*)&RDRAM[address ^ HALF_XOR];
++			vtx.y = *(s16*)&RDRAM[(address + 2) ^ HALF_XOR];
++			vtx.z = *(s16*)&RDRAM[(address + 4) ^ HALF_XOR];
+ 
+-			vtx.r = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 6) ^ 3]), 8);
+-			vtx.g = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 7) ^ 3]), 8);
+-			vtx.b = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 8) ^ 3]), 8);
+-			vtx.a = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 9) ^ 3]), 8);
++			vtx.r = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 6) ^ BYTE_XOR]), 8);
++			vtx.g = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 7) ^ BYTE_XOR]), 8);
++			vtx.b = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 8) ^ BYTE_XOR]), 8);
++			vtx.a = _FIXED2FLOATCOLOR((*(u8*)&RDRAM[(address + 9) ^ BYTE_XOR]), 8);
+ 
+ 			address += 10;
+ 		}
+@@ -1459,8 +1460,8 @@ u32 gSPLoadCBFDVertexData(const Vertex *orgVtx, SPVertex * spVtx, u32 v0, u32 vi
+ 			vtx.flag = orgVtx->flag;
+ 			if (gSP.geometryMode & G_LIGHTING) {
+ 				const u32 normaleAddrOffset = ((vi+j)<<1);
+-				vtx.nx = _FIXED2FLOATCOLOR(((s8*)RDRAM)[(gSP.cbfd.vertexNormalBase + normaleAddrOffset + 0) ^ 3], 7);
+-				vtx.ny = _FIXED2FLOATCOLOR(((s8*)RDRAM)[(gSP.cbfd.vertexNormalBase + normaleAddrOffset + 1) ^ 3], 7);
++				vtx.nx = _FIXED2FLOATCOLOR(((s8*)RDRAM)[(gSP.cbfd.vertexNormalBase + normaleAddrOffset + 0) ^ BYTE_XOR], 7);
++				vtx.ny = _FIXED2FLOATCOLOR(((s8*)RDRAM)[(gSP.cbfd.vertexNormalBase + normaleAddrOffset + 1) ^ BYTE_XOR], 7);
+ 				vtx.nz = _FIXED2FLOATCOLOR((s8)(orgVtx->flag & 0xFF), 7);
+ 			}
+ 			vtx.r = _FIXED2FLOATCOLOR(orgVtx->color.r, 8);
+@@ -1639,18 +1640,13 @@ void gSPT3DUXVertex(u32 a, u32 n, u32 ci)
+ 	const u32 colors = RSP_SegmentToPhysical(ci);
+ 
+ 	struct T3DUXVertex {
+-		s16 y;
+-		s16 x;
+-		u16 flag;
+-		s16 z;
++		N64_WORD2(s16 y, s16 x);
++		N64_WORD2(u16 flag, s16 z);
+ 	} *vertex = (T3DUXVertex*)&RDRAM[address];
+ 
+ 	struct T3DUXColor
+ 	{
+-		u8 a;
+-		u8 b;
+-		u8 g;
+-		u8 r;
++		N64_WORD4(u8 a, u8 b, u8 g, u8 r);
+ 	} *color = (T3DUXColor*)&RDRAM[colors];
+ 
+ 	if ((address + sizeof(T3DUXVertex)* n) > RDRAMSize)
+@@ -2004,13 +2000,13 @@ void gSPInsertMatrix( u32 where, u32 num )
+ 	for (u32 i = 0; i < 2; i++) {
+ 		if (addr < 0x20) {
+ 			// integer elements of the matrix to be changed
+-			const s16 integer = static_cast<s16>(pData[i ^ 1]);
++			const s16 integer = static_cast<s16>(pData[i ^ HALFIDX_XOR]);
+ 			const u16 fract = GetIntMatrixElement(pMtx[index + i]).second;
+ 			pMtx[index + i] = GetFloatMatrixElement(integer, fract);
+ 		} else {
+ 			// fractional elements of the matrix to be changed
+ 			const s16 integer = GetIntMatrixElement(pMtx[index + i]).first;
+-			const u16 fract = pData[i ^ 1];
++			const u16 fract = pData[i ^ HALFIDX_XOR];
+ 			pMtx[index + i] = GetFloatMatrixElement(integer, fract);
+ 		}
+ 	}
+@@ -2375,13 +2371,9 @@ void gSPSetStatus(u32 sid, u32 val)
+ struct uSprite {
+ 	u32 imagePtr;
+ 	u32 tlutPtr;
+-	s16	imageW;
+-	s16	stride;
+-	s8	imageSiz;
+-	s8	imageFmt;
+-	s16	imageH;
+-	s16	imageY;
+-	s16	imageX;
++	N64_WORD2(s16 imageW, s16 stride);
++	N64_WORD3(s8 imageSiz, s8 imageFmt, s16 imageH);
++	N64_WORD2(s16 imageY, s16 imageX);
+ 	s8	dummy[4];
+ };    /* 24 bytes */
+ 
+diff --git a/src/inc/m64p_plugin.h b/src/inc/m64p_plugin.h
+index 0f5a95d..359dc91 100644
+--- a/src/inc/m64p_plugin.h
++++ b/src/inc/m64p_plugin.h
+@@ -144,6 +144,34 @@ typedef struct {
+ 
+ typedef union {
+     unsigned int Value;
++#if defined(M64P_BIG_ENDIAN) || (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
++    /* Big-endian hosts (e.g. PowerPC): GCC allocates bitfields starting at the
++     * most significant bit, so the fields are declared in reverse order to keep
++     * the same bit positions in Value as on little-endian hosts
++     * (R_DPAD = bit 0, ..., X_AXIS = bits 16-23, Y_AXIS = bits 24-31). */
++    struct {
++        signed   Y_AXIS       : 8;
++        signed   X_AXIS       : 8;
++
++        unsigned Reserved2    : 1;
++        unsigned Reserved1    : 1;
++        unsigned L_TRIG       : 1;
++        unsigned R_TRIG       : 1;
++        unsigned U_CBUTTON    : 1;
++        unsigned D_CBUTTON    : 1;
++        unsigned L_CBUTTON    : 1;
++        unsigned R_CBUTTON    : 1;
++
++        unsigned A_BUTTON     : 1;
++        unsigned B_BUTTON     : 1;
++        unsigned Z_TRIG       : 1;
++        unsigned START_BUTTON : 1;
++        unsigned U_DPAD       : 1;
++        unsigned D_DPAD       : 1;
++        unsigned L_DPAD       : 1;
++        unsigned R_DPAD       : 1;
++    };
++#else
+     struct {
+         unsigned R_DPAD       : 1;
+         unsigned L_DPAD       : 1;
+@@ -166,6 +194,7 @@ typedef union {
+         signed   X_AXIS       : 8;
+         signed   Y_AXIS       : 8;
+     };
++#endif
+ } BUTTONS;
+ 
+ typedef struct {
+diff --git a/src/uCodes/F3DEX3.cpp b/src/uCodes/F3DEX3.cpp
+index 636639e..92aed7d 100644
+--- a/src/uCodes/F3DEX3.cpp
++++ b/src/uCodes/F3DEX3.cpp
+@@ -324,7 +324,7 @@ static void F3DEX3_TriSnake(u32 w0, u32 /*w1 - read explicitly from RDRAM*/)
+ 		// SS i0 i1 i2 | i3 i4 i5 i6 | i7  i8 ...
+ 		// RDRAM is layed out as little endian so we have the XOR with 3
+ 		// i2 i1 i0 SS | i6 i5 i4 i3 | i10 i9 ...
+-		u32 cursorLoc = (cursor++) ^ 3;
++		u32 cursorLoc = (cursor++) ^ BYTE_XOR;
+ 		if (cursorLoc >= RDRAMSize)
+ 		{
+ 			break;
+diff --git a/src/uCodes/F3DFLX2.cpp b/src/uCodes/F3DFLX2.cpp
+index 640359c..549fbb7 100644
+--- a/src/uCodes/F3DFLX2.cpp
++++ b/src/uCodes/F3DFLX2.cpp
+@@ -18,9 +18,9 @@ void F3DFLX2_LoadAlphaLight(u32 _a)
+ //	gSP.lookat.xyz[0][X] = static_cast<f32>(data[4 ^ 1]);
+ //	gSP.lookat.xyz[0][Y] = static_cast<f32>(data[5 ^ 1]);
+ //	gSP.lookat.xyz[0][Z] = static_cast<f32>(data[6 ^ 1]);
+-	gSP.lookat.xyz[0][X] = _FIXED2FLOAT(data[4 ^ 1], 8);
+-	gSP.lookat.xyz[0][Y] = _FIXED2FLOAT(data[5 ^ 1], 8);
+-	gSP.lookat.xyz[0][Z] = _FIXED2FLOAT(data[6 ^ 1], 8);
++	gSP.lookat.xyz[0][X] = _FIXED2FLOAT(data[4 ^ HALFIDX_XOR], 8);
++	gSP.lookat.xyz[0][Y] = _FIXED2FLOAT(data[5 ^ HALFIDX_XOR], 8);
++	gSP.lookat.xyz[0][Z] = _FIXED2FLOAT(data[6 ^ HALFIDX_XOR], 8);
+ 
+ 	gSP.lookatEnable = true;
+ 
+diff --git a/src/uCodes/F5Indi_Naboo.cpp b/src/uCodes/F5Indi_Naboo.cpp
+index dd78bed..050c59c 100644
+--- a/src/uCodes/F5Indi_Naboo.cpp
++++ b/src/uCodes/F5Indi_Naboo.cpp
+@@ -42,6 +42,13 @@
+ #define CAST_DMEM(type, addr) reinterpret_cast<type>(DMEM + addr)
+ #define CAST_RDRAM(type, addr) reinterpret_cast<type>(RDRAM + addr)
+ 
++// 64-bit value as a little-endian host reads it from DMEM (two native words)
++static inline u64 readDmemU64(u32 addr)
++{
++	const u32 * p = reinterpret_cast<const u32*>(DMEM + addr);
++	return (static_cast<u64>(p[1]) << 32) | p[0];
++}
++
+ static u32 G_SET_DLIST_ADDR, G_BE, G_JUMPDL, G_INDI_TEXRECT;
+ 
+ struct IndiData {
+@@ -86,7 +93,7 @@ void F5INDI_LoadSTMatrix()
+ 	const u16* mtx_f = CAST_DMEM(const u16*, 0xE60);
+ 	s32 * mtx = getIndiData().mtx_st_adjust;
+ 	for (u32 i = 0; i < 16; ++i)
+-		mtx[i] = (mtx_i[i ^ 1] << 16) | mtx_f[i ^ 1];
++		mtx[i] = (mtx_i[i ^ HALFIDX_XOR] << 16) | mtx_f[i ^ HALFIDX_XOR];
+ }
+ 
+ static
+@@ -146,7 +153,7 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 	const u32 S = ((_SHIFTR(_w1, 24, 7) << 2) + 4) & 0xFFF8;
+ 	memset(DMEM + 0xD40, 0, S);
+ 
+-	u8 L = *(DMEM + (0x58B ^ 3));
++	u8 L = *(DMEM + (0x58B ^ BYTE_XOR));
+ 	if (L == 0) {
+ 		*CAST_DMEM(u64*, 0x05B0) = 0U;
+ 		return;
+@@ -159,20 +166,20 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 		u8 * dst = DMEM + 0xD40;
+ 		const u8* data = DMEM + dataAddr;
+ 		const u8* light = DMEM + lightAddr;
+-		if (*light == 0) {
++		if (light[0 ^ LEIMG_XOR] == 0) {
+ 			const u32 count = S >> 3;
+ 			for (u32 i = 0; i < count; ++i) {
+ 				const u8* factor = DMEM + 0x158;
+-				dst[0] = (data[0] * factor[0]) >> 8;
++				dst[0 ^ LEIMG_XOR] = (data[0 ^ LEIMG_XOR] * factor[0 ^ LEIMG_XOR]) >> 8;
+ 				for (u32 j = 1; j < 4; ++j) {
+-					dst[j] = std::min(((data[j] * factor[j] * light[j]) >> 16) + dst[j], 0xFF);
++					dst[j ^ LEIMG_XOR] = std::min(((data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR] * light[j ^ LEIMG_XOR]) >> 16) + dst[j ^ LEIMG_XOR], 0xFF);
+ 				}
+ 				factor += 4;
+ 				dst += 4;
+ 				data += 4;
+-				dst[0] = (data[0] * factor[0]) >> 8;
++				dst[0 ^ LEIMG_XOR] = (data[0 ^ LEIMG_XOR] * factor[0 ^ LEIMG_XOR]) >> 8;
+ 				for (u32 j = 1; j < 4; ++j) {
+-					dst[j] = std::min(((data[j] * factor[j] * light[j]) >> 16) + dst[j], 0xFF);
++					dst[j ^ LEIMG_XOR] = std::min(((data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR] * light[j ^ LEIMG_XOR]) >> 16) + dst[j ^ LEIMG_XOR], 0xFF);
+ 				}
+ 				dst += 4;
+ 				data += 4;
+@@ -180,7 +187,7 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 		} else {
+ 			u8* offsetAddr = DMEM + 0x380;
+ 			u32 offsetAddrIdx = 0;
+-			u64 vtxAddrPos = *CAST_DMEM(u64*, 0x05B0);
++			u64 vtxAddrPos = readDmemU64(0x05B0);
+ 			const u32 factors[2] = { *CAST_DMEM(u32*, 0x158), *CAST_DMEM(u32*, 0x15C) };
+ 			const u32 count = S >> 3;
+ 			for (u32 i = 0; i < count; ++i) {
+@@ -209,7 +216,7 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 					++V;
+ 					s16 Z1 = (s16)_SHIFTR(*V, 16, 16);
+ 
+-					const u32 addr = 0x170 + offsetAddr[offsetAddrIdx ^ 3];
++					const u32 addr = 0x170 + offsetAddr[offsetAddrIdx ^ BYTE_XOR];
+ 					if (addr >= 0x1000 && showErrorMessage) {
+ 						dwnd().getDrawer().showMessage("Wrong data address detected!!! Please report to developers.\n", Milliseconds(5000));
+ 						showErrorMessage = false;
+@@ -237,28 +244,28 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 					u32 D = (_SHIFTR(*V, 24, 8) * P1) >> 16;
+ 					u32 E = (_SHIFTR(*V, 16, 8) * P1) >> 16;
+ 					u32 F = (_SHIFTR(*V, 8, 8) * P1) >> 16;
+-					u32 J = (_SHIFTR(factors[j], 0, 8) * data[0x3 ^ 3]) >> 8;
++					u32 J = (_SHIFTR(factors[j], 0, 8) * data[0x3 ^ BYTE_XOR]) >> 8;
+ 
+-					if (*light == 4) {
+-						*dst = J;
++					if (light[0 ^ LEIMG_XOR] == 4) {
++						*leImg8(dst) = J;
+ 						dst++;
+-						*dst = std::min(*dst + F, 0xFFU);
++						*leImg8(dst) = std::min(*leImg8(dst) + F, 0xFFU);
+ 						dst++;
+-						*dst = std::min(*dst + E, 0xFFU);
++						*leImg8(dst) = std::min(*leImg8(dst) + E, 0xFFU);
+ 						dst++;
+-						*dst = std::min(*dst + D, 0xFFU);
++						*leImg8(dst) = std::min(*leImg8(dst) + D, 0xFFU);
+ 						dst++;
+ 					} else {
+-						D += (_SHIFTR(factors[j], 24, 8) * data[0x0 ^ 3]) >> 8;
+-						E += (_SHIFTR(factors[j], 16, 8) * data[0x1 ^ 3]) >> 8;
+-						F += (_SHIFTR(factors[j], 8, 8) * data[0x2 ^ 3]) >> 8;
+-						*dst = J;
++						D += (_SHIFTR(factors[j], 24, 8) * data[0x0 ^ BYTE_XOR]) >> 8;
++						E += (_SHIFTR(factors[j], 16, 8) * data[0x1 ^ BYTE_XOR]) >> 8;
++						F += (_SHIFTR(factors[j], 8, 8) * data[0x2 ^ BYTE_XOR]) >> 8;
++						*leImg8(dst) = J;
+ 						dst++;
+-						*dst = std::min(F >> 1, 0xFFU);
++						*leImg8(dst) = std::min(F >> 1, 0xFFU);
+ 						dst++;
+-						*dst = std::min(E >> 1, 0xFFU);
++						*leImg8(dst) = std::min(E >> 1, 0xFFU);
+ 						dst++;
+-						*dst = std::min(D >> 1, 0xFFU);
++						*leImg8(dst) = std::min(D >> 1, 0xFFU);
+ 						dst++;
+ 					}
+ 					data += 4;
+@@ -277,7 +284,7 @@ void F5INDI_Lighting_Overlay1(u32 _w0, u32 _w1)
+ 			const u32 count = S >> 2;
+ 			for (u32 i = 0; i < count; ++i) {
+ 				for (u32 j = 0; j < 4; ++j) {
+-					dst[j] = (dst[j] * factor[j]) >> 8;
++					dst[j ^ LEIMG_XOR] = (dst[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR]) >> 8;
+ 				}
+ 				dst += 4;
+ 			}
+@@ -294,7 +301,7 @@ void F5INDI_Lighting_Overlay2(u32 _w0, u32 _w1)
+ 	const u32 S = ((_SHIFTR(_w1, 24, 7) << 2) + 4) & 0xFFF8;
+ 	memset(DMEM + 0xD40, 0, S + 8);
+ 
+-	u8 L = *(DMEM + (0x58B ^ 3));
++	u8 L = *(DMEM + (0x58B ^ BYTE_XOR));
+ 	if (L == 0) {
+ 		*CAST_DMEM(u64*, 0x05B0) = 0U;
+ 		return;
+@@ -307,27 +314,27 @@ void F5INDI_Lighting_Overlay2(u32 _w0, u32 _w1)
+ 		u8 * dst = DMEM + 0xD40;
+ 		const u8* data = DMEM + dataAddr;
+ 		const u8* light = DMEM + lightAddr;
+-		if (*light == 0) {
++		if (light[0 ^ LEIMG_XOR] == 0) {
+ 			const u32 count = S >> 3;
+ 			for (u32 i = 0; i < count; ++i) {
+ 				const u8* factor = DMEM + 0x158;
+-				dst[0] = (data[0] * factor[0]) >> 8;
++				dst[0 ^ LEIMG_XOR] = (data[0 ^ LEIMG_XOR] * factor[0 ^ LEIMG_XOR]) >> 8;
+ 				for (u32 j = 1; j < 4; ++j) {
+-					dst[j] = std::min(((data[j] * factor[j] * light[j]) >> 16) + dst[j], 0xFF);
++					dst[j ^ LEIMG_XOR] = std::min(((data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR] * light[j ^ LEIMG_XOR]) >> 16) + dst[j ^ LEIMG_XOR], 0xFF);
+ 				}
+ 				factor += 4;
+ 				dst += 4;
+ 				data += 4;
+-				dst[0] = (data[0] * factor[0]) >> 8;
++				dst[0 ^ LEIMG_XOR] = (data[0 ^ LEIMG_XOR] * factor[0 ^ LEIMG_XOR]) >> 8;
+ 				for (u32 j = 1; j < 4; ++j) {
+-					dst[j] = std::min(((data[j] * factor[j] * light[j]) >> 16) + dst[j], 0xFF);
++					dst[j ^ LEIMG_XOR] = std::min(((data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR] * light[j ^ LEIMG_XOR]) >> 16) + dst[j ^ LEIMG_XOR], 0xFF);
+ 				}
+ 				dst += 4;
+ 				data += 4;
+ 			}
+-		} else if (*light == 1) {
++		} else if (light[0 ^ LEIMG_XOR] == 1) {
+ 			u32 factor2Addr = 0x380;
+-			u64 vtxAddrPos = *CAST_DMEM(const u64*, 0x05B0);
++			u64 vtxAddrPos = readDmemU64(0x05B0);
+ 			const u32 factors[2] = { *CAST_DMEM(const u32*, 0x158), *CAST_DMEM(const u32*, 0x15C) };
+ 			const u32 count = S >> 3;
+ 			for (u32 i = 0; i < count; ++i) {
+@@ -365,17 +372,17 @@ void F5INDI_Lighting_Overlay2(u32 _w0, u32 _w1)
+ 					u32 E = (_SHIFTR(V, 16, 8) * I) >> 8;
+ 					u32 F = (_SHIFTR(V, 8, 8) * I) >> 8;
+ 					V = factors[j];
+-					u32 K = _SHIFTR(V, 0, 8) * (*data++);
+-					u32 J = _SHIFTR(V, 8, 8) * (*data++);
+-					u32 H = _SHIFTR(V, 16, 8) * (*data++);
+-					u32 G = _SHIFTR(V, 24, 8) * (*data++);
+-					*dst = K >> 8;
++					u32 K = _SHIFTR(V, 0, 8) * (*leImg8(data++));
++					u32 J = _SHIFTR(V, 8, 8) * (*leImg8(data++));
++					u32 H = _SHIFTR(V, 16, 8) * (*leImg8(data++));
++					u32 G = _SHIFTR(V, 24, 8) * (*leImg8(data++));
++					*leImg8(dst) = K >> 8;
+ 					dst++;
+-					*dst = std::min(*dst + ((F * J) >> 22), 0xFFU);
++					*leImg8(dst) = std::min(*leImg8(dst) + ((F * J) >> 22), 0xFFU);
+ 					dst++;
+-					*dst = std::min(*dst + ((E * H) >> 22), 0xFFU);
++					*leImg8(dst) = std::min(*leImg8(dst) + ((E * H) >> 22), 0xFFU);
+ 					dst++;
+-					*dst = std::min(*dst + ((D * G) >> 22), 0xFFU);
++					*leImg8(dst) = std::min(*leImg8(dst) + ((D * G) >> 22), 0xFFU);
+ 					dst++;
+ 					factor2Addr += 4;
+ 				}
+@@ -412,10 +419,10 @@ void F5INDI_Lighting_Overlay2(u32 _w0, u32 _w1)
+ 						P1 = P & 0xFFFF;
+ 
+ 					const u8* factor = DMEM + 0x158 + j * 4;
+-					dst[0] = (data[0] * factor[0]) >> 8;
++					dst[0 ^ LEIMG_XOR] = (data[0 ^ LEIMG_XOR] * factor[0 ^ LEIMG_XOR]) >> 8;
+ 					const u8* light = DMEM + lightAddr;
+ 					for (u32 k = 1; k < 4; ++k) {
+-						dst[k] = std::min(((((light[k] * P1) >> 16) * data[k] * factor[k] + 0x8000) >> 16) + dst[k], 0xFFU);
++						dst[k ^ LEIMG_XOR] = std::min(((((light[k ^ LEIMG_XOR] * P1) >> 16) * data[k ^ LEIMG_XOR] * factor[k ^ LEIMG_XOR] + 0x8000) >> 16) + dst[k ^ LEIMG_XOR], 0xFFU);
+ 					}
+ 					dst += 4;
+ 					data += 4;
+@@ -443,12 +450,12 @@ void F5INDI_Lighting_Basic(u32 _w0, u32 _w1)
+ 	u8 * dst = DMEM + 0xD40;
+ 	while (count > 0) {
+ 		for (u32 j = 0; j < 8; ++j) {
+-			dst[j] = (data[j] * factor[j]) >> 8;
++			dst[j ^ LEIMG_XOR] = (data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR]) >> 8;
+ 		}
+ 		dst += 8;
+ 		data += 8;
+ 		for (u32 j = 0; j < 8; ++j) {
+-			dst[j] = (data[j] * factor[j]) >> 8;
++			dst[j ^ LEIMG_XOR] = (data[j ^ LEIMG_XOR] * factor[j ^ LEIMG_XOR]) >> 8;
+ 		}
+ 		dst += 8;
+ 		data += 8;
+@@ -464,7 +471,7 @@ void F5INDI_RebuildAndAdjustColors(u32 _w0, u32 _w1)
+ 	const u16* data = CAST_DMEM(const u16*, addr);
+ 	std::vector<u32> vres(count);
+ 	for (u32 i = 0; i < count; ++i) {
+-		u16 V = data[i ^ 1];
++		u16 V = data[i ^ HALFIDX_XOR];
+ 		u32 R = (V >> 8) & 0xF8;
+ 		u32 G = (V & 0x7E0) >> 3;
+ 		u32 B = (V & 0x1F) << 3;
+@@ -482,16 +489,16 @@ const SWVertex * F5INDI_LoadVtx(u32 _w0, u32 _w1, std::vector<SWVertex> & _vres)
+ 	const u32 base_addr = *CAST_DMEM(const u32*, 0x154);
+ 	u32 * pres = reinterpret_cast<u32*>(_vres.data());
+ 	const u16* v0_data = CAST_DMEM(const u16*, 0x128);
+-	const u16 X0 = v0_data[0x0 ^ 1];
+-	const u16 Y0 = v0_data[0x1 ^ 1];
+-	const u16 Z0 = v0_data[0x2 ^ 1];
++	const u16 X0 = v0_data[0x0 ^ HALFIDX_XOR];
++	const u16 Y0 = v0_data[0x1 ^ HALFIDX_XOR];
++	const u16 Z0 = v0_data[0x2 ^ HALFIDX_XOR];
+ 	for (u32 i = 0; i < count; ++i) {
+-		const u32 rdram_addr = dmem_data[i ^ 1] * 6 + base_addr;
++		const u32 rdram_addr = dmem_data[i ^ HALFIDX_XOR] * 6 + base_addr;
+ 		const u16* rdram_data = CAST_RDRAM(const u16*, (rdram_addr & 0x00FFFFF8));
+ 		const u32 shift = (rdram_addr & 7) >> 1;
+-		const u16 X = rdram_data[(shift + 0) ^ 1] + X0;
+-		const u16 Y = rdram_data[(shift + 1) ^ 1] + Y0;
+-		const u16 Z = rdram_data[(shift + 2) ^ 1] + Z0;
++		const u16 X = rdram_data[(shift + 0) ^ HALFIDX_XOR] + X0;
++		const u16 Y = rdram_data[(shift + 1) ^ HALFIDX_XOR] + Y0;
++		const u16 Z = rdram_data[(shift + 2) ^ HALFIDX_XOR] + Z0;
+ 		*pres++ = (X << 16) | Y;
+ 		*pres++ = Z << 16;
+ 	}
+@@ -505,17 +512,17 @@ const SWVertex * F5INDI_AdjustVtx(u32 _w0, u32 _w1, std::vector<SWVertex> & _vre
+ 	if (*CAST_DMEM(const u64*, 0x128) == 0)
+ 		return CAST_DMEM(const SWVertex*, dmem_addr);
+ 	const u16* v0_data = CAST_DMEM(const u16*, 0x128);
+-	const u16 X0 = v0_data[0x0 ^ 1];
+-	const u16 Y0 = v0_data[0x1 ^ 1];
+-	const u16 Z0 = v0_data[0x2 ^ 1];
++	const u16 X0 = v0_data[0x0 ^ HALFIDX_XOR];
++	const u16 Y0 = v0_data[0x1 ^ HALFIDX_XOR];
++	const u16 Z0 = v0_data[0x2 ^ HALFIDX_XOR];
+ 	const u32 count = _SHIFTR(_w1, 24, 7);
+ 	_vres.resize(count);
+ 	u32 * pres = reinterpret_cast<u32*>(_vres.data());
+ 	const u16* dmem_data = CAST_DMEM(const u16*, dmem_addr);
+ 	for (u32 i = 0; i < count; ++i) {
+-		const u16 X = dmem_data[0x0 ^ 1] + X0;
+-		const u16 Y = dmem_data[0x1 ^ 1] + Y0;
+-		const u16 Z = dmem_data[0x2 ^ 1] + Z0;
++		const u16 X = dmem_data[0x0 ^ HALFIDX_XOR] + X0;
++		const u16 Y = dmem_data[0x1 ^ HALFIDX_XOR] + Y0;
++		const u16 Z = dmem_data[0x2 ^ HALFIDX_XOR] + Z0;
+ 		*pres++ = (X << 16) | Y;
+ 		*pres++ = Z << 16;
+ 		dmem_data += 4;
+@@ -562,7 +569,7 @@ void F5INDI_MoveMem(u32 _w0, u32 _w1)
+ 
+ 	case 0x00300000:
+ 		// Set num of lights
+-		*(DMEM + (0x058B^3)) = static_cast<u8>(_w1 >> 24);
++		*(DMEM + (0x058B^ BYTE_XOR)) = static_cast<u8>(_w1 >> 24);
+ 		break;
+ 
+ 	case 0x00500000:
+@@ -579,7 +586,7 @@ void F5INDI_MoveMem(u32 _w0, u32 _w1)
+ 			const u32 F = (_w0 >> 22);
+ 			if ((F & 2) != 0)
+ 				F5INDI_RebuildAndAdjustColors(_w0, _w1);
+-			const u8 L = *(DMEM + (0x58B ^ 3));
++			const u8 L = *(DMEM + (0x58B ^ BYTE_XOR));
+ 			const u32 C = _SHIFTR(_w1, 24, 8) | L;
+ 			if ((C & 0x80) == 0) {
+ 				if ((F & 1) != 0)
+@@ -633,15 +640,15 @@ void F5INDI_CalcST(const u32* params, u32 * _st)
+ 	for (u32 i = 0; i < num; ++i) {
+ 		const u32 idx = _SHIFTR(params[i + 4], 0, 8);
+ 		const s16 * coords = CAST_DMEM(const s16*, 0x170 + idx);
+-		s16 X = coords[0x0 ^ 1];
+-		s16 Y = coords[0x1 ^ 1];
+-		s16 Z = coords[0x2 ^ 1];
++		s16 X = coords[0x0 ^ HALFIDX_XOR];
++		s16 Y = coords[0x1 ^ HALFIDX_XOR];
++		s16 Z = coords[0x2 ^ HALFIDX_XOR];
+ 		s32 X1 = X * mtx[0 + 4 * 0] + Y * mtx[0 + 4 * 1] + Z * mtx[0 + 4 * 2] + mtx[0 + 4 * 3];
+ 		s32 Y1 = X * mtx[1 + 4 * 0] + Y * mtx[1 + 4 * 1] + Z * mtx[1 + 4 * 2] + mtx[1 + 4 * 3];
+ 		s32 Z1 = X * mtx[2 + 4 * 0] + Y * mtx[2 + 4 * 1] + Z * mtx[2 + 4 * 2] + mtx[2 + 4 * 3];
+-		X1 -= static_cast<s32>(static_cast<u32>(subs[0x0 ^ 1]) << 16);
+-		Y1 -= static_cast<s32>(static_cast<u32>(subs[0x1 ^ 1]) << 16);
+-		Z1 -= static_cast<s32>(static_cast<u32>(subs[0x2 ^ 1]) << 16);
++		X1 -= static_cast<s32>(static_cast<u32>(subs[0x0 ^ HALFIDX_XOR]) << 16);
++		Y1 -= static_cast<s32>(static_cast<u32>(subs[0x1 ^ HALFIDX_XOR]) << 16);
++		Z1 -= static_cast<s32>(static_cast<u32>(subs[0x2 ^ HALFIDX_XOR]) << 16);
+ 		u64 X2 = static_cast<u64>(X1);
+ 		u64 X2_2 = (X2 * X2) >> 16;
+ 		u64 Y2 = static_cast<u64>(Y1);
+@@ -656,8 +663,8 @@ void F5INDI_CalcST(const u32* params, u32 * _st)
+ 		D = 0xFFFFFFFF / (D * 0x300);
+ 		u32 V = static_cast<u32>((D * X2) >> 16);
+ 		u32 W = static_cast<u32>((D * Y2) >> 16);
+-		u32 S = (V * muls[0x0 ^ 1]) >> 16;
+-		u32 T = (W * muls[0x1 ^ 1]) >> 16;
++		u32 S = (V * muls[0x0 ^ HALFIDX_XOR]) >> 16;
++		u32 T = (W * muls[0x1 ^ HALFIDX_XOR]) >> 16;
+ 		_st[i] = (S << 16) | T;
+ 	}
+ }
+@@ -874,22 +881,22 @@ void F5INDI_GenParticlesVertices()
+ 	while (U != 0) {
+ 		SWVertex * vertex = CAST_DMEM(SWVertex*, vtxAddr);
+ 		u16* light = CAST_DMEM(u16*, lightAddr);
+-		u16 F = (((light[0x0 ^ 1] << 12) + light[0x1 ^ 1] * corrector) << 4) >> 16;
++		u16 F = (((light[0x0 ^ HALFIDX_XOR] << 12) + light[0x1 ^ HALFIDX_XOR] * corrector) << 4) >> 16;
+ 		bool endCycle = false;
+ 		if ((M & 0x2000) == 0) {
+ 			// Step 2
+ 			s16 F1;
+ 			do {
+-				F = (((light[0x0 ^ 1] << 12) + light[0x1 ^ 1] * corrector) << 4) >> 16;
++				F = (((light[0x0 ^ HALFIDX_XOR] << 12) + light[0x1 ^ HALFIDX_XOR] * corrector) << 4) >> 16;
+ 				F1 = F + 0xF000;
+ 				if (F1 < 0) {
+-					light[0x0 ^ 1] = F;
++					light[0x0 ^ HALFIDX_XOR] = F;
+ 					if ((M & 0x40) != 0)
+ 						vertex->flag = (((F >> 4)&0xFC) << 8) | (vertex->flag & 0xFF);
+ 					if ((M & 0x20) != 0)
+ 						vertex->flag = ((F >> 4) & 0xFC) | (vertex->flag & 0xFF00);
+ 				} else {
+-					light[0x0 ^ 1] = 0U;
++					light[0x0 ^ HALFIDX_XOR] = 0U;
+ 					if ((M & 0x4000) != 0) {
+ 						//const u32 dpc_clock = *REG.DPC_CLOCK;
+ 						const u32 dpc_clock = static_cast<u32>(time(NULL)) - dpc_clock0;
+@@ -1437,7 +1444,7 @@ void F5Naboo_CopyData00()
+ 	memcpy(DMEM + 0xC68, RDRAM + _SHIFTR(params[1], 8, 24), 0xF0);
+ 
+ 	// Step 6
+-	*(DMEM + (0x37E ^ 3)) = 0xFF;
++	*(DMEM + (0x37E ^ BYTE_XOR)) = 0xFF;
+ 
+ 	const u32 data_D58[] = {
+ 		0x06000628
+@@ -1468,9 +1475,9 @@ void F5Naboo_PrepareAndDrawTriangle(const u32 _vert[3], GraphicsDrawer & _drawer
+ 		return;
+ 
+ 	const u16 A = _SHIFTR(*CAST_DMEM(const u32*, 0x100), 8, 16);
+-	const u8 B = *(DMEM + (0x103 ^ 3));
++	const u8 B = *(DMEM + (0x103 ^ BYTE_XOR));
+ 	const u32 C = A | B;
+-	CAST_DMEM(u16*, 0x100)[0x0 ^ 1] = C;
++	CAST_DMEM(u16*, 0x100)[0x0 ^ HALFIDX_XOR] = C;
+ 
+ 	auto doCommands = [](u32 addr)
+ 	{
+@@ -1506,7 +1513,7 @@ void F5Naboo_PrepareAndDrawTriangle(const u32 _vert[3], GraphicsDrawer & _drawer
+ 	*CAST_DMEM(u32*, 0xE70) = E;
+ 	const u32 F = E | 0x00100000;
+ 	*CAST_DMEM(u32*, 0xE60) = F;
+-	const u8 G = *(DMEM + (0x101 ^ 3));
++	const u8 G = *(DMEM + (0x101 ^ BYTE_XOR));
+ 	if (G != 0) {
+ 		doCommands(0xE50 + G);
+ 	}
+@@ -1529,16 +1536,16 @@ void F5Naboo_DrawPolygons()
+ 		// Step 2
+ 		u32 GG = data.EE - data.DD;
+ 		const u16* idx16 = CAST_DMEM(const u16*, GG);
+-		const u32 Idx1 = (idx16[0x09 ^ 1] + data.CC) >> 1;
+-		const u32 Idx2 = (idx16[0x0A ^ 1] + data.CC) >> 1;
+-		const u32 Idx3 = (idx16[0x0B ^ 1] + data.CC) >> 1;
+-		const u32 Idx4 = (idx16[0x0E ^ 1] + data.CC) >> 1;
++		const u32 Idx1 = (idx16[0x09 ^ HALFIDX_XOR] + data.CC) >> 1;
++		const u32 Idx2 = (idx16[0x0A ^ HALFIDX_XOR] + data.CC) >> 1;
++		const u32 Idx3 = (idx16[0x0B ^ HALFIDX_XOR] + data.CC) >> 1;
++		const u32 Idx4 = (idx16[0x0E ^ HALFIDX_XOR] + data.CC) >> 1;
+ 
+ 		idx16 = CAST_DMEM(const u16*, 0xD58);
+-		const u32 VtxAddr1 = idx16[Idx1 ^ 1];
+-		const u32 VtxAddr2 = idx16[Idx2 ^ 1];
+-		const u32 VtxAddr3 = idx16[Idx3 ^ 1];
+-		const u32 VtxAddr4 = idx16[Idx4 ^ 1];
++		const u32 VtxAddr1 = idx16[Idx1 ^ HALFIDX_XOR];
++		const u32 VtxAddr2 = idx16[Idx2 ^ HALFIDX_XOR];
++		const u32 VtxAddr3 = idx16[Idx3 ^ HALFIDX_XOR];
++		const u32 VtxAddr4 = idx16[Idx4 ^ HALFIDX_XOR];
+ 
+ 		const u32 v1 = (VtxAddr1 - 0x600) / 40;
+ 		const u32 v2 = (VtxAddr2 - 0x600) / 40;
+@@ -1563,39 +1570,39 @@ void F5Naboo_DrawPolygons()
+ 
+ 	auto Step3 = [&](u32 GG) {
+ 		const u16* idx16 = CAST_DMEM(const u16*, GG);
+-		const u32 Idx1 = idx16[0x09 ^ 1] + data.CC;
+-		const u32 Idx2 = idx16[0x0A ^ 1] + data.CC;
+-		const u32 Idx3 = idx16[0x0B ^ 1] + data.CC;
++		const u32 Idx1 = idx16[0x09 ^ HALFIDX_XOR] + data.CC;
++		const u32 Idx2 = idx16[0x0A ^ HALFIDX_XOR] + data.CC;
++		const u32 Idx3 = idx16[0x0B ^ HALFIDX_XOR] + data.CC;
+ 		const u32 idxs[3] = { Idx1, Idx2, Idx3 };
+ 		idx16 = CAST_DMEM(const u16*, 0xD58);
+ 		u32 vtxIdx[3];
+ 		u32 alphaSum = 0;
+ 		for (u32 i = 0; i < 3; ++i)
+ 		{
+-			const u32 vtxAddr = idx16[(idxs[i]/2) ^ 1];
++			const u32 vtxAddr = idx16[(idxs[i]/2) ^ HALFIDX_XOR];
+ 			vtxIdx[i] = (vtxAddr - 0x600) / 40;
+ 			SPVertex & vtx = drawer.getVertex(vtxIdx[i]);
+ 			u8* color = DMEM + 0x0B78 + idxs[i] * 2 + (data.HH & 0xFFF);
+-			vtx.r = _FIXED2FLOATCOLOR(color[0x0 ^ 3], 8);
+-			vtx.g = _FIXED2FLOATCOLOR(color[0x1 ^ 3], 8);
+-			vtx.b = _FIXED2FLOATCOLOR(color[0x2 ^ 3], 8);
+-			vtx.a = _FIXED2FLOATCOLOR(color[0x3 ^ 3], 8);
+-			alphaSum += color[0x3 ^ 3];
++			vtx.r = _FIXED2FLOATCOLOR(color[0x0 ^ BYTE_XOR], 8);
++			vtx.g = _FIXED2FLOATCOLOR(color[0x1 ^ BYTE_XOR], 8);
++			vtx.b = _FIXED2FLOATCOLOR(color[0x2 ^ BYTE_XOR], 8);
++			vtx.a = _FIXED2FLOATCOLOR(color[0x3 ^ BYTE_XOR], 8);
++			alphaSum += color[0x3 ^ BYTE_XOR];
+ 		}
+ 		if (data.HH == 0) {
+ 			*CAST_DMEM(u32*, 0x100) = 0;
+ 			F5Naboo_PrepareAndDrawTriangle(vtxIdx, drawer);
+ 		} else {
+ 			if (alphaSum == 0) {
+-				*(DMEM + (0x103 ^ 3)) = 0x00;
++				*(DMEM + (0x103 ^ BYTE_XOR)) = 0x00;
+ 				F5Naboo_PrepareAndDrawTriangle(vtxIdx, drawer);
+ 			} else {
+ 				if (data.HH > 0) {
+-					*(DMEM + (0x103 ^ 3)) = 0x10;
++					*(DMEM + (0x103 ^ BYTE_XOR)) = 0x10;
+ 					F5Naboo_PrepareAndDrawTriangle(vtxIdx, drawer);
+ 				} else {
+ 					if (alphaSum != 0x02FD) { // 0xFF * 3
+-						*(DMEM + (0x103 ^ 3)) = 0x00;
++						*(DMEM + (0x103 ^ BYTE_XOR)) = 0x00;
+ 						F5Naboo_PrepareAndDrawTriangle(vtxIdx, drawer);
+ 					} else {
+ 						u32 alphaSum2 = 0;
+@@ -1603,16 +1610,16 @@ void F5Naboo_DrawPolygons()
+ 						for (u32 i = 0; i < 3; ++i) {
+ 							u32 offset = 0xB00 + idxs[i] * 2 + (data.HH & 0xFFF);
+ 							u8* color = DMEM + offset;
+-							alphas[i] = color[0x3 ^ 3];
++							alphas[i] = color[0x3 ^ BYTE_XOR];
+ 							alphaSum2 += alphas[i];
+ 						}
+ 						if (alphaSum2 == 0) {
+ 							SPVertex & vtx = drawer.getVertex(vtxIdx[0]);
+ 							vtx.a = _FIXED2FLOATCOLOR(alphas[0], 8);
+-							*(DMEM + (0x103 ^ 3)) = 0x20;
++							*(DMEM + (0x103 ^ BYTE_XOR)) = 0x20;
+ 							F5Naboo_PrepareAndDrawTriangle(vtxIdx, drawer);
+ 						} else {
+-							*(DMEM + (0x103 ^ 3)) = 0x10;
++							*(DMEM + (0x103 ^ BYTE_XOR)) = 0x10;
+ 							for (u32 i = 0; i < 3; ++i) {
+ 								SPVertex & vtx = drawer.getVertex(vtxIdx[i]);
+ 								vtx.a = _FIXED2FLOATCOLOR(alphas[i], 8);
+@@ -1684,7 +1691,7 @@ struct NabooVertexData {
+ 	u16 K, L, M, N, I, J;
+ 	union {
+ 		struct {
+-			u8 a, b, g, r;
++			N64_WORD4(u8 a, u8 b, u8 g, u8 r);
+ 		};
+ 		u32 color;
+ 	} color1, color2;
+@@ -1805,8 +1812,8 @@ void F5Naboo_GenVertices0C()
+ 	const u32 _DD4 = *CAST_DMEM(const u32*, 0xDD4);
+ 	const u32 _DD6 = _SHIFTL(_SHIFTR(_DD4, 0, 16), 16, 16);
+ 	const u32 _DD8 = *CAST_DMEM(const u32*, 0xDD8);
+-	const u8 RR = *(DMEM + (0x0FC ^ 3));
+-	const u8 HH = *(DMEM + (0x0FD ^ 3));
++	const u8 RR = *(DMEM + (0x0FC ^ BYTE_XOR));
++	const u8 HH = *(DMEM + (0x0FD ^ BYTE_XOR));
+ 
+ 	auto PrepareVertexDataStep4_7 = [&](u32 _addr, NabooVertexData & _vd) {
+ 		const u32 factor = 0xFFFE - _vd.M - _vd.N;
+@@ -1819,8 +1826,8 @@ void F5Naboo_GenVertices0C()
+ 		u32 U2 = *CAST_DMEM(const u32*, _addr + 0x78);
+ 		u8 u1 = ((U1 & 0xFF) + RR) & 0xFF;
+ 		u8 u2 = ((U2 & 0xFF) + HH) & 0xFF;
+-		u32 u3 = u32(static_cast<s8>(*(DMEM + ((0x380 + u1) ^ 3))));
+-		u32 u4 = u32(static_cast<s8>(*(DMEM + ((0x380 + u2) ^ 3))));
++		u32 u3 = u32(static_cast<s8>(*(DMEM + ((0x380 + u1) ^ BYTE_XOR))));
++		u32 u4 = u32(static_cast<s8>(*(DMEM + ((0x380 + u2) ^ BYTE_XOR))));
+ 		u32 L1 = _SHIFTL(_SHIFTR(_E28, 0, 16), 16, 16) | _SHIFTR(_E20, 0, 16);
+ 		u32 L2 = _SHIFTL(_SHIFTR(_DD8, 0, 16), 16, 16) | _SHIFTR(_DD0, 0, 16);
+ 		u16 u5 = (u3 * L1 + u4 * L2) >> 16;
+@@ -1829,7 +1836,7 @@ void F5Naboo_GenVertices0C()
+ 		_vd.vtx.y = ((0x7FFF - _vd.J) * u7 + _vd.J * _SHIFTR(_E24, 0, 16)) >> 16;
+ 
+ 		// Step 6
+-		u8 A1 = *(DMEM + ((0x4FF + u4)^3));
++		u8 A1 = *(DMEM + ((0x4FF + u4)^ BYTE_XOR));
+ 		u16 factor1 = 0xFF - A1;
+ 		u16 factor2 = 0xFF * A1;
+ 		u8 Va = (factor1 * _SHIFTR(U2, 24, 8) + factor2) >> 8;
+@@ -1884,9 +1891,9 @@ void F5Naboo_GenVertices0C()
+ 
+ 	// Step 10
+ 	const u16* v0_data = CAST_DMEM(const u16*, 0x128);
+-	const u16 X0 = v0_data[0x0 ^ 1];
+-	const u16 Y0 = v0_data[0x1 ^ 1];
+-	const u16 Z0 = v0_data[0x2 ^ 1];
++	const u16 X0 = v0_data[0x0 ^ HALFIDX_XOR];
++	const u16 Y0 = v0_data[0x1 ^ HALFIDX_XOR];
++	const u16 Z0 = v0_data[0x2 ^ HALFIDX_XOR];
+ 	const bool needAdjustVertices = (X0 | Y0 | Z0) != 0;
+ 
+ 	auto processVertices = [&](u32 _param, u32 _dmemSrcAddr, u32 _dstOffset) {
+@@ -1918,10 +1925,10 @@ void F5Naboo_GenVertices0C()
+ 	NabooData & data = getNabooData();
+ 	u8* params8 = RDRAM + RSP.PC[RSP.PCi];
+ 	u16* params16 = reinterpret_cast<u16*>(params8);
+-	data.AA = params16[0x6 ^ 1];
+-	data.BB = params16[0x7 ^ 1];
+-	data.CC = params8[0x1 ^ 3];
+-	data.TT = params8[0x5 ^ 3];
++	data.AA = params16[0x6 ^ HALFIDX_XOR];
++	data.BB = params16[0x7 ^ HALFIDX_XOR];
++	data.CC = params8[0x1 ^ BYTE_XOR];
++	data.TT = params8[0x5 ^ BYTE_XOR];
+ 	data.EE = dmemSrcAddr;
+ 	data.HH = _SHIFTR(*CAST_DMEM(const u32*, 0xDB8), 16, 16);
+ 	data.DD = 0;
+@@ -2123,9 +2130,9 @@ void F5Naboo_GenVertices09()
+ 
+ 	// Step 9
+ 	const u16* v0_data = CAST_DMEM(const u16*, 0x128);
+-	const u16 X0 = v0_data[0x0 ^ 1];
+-	const u16 Y0 = v0_data[0x1 ^ 1];
+-	const u16 Z0 = v0_data[0x2 ^ 1];
++	const u16 X0 = v0_data[0x0 ^ HALFIDX_XOR];
++	const u16 Y0 = v0_data[0x1 ^ HALFIDX_XOR];
++	const u16 Z0 = v0_data[0x2 ^ HALFIDX_XOR];
+ 	const bool needAdjustVertices = (X0 | Y0 | Z0) != 0;
+ 
+ 	auto processVertices = [&](u32 _param, u32 _dmemSrcAddr, u32 _dstOffset) {
+@@ -2157,10 +2164,10 @@ void F5Naboo_GenVertices09()
+ 	NabooData & data = getNabooData();
+ 	u8* params8 = RDRAM + RSP.PC[RSP.PCi];
+ 	u16* params16 = reinterpret_cast<u16*>(params8);
+-	data.AA = params16[0x6 ^ 1];
+-	data.BB = params16[0x7 ^ 1];
+-	data.CC = params8[0x1 ^ 3];
+-	data.TT = params8[0x5 ^ 3];
++	data.AA = params16[0x6 ^ HALFIDX_XOR];
++	data.BB = params16[0x7 ^ HALFIDX_XOR];
++	data.CC = params8[0x1 ^ BYTE_XOR];
++	data.TT = params8[0x5 ^ BYTE_XOR];
+ 	data.EE = dmemSrcAddr;
+ 	data.HH = _SHIFTR(*CAST_DMEM(const u32*, 0xDB8), 16, 16);
+ 	data.DD = 0;
+@@ -2188,7 +2195,7 @@ void F5INDI_GeometryGen(u32 _w0, u32 _w1)
+ 		RSP.PC[RSP.PCi] += 16;
+ 		break;
+ 	case 0x0F: // Naboo
+-		if (*(DMEM + (0x37E ^ 3)) == 0) {
++		if (*(DMEM + (0x37E ^ BYTE_XOR)) == 0) {
+ 			F5Naboo_CopyData00();
+ 			RSP.PC[RSP.PCi] += 56;
+ 		} else {
+@@ -2213,7 +2220,7 @@ void F5INDI_GeometryGen(u32 _w0, u32 _w1)
+ 		RSP.PC[RSP.PCi] += 16;
+ 		break;
+ 	case 0x4F: // Naboo
+-		*(DMEM + (0x37E ^ 3)) = 0;
++		*(DMEM + (0x37E ^ BYTE_XOR)) = 0;
+ 		break;
+ 	}
+ }
+diff --git a/src/uCodes/F5Rogue.cpp b/src/uCodes/F5Rogue.cpp
+index 5121b8f..f4403d1 100644
+--- a/src/uCodes/F5Rogue.cpp
++++ b/src/uCodes/F5Rogue.cpp
+@@ -197,10 +197,10 @@ void F3DSWRS_PrepareVertices(const u32* _vert,
+ 	for (u32 i = 0; i < _num; ++i) {
+ 		SPVertex & vtx = drawer.getVertex(_vert != nullptr ? _vert[i] : i);
+ 		const u8 *color = _colorbase + _colorIdx[i];
+-		vtx.r = _FIXED2FLOATCOLOR(color[3], 8 );
+-		vtx.g = _FIXED2FLOATCOLOR(color[2], 8 );
+-		vtx.b = _FIXED2FLOATCOLOR(color[1], 8 );
+-		vtx.a = _FIXED2FLOATCOLOR(color[0], 8 );
++		vtx.r = _FIXED2FLOATCOLOR(color[3 ^ LEIMG_XOR], 8 );
++		vtx.g = _FIXED2FLOATCOLOR(color[2 ^ LEIMG_XOR], 8 );
++		vtx.b = _FIXED2FLOATCOLOR(color[1 ^ LEIMG_XOR], 8 );
++		vtx.a = _FIXED2FLOATCOLOR(color[0 ^ LEIMG_XOR], 8 );
+ 
+ 		if (_useTex) {
+ 			const u32 st = *(u32*)&_texbase[4 * i];
+@@ -307,10 +307,10 @@ void TriGen0000_PrepareVtxData(const u32 * _params, std::vector<u16> & _data)
+ 	u32 dataIdx = 0;
+ 
+ 	for (u32 i = 0; i < 25; ++i) {
+-		const s8 val = rdram_data8[idx8^3];
++		const s8 val = rdram_data8[idx8^ BYTE_XOR];
+ 		++idx8;
+ 		u16 res = _SHIFTL(val, 4, 8) | (val < 0 ? 0xF000 : 0);
+-		_data[dataIdx^1] = res;
++		_data[dataIdx^ HALFIDX_XOR] = res;
+ 		++dataIdx;
+ 	}
+ }
+@@ -329,10 +329,10 @@ void TriGen0001_PrepareVtxData(const u32 * _params, std::vector<u16> & _data)
+ 
+ 	do {
+ 		for (u32 i = 0; i < 3; ++i) {
+-			const s8 val = rdram_data8[idx8^3];
++			const s8 val = rdram_data8[idx8^ BYTE_XOR];
+ 			idx8 += 2;
+ 			u16 res = _SHIFTL(val, 4, 8) | (val < 0 ? 0xF000 : 0);
+-			_data[dataIdx^1] = res;
++			_data[dataIdx^ HALFIDX_XOR] = res;
+ 			++dataIdx;
+ 		}
+ 		idx8 += 4;
+@@ -723,8 +723,10 @@ struct Vector2 {
+ 		return res;
+ 	}
+ 
++	// logical element i is kept where a little-endian host has it, so that
++	// vec32[] holds the same values on every host
+ 	void VAL(u32 _idx, u16 _val) {
+-		data.vec16[_idx] = _val;
++		data.vec16[_idx ^ LEIMG_HALFIDX_XOR] = _val;
+ 	}
+ };
+ 
+@@ -780,7 +782,7 @@ void TriGen00_BuildVtxData(const u32 * _params, u32 _step, const std::vector<u16
+ 	const u32 bound = _step * (_step - 1) + 1;
+ 	for (u32 startDataIdx = 0; startDataIdx < _step; ++startDataIdx) {
+ 		for (u32 idx = 0; idx < bound; idx += _step) {
+-			v1.VAL(0, _input[(startDataIdx + idx) ^ 1]);
++			v1.VAL(0, _input[(startDataIdx + idx) ^ HALFIDX_XOR]);
+ 			Vector2 v4 = v1.ADD(v0);
+ 			_output.push_back(v4.data.vec32[0]);
+ 			_output.push_back(v4.data.vec32[1]);
+@@ -814,8 +816,8 @@ void TriGen00_BuildTextureCoords(u32 _step, const u32 * _params, std::vector<u32
+ 	} texCoord;
+ 	u32 texIdx = 0;
+ 	for (u32 i = 0; i < _step; ++i) {
+-		texCoord.w[0] = tex * (_step - 1);
+-		texCoord.w[1] = tex * i;
++		texCoord.w[0 ^ LEIMG_HALFIDX_XOR] = tex * (_step - 1);
++		texCoord.w[1 ^ LEIMG_HALFIDX_XOR] = tex * i;
+ 		for (u32 j = 0; j < _step; ++j) {
+ 			_texCoords[texIdx++] = texCoord.dw;
+ 			texCoord.dw -= tex;
+diff --git a/src/uCodes/S2DEX.cpp b/src/uCodes/S2DEX.cpp
+index 4f3b568..6371609 100644
+--- a/src/uCodes/S2DEX.cpp
++++ b/src/uCodes/S2DEX.cpp
+@@ -64,143 +64,79 @@ using namespace graphics;
+ #define G_TX_LOADTILE			0x07
+ #define G_TX_RENDERTILE			0x00
+ 
++// S2DEX structures overlaid on RDRAM. Fields inside each 32-bit word are listed
++// in little-endian host order; N64_WORD* (Types.h) reverses them on big-endian hosts.
+ struct uObjBg {
+-	u16 imageW;     /* Texture width (8-byte alignment, u10.2) */
+-	u16 imageX;     /* x-coordinate of upper-left
+-					position of texture (u10.5) */
+-	u16 frameW;     /* Transfer destination frame width (u10.2) */
+-	s16 frameX;     /* x-coordinate of upper-left
+-					position of transfer destination frame (s10.2) */
+-	u16 imageH;     /* Texture height (u10.2) */
+-	u16 imageY;     /* y-coordinate of upper-left position of
+-					texture (u10.5) */
+-	u16 frameH;     /* Transfer destination frame height (u10.2) */
+-	s16 frameY;     /* y-coordinate of upper-left position of transfer
+-					destination  frame (s10.2) */
+-	u32 imagePtr;  /* Address of texture source in DRAM*/
+-	u8  imageSiz;   /* Texel size
+-					G_IM_SIZ_4b (4 bits/texel)
+-					G_IM_SIZ_8b (8 bits/texel)
+-					G_IM_SIZ_16b (16 bits/texel)
+-					G_IM_SIZ_32b (32 bits/texel) */
+-	u8  imageFmt;   /*Texel format
+-					G_IM_FMT_RGBA (RGBA format)
+-					G_IM_FMT_YUV (YUV format)
+-					G_IM_FMT_CI (CI format)
+-					G_IM_FMT_IA (IA format)
+-					G_IM_FMT_I (I format)  */
+-	u16 imageLoad;  /* Method for loading the BG image texture
+-					G_BGLT_LOADBLOCK (use LoadBlock)
+-					G_BGLT_LOADTILE (use LoadTile) */
+-	u16 imageFlip;  /* Image inversion on/off (horizontal
+-					direction only)
+-					0 (normal display (no inversion))
+-					G_BG_FLAG_FLIPS (horizontal inversion of texture image) */
+-	u16 imagePal;   /* Position of palette for 4-bit color
+-					index texture (4-bit precision, 0~15) */
+-	u16 tmemH;      /* Quadruple TMEM height(s13.2) which can be loaded at once
+-					 When normal texture 512/tmemW*4
+-					 When CI Texture 	256/tmemW*4 */
+-	u16 tmemW;      /* TMEM width Word size for frame 1 line
+-					 When LoadBlock GS_PIX2TMEM(imageW/4,imageSiz)
+-					 When LoadTile 	GS_PIX2TMEM(frameW/4,imageSiz)+1 */
+-	u16 tmemLoadTH; /* TH value or Stride value
+-					 When LoadBlock 	GS_CALC_DXT(tmemW)
+-					 When LoadTile  	tmemH-1 */
+-	u16 tmemLoadSH; /* SH value
+-					 When LoadBlock  	tmemSize/2-1
+-					 When LoadTile 	tmemW*16-1 */
+-	u16 tmemSize;   /* imagePtr skip value for one load iteration
+-					 = tmemSizeW*tmemH */
+-	u16 tmemSizeW;  /* imagePtr skip value for one line of image 1
+-					 When LoadBlock 	tmemW*2
+-					 When LoadTile  	GS_PIX2TMEM(imageW/4,imageSiz)*2 */
++	N64_WORD2(u16 imageW,		/* Texture width (8-byte alignment, u10.2) */
++	          u16 imageX);		/* x-coordinate of upper-left position of texture (u10.5) */
++	N64_WORD2(u16 frameW,		/* Transfer destination frame width (u10.2) */
++	          s16 frameX);		/* x-coordinate of upper-left position of transfer destination frame (s10.2) */
++	N64_WORD2(u16 imageH,		/* Texture height (u10.2) */
++	          u16 imageY);		/* y-coordinate of upper-left position of texture (u10.5) */
++	N64_WORD2(u16 frameH,		/* Transfer destination frame height (u10.2) */
++	          s16 frameY);		/* y-coordinate of upper-left position of transfer destination frame (s10.2) */
++	u32 imagePtr;				/* Address of texture source in DRAM */
++	N64_WORD3(u8  imageSiz,		/* Texel size G_IM_SIZ_* */
++	          u8  imageFmt,		/* Texel format G_IM_FMT_* */
++	          u16 imageLoad);	/* G_BGLT_LOADBLOCK or G_BGLT_LOADTILE */
++	N64_WORD2(u16 imageFlip,	/* 0 or G_BG_FLAG_FLIPS (horizontal inversion) */
++	          u16 imagePal);	/* Position of palette for 4-bit CI texture (0~15) */
++	N64_WORD2(u16 tmemH,		/* Quadruple TMEM height (s13.2) which can be loaded at once */
++	          u16 tmemW);		/* TMEM width word size for frame 1 line */
++	N64_WORD2(u16 tmemLoadTH,	/* TH value or stride value */
++	          u16 tmemLoadSH);	/* SH value */
++	N64_WORD2(u16 tmemSize,		/* imagePtr skip value for one load iteration */
++	          u16 tmemSizeW);	/* imagePtr skip value for one line of image 1 */
+ };   /* 40 bytes */
+ 
+ struct uObjScaleBg
+ {
+-	u16 imageW;     /* Texture width (8-byte alignment, u10.2) */
+-	u16 imageX;     /* x-coordinate of upper-left
+-					position of texture (u10.5) */
+-	u16 frameW;     /* Transfer destination frame width (u10.2) */
+-	s16 frameX;     /* x-coordinate of upper-left
+-					position of transfer destination frame (s10.2) */
+-
+-	u16 imageH;     /* Texture height (u10.2) */
+-	u16 imageY;     /* y-coordinate of upper-left position of
+-					texture (u10.5) */
+-	u16 frameH;     /* Transfer destination frame height (u10.2) */
+-	s16 frameY;     /* y-coordinate of upper-left position of transfer
+-					destination  frame (s10.2) */
+-
+-	u32 imagePtr;  /* Address of texture source in DRAM*/
+-	u8  imageSiz;   /* Texel size
+-					G_IM_SIZ_4b (4 bits/texel)
+-					G_IM_SIZ_8b (8 bits/texel)
+-					G_IM_SIZ_16b (16 bits/texel)
+-					G_IM_SIZ_32b (32 bits/texel) */
+-	u8  imageFmt;   /*Texel format
+-					G_IM_FMT_RGBA (RGBA format)
+-					G_IM_FMT_YUV (YUV format)
+-					G_IM_FMT_CI (CI format)
+-					G_IM_FMT_IA (IA format)
+-					G_IM_FMT_I (I format)  */
+-	u16 imageLoad;  /* Method for loading the BG image texture
+-					G_BGLT_LOADBLOCK (use LoadBlock)
+-					G_BGLT_LOADTILE (use LoadTile) */
+-	u16 imageFlip;  /* Image inversion on/off (horizontal
+-					direction only)
+-					0 (normal display (no inversion))
+-					G_BG_FLAG_FLIPS (horizontal inversion of texture image) */
+-	u16 imagePal;   /* Position of palette for 4-bit color
+-					index texture (4-bit precision, 0~15) */
+-
+-	u16 scaleH;      /* y-direction scale value (u5.10) */
+-	u16 scaleW;      /* x-direction scale value (u5.10) */
+-	s32 imageYorig;  /* image drawing origin (s20.5)*/
+-
+-	u8  padding[4];  /* Padding */
++	N64_WORD2(u16 imageW,		/* Texture width (8-byte alignment, u10.2) */
++	          u16 imageX);		/* x-coordinate of upper-left position of texture (u10.5) */
++	N64_WORD2(u16 frameW,		/* Transfer destination frame width (u10.2) */
++	          s16 frameX);		/* x-coordinate of upper-left position of transfer destination frame (s10.2) */
++	N64_WORD2(u16 imageH,		/* Texture height (u10.2) */
++	          u16 imageY);		/* y-coordinate of upper-left position of texture (u10.5) */
++	N64_WORD2(u16 frameH,		/* Transfer destination frame height (u10.2) */
++	          s16 frameY);		/* y-coordinate of upper-left position of transfer destination frame (s10.2) */
++	u32 imagePtr;				/* Address of texture source in DRAM */
++	N64_WORD3(u8  imageSiz,		/* Texel size G_IM_SIZ_* */
++	          u8  imageFmt,		/* Texel format G_IM_FMT_* */
++	          u16 imageLoad);	/* G_BGLT_LOADBLOCK or G_BGLT_LOADTILE */
++	N64_WORD2(u16 imageFlip,	/* 0 or G_BG_FLAG_FLIPS (horizontal inversion) */
++	          u16 imagePal);	/* Position of palette for 4-bit CI texture (0~15) */
++	N64_WORD2(u16 scaleH,		/* y-direction scale value (u5.10) */
++	          u16 scaleW);		/* x-direction scale value (u5.10) */
++	s32 imageYorig;				/* image drawing origin (s20.5) */
++	u8  padding[4];				/* Padding */
+ };   /* 40 bytes */
+ 
+ struct uObjSprite
+ {
+-	u16 scaleW;      /* Width-direction scaling (u5.10) */
+-	s16 objX;        /* x-coordinate of upper-left corner of OBJ (s10.2) */
+-	u16 paddingX;    /* Unused (always 0) */
+-	u16 imageW;      /* Texture width (length in s direction, u10.5)  */
+-	u16 scaleH;      /* Height-direction scaling (u5.10) */
+-	s16 objY;        /* y-coordinate of upper-left corner of OBJ (s10.2) */
+-	u16 paddingY;    /* Unused (always 0) */
+-	u16 imageH;      /* Texture height (length in t direction, u10.5)  */
+-	u16 imageAdrs;   /* Texture starting position in TMEM (In units of 64-bit words) */
+-	u16 imageStride; /* Texel wrapping width (In units of 64-bit words) */
+-	u8  imageFlags;  /* Display flag
+-					 (*) More than one of the following flags can be specified as the bit sum of the flags:
+-					 0 (Normal display (no inversion))
+-					 G_OBJ_FLAG_FLIPS (s-direction (x) inversion)
+-					 G_OBJ_FLAG_FLIPT (t-direction (y) inversion)  */
+-	u8  imagePal;    /* Position of palette for 4-bit color index texture  (4-bit precision, 0~7)  */
+-	u8  imageSiz;    /* Texel size
+-					 G_IM_SIZ_4b (4 bits/texel)
+-					 G_IM_SIZ_8b (8 bits/texel)
+-					 G_IM_SIZ_16b (16 bits/texel)
+-					 G_IM_SIZ_32b (32 bits/texel) */
+-	u8  imageFmt;    /* Texel format
+-					 G_IM_FMT_RGBA (RGBA format)
+-					 G_IM_FMT_YUV (YUV format)
+-					 G_IM_FMT_CI (CI format)
+-					 G_IM_FMT_IA (IA format)
+-					 G_IM_FMT_I  (I format) */
++	N64_WORD2(u16 scaleW,		/* Width-direction scaling (u5.10) */
++	          s16 objX);		/* x-coordinate of upper-left corner of OBJ (s10.2) */
++	N64_WORD2(u16 paddingX,		/* Unused (always 0) */
++	          u16 imageW);		/* Texture width (length in s direction, u10.5) */
++	N64_WORD2(u16 scaleH,		/* Height-direction scaling (u5.10) */
++	          s16 objY);		/* y-coordinate of upper-left corner of OBJ (s10.2) */
++	N64_WORD2(u16 paddingY,		/* Unused (always 0) */
++	          u16 imageH);		/* Texture height (length in t direction, u10.5) */
++	N64_WORD2(u16 imageAdrs,	/* Texture starting position in TMEM (64-bit words) */
++	          u16 imageStride);	/* Texel wrapping width (64-bit words) */
++	N64_WORD4(u8 imageFlags,	/* 0, G_OBJ_FLAG_FLIPS, G_OBJ_FLAG_FLIPT */
++	          u8 imagePal,		/* Position of palette for 4-bit CI texture (0~7) */
++	          u8 imageSiz,		/* Texel size G_IM_SIZ_* */
++	          u8 imageFmt);		/* Texel format G_IM_FMT_* */
+ };    /* 24 bytes */
+ 
+ struct uObjTxtrBlock
+ {
+ 	u32   type;   /* Structure identifier (G_OBJLT_TXTRBLOCK) */
+ 	u32   image; /* Texture source address in DRAM (8-byte alignment) */
+-	u16   tsize;  /* Texture size (specified by GS_TB_TSIZE) */
+-	u16   tmem;   /* TMEM word address where texture will be loaded (8-byte word) */
+-	u16   sid;    /* Status ID (multiple of 4: either 0, 4, 8, or 12) */
+-	u16   tline;  /* Texture line width (specified by GS_TB_TLINE) */
++	N64_WORD2(u16 tsize,	/* Texture size (specified by GS_TB_TSIZE) */
++	          u16 tmem);	/* TMEM word address where texture will be loaded (8-byte word) */
++	N64_WORD2(u16 sid,		/* Status ID (multiple of 4: either 0, 4, 8, or 12) */
++	          u16 tline);	/* Texture line width (specified by GS_TB_TLINE) */
+ 	u32   flag;   /* Status flag */
+ 	u32   mask;   /* Status mask */
+ };     /* 24 bytes */
+@@ -209,10 +145,10 @@ struct uObjTxtrTile
+ {
+ 	u32   type;   /* Structure identifier (G_OBJLT_TXTRTILE) */
+ 	u32   image; /* Texture source address in DRAM (8-byte alignment) */
+-	u16   twidth; /* Texture width (specified by GS_TT_TWIDTH) */
+-	u16   tmem;   /* TMEM word address where texture will be loaded (8-byte word) */
+-	u16   sid;    /* Status ID (multiple of 4: either 0, 4, 8, or 12) */
+-	u16   theight;/* Texture height (specified by GS_TT_THEIGHT) */
++	N64_WORD2(u16 twidth,	/* Texture width (specified by GS_TT_TWIDTH) */
++	          u16 tmem);	/* TMEM word address where texture will be loaded (8-byte word) */
++	N64_WORD2(u16 sid,		/* Status ID (multiple of 4: either 0, 4, 8, or 12) */
++	          u16 theight);	/* Texture height (specified by GS_TT_THEIGHT) */
+ 	u32   flag;   /* Status flag */
+ 	u32   mask;   /* Status mask  */
+ };      /* 24 bytes */
+@@ -221,10 +157,10 @@ struct uObjTxtrTLUT
+ {
+ 	u32   type;   /* Structure identifier (G_OBJLT_TLUT) */
+ 	u32   image; /* Texture source address in DRAM */
+-	u16   pnum;   /* Number of palettes to load - 1 */
+-	u16   phead;  /* Palette position at start of load (256~511) */
+-	u16   sid;    /* Status ID (multiple of 4: either 0, 4, 8, or 12) */
+-	u16   zero;   /* Always assign 0 */
++	N64_WORD2(u16 pnum,		/* Number of palettes to load - 1 */
++	          u16 phead);	/* Palette position at start of load (256~511) */
++	N64_WORD2(u16 sid,		/* Status ID (multiple of 4: either 0, 4, 8, or 12) */
++	          u16 zero);	/* Always assign 0 */
+ 	u32   flag;   /* Status flag */
+ 	u32   mask;   /* Status mask */
+ };      /* 24 bytes */
+@@ -245,16 +181,14 @@ struct uObjTxSprite
+ struct uObjMtx
+ {
+ 	s32 A, B, C, D;   /* s15.16 */
+-	s16 Y, X;         /* s10.2 */
+-	u16 BaseScaleY;   /* u5.10 */
+-	u16 BaseScaleX;   /* u5.10 */
++	N64_WORD2(s16 Y, s16 X);                    /* s10.2 */
++	N64_WORD2(u16 BaseScaleY, u16 BaseScaleX);  /* u5.10 */
+ };
+ 
+ struct uObjSubMtx
+ {
+-	s16 Y, X;		/* s10.2  */
+-	u16 BaseScaleY;	/* u5.10  */
+-	u16 BaseScaleX;	/* u5.10  */
++	N64_WORD2(s16 Y, s16 X);                    /* s10.2  */
++	N64_WORD2(u16 BaseScaleY, u16 BaseScaleX);  /* u5.10  */
+ };
+ 
+ static uObjMtx objMtx;
+@@ -306,11 +240,11 @@ struct S2DEXCoordCorrector
+ 		static const s16 * CorrectorsA23_16 = reinterpret_cast<const s16*>(CorrectorsA23);
+ 
+ 		const u32 O1 = (gSP.objRendermode & (G_OBJRM_SHRINKSIZE_1 | G_OBJRM_SHRINKSIZE_2 | G_OBJRM_WIDEN)) >> 3;
+-		A0 = CorrectorsA01_16[(0 + O1) ^ 1];
+-		A1 = CorrectorsA01_16[(1 + O1) ^ 1];
++		A0 = CorrectorsA01_16[(0 + O1) ^ HALFIDX_XOR];
++		A1 = CorrectorsA01_16[(1 + O1) ^ HALFIDX_XOR];
+ 		const u32 O2 = (gSP.objRendermode & (G_OBJRM_SHRINKSIZE_1 | G_OBJRM_BILERP)) >> 2;
+-		A2 = CorrectorsA23_16[(0 + O2) ^ 1];
+-		A3 = CorrectorsA23_16[(1 + O2) ^ 1];
++		A2 = CorrectorsA23_16[(0 + O2) ^ HALFIDX_XOR];
++		A3 = CorrectorsA23_16[(1 + O2) ^ HALFIDX_XOR];
+ 
+ 		const s16 * CorrectorsB03_16 = nullptr;
+ 		u32 O3 = 0;
+@@ -351,11 +285,11 @@ struct S2DEXCoordCorrector
+ 			};
+ 			CorrectorsB03_16 = reinterpret_cast<const s16*>(CorrectorsB03_v1_3);
+ 			O3 = (_SHIFTL(gSP.objRendermode, 3, 16) & (G_OBJRM_SHRINKSIZE_1 | G_OBJRM_SHRINKSIZE_2 | G_OBJRM_WIDEN)) >> 1;
+-			B0 = CorrectorsB03_16[(0 + O3) ^ 1];
+-			B2 = CorrectorsB03_16[(2 + O3) ^ 1];
+-			B3 = CorrectorsB03_16[(3 + O3) ^ 1];
+-			B5 = CorrectorsB03_16[(5 + O3) ^ 1];
+-			B7 = CorrectorsB03_16[(7 + O3) ^ 1];
++			B0 = CorrectorsB03_16[(0 + O3) ^ HALFIDX_XOR];
++			B2 = CorrectorsB03_16[(2 + O3) ^ HALFIDX_XOR];
++			B3 = CorrectorsB03_16[(3 + O3) ^ HALFIDX_XOR];
++			B5 = CorrectorsB03_16[(5 + O3) ^ HALFIDX_XOR];
++			B7 = CorrectorsB03_16[(7 + O3) ^ HALFIDX_XOR];
+ 		} else {
+ 			static const u32 CorrectorsB03[] = {
+ 				0xFFFC0000,
+@@ -365,9 +299,9 @@ struct S2DEXCoordCorrector
+ 			};
+ 			CorrectorsB03_16 = reinterpret_cast<const s16*>(CorrectorsB03);
+ 			O3 = (gSP.objRendermode & G_OBJRM_BILERP) >> 1;
+-			B0 = CorrectorsB03_16[(0 + O3) ^ 1];
+-			B2 = CorrectorsB03_16[(2 + O3) ^ 1];
+-			B3 = CorrectorsB03_16[(3 + O3) ^ 1];
++			B0 = CorrectorsB03_16[(0 + O3) ^ HALFIDX_XOR];
++			B2 = CorrectorsB03_16[(2 + O3) ^ HALFIDX_XOR];
++			B3 = CorrectorsB03_16[(3 + O3) ^ HALFIDX_XOR];
+ 			B5 = 0;
+ 			B7 = 0;
+ 		}
+@@ -602,8 +536,8 @@ void _drawYUVImageToFrameBuffer(const ObjCoordinates & _objCoords)
+ 				u8 v = (u8)(t >> 8) & 0xFF;
+ 				u8 y1 = (u8)(t >> 16) & 0xFF;
+ 				u8 u = (u8)(t >> 24) & 0xFF;
+-				*(dst++) = _YUVtoRGBA(y0, u, v);
+-				*(dst++) = _YUVtoRGBA(y1, u, v);
++				*leImg16(dst++) = _YUVtoRGBA(y0, u, v);
++				*leImg16(dst++) = _YUVtoRGBA(y1, u, v);
+ 			}
+ 		}
+ 		dst += ci_width - 16;
+@@ -1058,7 +992,7 @@ void BgRect1CycStripped(u32 _bgAddr)
+ 			0x04000000
+ 		};
+ 		const u16 *  aFormat16 = reinterpret_cast<const u16*>(aFormat);
+-		u16 L = aFormat16[objBg.imageFmt ^ 1];
++		u16 L = aFormat16[objBg.imageFmt ^ HALFIDX_XOR];
+ 		u32 M = aSize[objBg.imageSiz];
+ 		u16 N = ((objBg.frameW * objBg.scaleW) >> 7) + (K << 5);
+ 		u16 O = N;
+@@ -1381,9 +1315,9 @@ void BgRectCopyStripped(u32 _bgAddr)
+ 	};
+ 	const u16 * aSize16 = reinterpret_cast<const u16*>(aSize);
+ 	u16 imageSzIdx = objBg.imageSiz << 2;
+-	u16 N0 = aSize16[(0 + imageSzIdx) ^ 1];
+-	u16 N1 = aSize16[(1 + imageSzIdx) ^ 1];
+-	u16 N2 = aSize16[(2 + imageSzIdx) ^ 1];
++	u16 N0 = aSize16[(0 + imageSzIdx) ^ HALFIDX_XOR];
++	u16 N1 = aSize16[(1 + imageSzIdx) ^ HALFIDX_XOR];
++	u16 N2 = aSize16[(2 + imageSzIdx) ^ HALFIDX_XOR];
+ 	G = (G * 0x4000) >> 16;
+ 	u16 O = (N0 & H) + Cw;
+ 	u32 P = ((N1 * H) >> 16) + objBg.tmemSizeW * G;
+diff --git a/src/uCodes/T3DUX.cpp b/src/uCodes/T3DUX.cpp
+index bc08a72..fb6d72c 100644
+--- a/src/uCodes/T3DUX.cpp
++++ b/src/uCodes/T3DUX.cpp
+@@ -12,21 +12,16 @@
+ 
+ struct T3DUXGlobState
+ {
+-	u16 pad0;
+-	u16 perspNorm;
++	N64_WORD2(u16 pad0, u16 perspNorm);	/* fields per word in LE host order, see Types.h */
+ 	u32 flag;
+ 	u32 othermode0;
+ 	u32 othermode1;
+ 	u32 segBases[16];
+ 	/* the viewport to use */
+-	s16 vsacle1;
+-	s16 vsacle0;
+-	s16 vsacle3;
+-	s16 vsacle2;
+-	s16 vtrans1;
+-	s16 vtrans0;
+-	s16 vtrans3;
+-	s16 vtrans2;
++	N64_WORD2(s16 vsacle1, s16 vsacle0);
++	N64_WORD2(s16 vsacle3, s16 vsacle2);
++	N64_WORD2(s16 vtrans1, s16 vtrans0);
++	N64_WORD2(s16 vtrans3, s16 vtrans2);
+ 	u32 rdpCmds;
+ };
+ 
+@@ -34,15 +29,15 @@ struct T3DUXState
+ {
+ 	u32 renderState;	/* render state */
+ 
+-	u8 dmemVtxAddr;
+-	u8 vtxCount;	/* number of verts */
+-	u8 texmode;
+-	u8 geommode;
++	N64_WORD4(u8 dmemVtxAddr,
++	          u8 vtxCount,	/* number of verts */
++	          u8 texmode,
++	          u8 geommode);
+ 
+-	u8 dmemVtxAttribsAddr;
+-	u8 attribsCount;	/* number of colors and texture coords */
+-	u8 matrixFlag;
+-	u8 triCount;	/* how many tris? */
++	N64_WORD4(u8 dmemVtxAttribsAddr,
++	          u8 attribsCount,	/* number of colors and texture coords */
++	          u8 matrixFlag,
++	          u8 triCount);	/* how many tris? */
+ 
+ 	u32 rdpCmds;	/* ptr (segment address) to RDP DL */
+ 	u32 othermode0;
+@@ -52,8 +47,8 @@ struct T3DUXState
+ 
+ struct T3DUXTriN
+ {
+-	u8	flag, v2, v1, v0; /* flag is which one for flat shade */
+-	u8	pal, v2tex, v1tex, v0tex; /* indexes in texture coords list */
++	N64_WORD4(u8 flag, u8 v2, u8 v1, u8 v0);	/* flag is which one for flat shade */
++	N64_WORD4(u8 pal, u8 v2tex, u8 v1tex, u8 v0tex);	/* indexes in texture coords list */
+ };
+ 
+ static u32 t32uxSetTileW0 = 0;
+@@ -229,10 +224,7 @@ void T3DUX_LoadObject(u32 pstate, u32 pvtx, u32 ptri, u32 pcol)
+ 		if (flatShading) {
+ 			struct T3DUXColor
+ 			{
+-				u8 a;
+-				u8 b;
+-				u8 g;
+-				u8 r;
++				N64_WORD4(u8 a, u8 b, u8 g, u8 r);
+ 			} color;
+ 			memcpy(&color, RDRAM + coladdr + ((tri->flag << 2) & 0x03FC), sizeof(color));
+ 			flata = _FIXED2FLOAT(color.a, 8);
+diff --git a/src/uCodes/Turbo3D.cpp b/src/uCodes/Turbo3D.cpp
+index 35a2b3a..63e2e54 100644
+--- a/src/uCodes/Turbo3D.cpp
++++ b/src/uCodes/Turbo3D.cpp
+@@ -16,21 +16,16 @@
+ 
+ struct T3DGlobState
+ {
+-	u16 pad0;
+-	u16 perspNorm;
++	N64_WORD2(u16 pad0, u16 perspNorm);	/* fields per word in LE host order, see Types.h */
+ 	u32 flag;
+ 	u32 othermode0;
+ 	u32 othermode1;
+ 	u32 segBases[16];
+ 	/* the viewport to use */
+-	s16 vsacle1;
+-	s16 vsacle0;
+-	s16 vsacle3;
+-	s16 vsacle2;
+-	s16 vtrans1;
+-	s16 vtrans0;
+-	s16 vtrans3;
+-	s16 vtrans2;
++	N64_WORD2(s16 vsacle1, s16 vsacle0);
++	N64_WORD2(s16 vsacle3, s16 vsacle2);
++	N64_WORD2(s16 vtrans1, s16 vtrans0);
++	N64_WORD2(s16 vtrans3, s16 vtrans2);
+ 	u32 rdpCmds;
+ };
+ 
+@@ -38,10 +33,10 @@ struct T3DState
+ {
+ 	u32 renderState;	/* render state */
+ 	u32 textureState;	/* texture state */
+-	u8 flag;
+-	u8 triCount;	/* how many tris? */
+-	u8 vtxV0;		/* where to load verts? */
+-	u8 vtxCount;	/* how many verts? */
++	N64_WORD4(u8 flag,
++	          u8 triCount,	/* how many tris? */
++	          u8 vtxV0,		/* where to load verts? */
++	          u8 vtxCount);	/* how many verts? */
+ 	u32 rdpCmds;	/* ptr (segment address) to RDP DL */
+ 	u32 othermode0;
+ 	u32 othermode1;
+@@ -49,31 +44,23 @@ struct T3DState
+ 
+ struct T3DTriN
+ {
+-	u8	flag, v2, v1, v0;	/* flag is which one for flat shade */
++	N64_WORD4(u8 flag, u8 v2, u8 v1, u8 v0);	/* flag is which one for flat shade */
+ };
+ 
+ struct VtxOut {
+-	s16 yscrn; /* x,y screen coordinates are SSSS10.2 */
+-	s16 xscrn;
++	N64_WORD2(s16 yscrn, s16 xscrn); /* x,y screen coordinates are SSSS10.2 */
+ 	s32 zscrn; /* z screen is S15.16 */
+ 
+-	s16 t;
+-	s16 s;
++	N64_WORD2(s16 t, s16 s);
+ 
+ 	union {
+ 		struct
+ 		{
+-			u8 a;
+-			u8 b;
+-			u8 g;
+-			u8 r;
++			N64_WORD4(u8 a, u8 b, u8 g, u8 r);
+ 		} color;
+ 		struct
+ 		{
+-			s8 a;
+-			s8 z;	// b
+-			s8 y;	//g
+-			s8 x;	//r
++			N64_WORD4(s8 a, s8 z /* b */, s8 y /* g */, s8 x /* r */);
+ 		} normal;
+ 	};
+ };
+diff --git a/src/uCodes/ZSort.cpp b/src/uCodes/ZSort.cpp
+index 33f4de8..c7e5cef 100644
+--- a/src/uCodes/ZSort.cpp
++++ b/src/uCodes/ZSort.cpp
+@@ -101,23 +101,23 @@ void ZSort_DrawObject (u8 * _addr, u32 _type)
+ 	SPVertex * pVtx = drawer.getDMAVerticesData();
+ 	for (u32 i = 0; i < vnum; ++i) {
+ 		SPVertex & vtx = pVtx[i];
+-		vtx.x = _FIXED2FLOAT(((s16*)_addr)[0 ^ 1], 2);
+-		vtx.y = _FIXED2FLOAT(((s16*)_addr)[1 ^ 1], 2);
++		vtx.x = _FIXED2FLOAT(((s16*)_addr)[0 ^ HALFIDX_XOR], 2);
++		vtx.y = _FIXED2FLOAT(((s16*)_addr)[1 ^ HALFIDX_XOR], 2);
+ 		vtx.z = 0.0f;
+-		vtx.r = _addr[4^3] * 0.0039215689f;
+-		vtx.g = _addr[5^3] * 0.0039215689f;
+-		vtx.b = _addr[6^3] * 0.0039215689f;
+-		vtx.a = _addr[7^3] * 0.0039215689f;
++		vtx.r = _addr[4^ BYTE_XOR] * 0.0039215689f;
++		vtx.g = _addr[5^ BYTE_XOR] * 0.0039215689f;
++		vtx.b = _addr[6^ BYTE_XOR] * 0.0039215689f;
++		vtx.a = _addr[7^ BYTE_XOR] * 0.0039215689f;
+ 		vtx.flag = 0;
+ 		vtx.HWLight = 0;
+ 		vtx.clip = 0;
+ 		if (textured != 0) {
+ 			if (gDP.otherMode.texturePersp != 0) {
+-				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ 1], 5);
+-				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ 1], 5);
++				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ HALFIDX_XOR], 5);
++				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ HALFIDX_XOR], 5);
+ 			} else {
+-				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ 1], 6);
+-				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ 1], 6);
++				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ HALFIDX_XOR], 6);
++				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ HALFIDX_XOR], 6);
+ 			}
+ 			vtx.w = Calc_invw(((int*)_addr)[3]) / 31.0f;
+ 		} else
+@@ -227,26 +227,26 @@ void ZSort_XFMLight( u32 _w0, u32 _w1 )
+ */
+ 
+ 
+-	gSP.lights.rgb[gSP.numLights][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+0)^3], 8 );
+-	gSP.lights.rgb[gSP.numLights][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+1)^3], 8 );
+-	gSP.lights.rgb[gSP.numLights][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+2)^3], 8 );
++	gSP.lights.rgb[gSP.numLights][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+0)^ BYTE_XOR], 8 );
++	gSP.lights.rgb[gSP.numLights][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+1)^ BYTE_XOR], 8 );
++	gSP.lights.rgb[gSP.numLights][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+2)^ BYTE_XOR], 8 );
+ 	addr += 8;
+ 	u32 i;
+ 	for (i = 0; i < gSP.numLights; ++i)
+ 	{
+-		gSP.lights.rgb[i][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+0)^3], 8 );
+-		gSP.lights.rgb[i][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+1)^3], 8 );
+-		gSP.lights.rgb[i][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+2)^3], 8 );
+-		gSP.lights.xyz[i][X] = (f32)(((s8*)DMEM)[(addr+8)^3]);
+-		gSP.lights.xyz[i][Y] = (f32)(((s8*)DMEM)[(addr+9)^3]);
+-		gSP.lights.xyz[i][Z] = (f32)(((s8*)DMEM)[(addr+10)^3]);
++		gSP.lights.rgb[i][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+0)^ BYTE_XOR], 8 );
++		gSP.lights.rgb[i][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+1)^ BYTE_XOR], 8 );
++		gSP.lights.rgb[i][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+2)^ BYTE_XOR], 8 );
++		gSP.lights.xyz[i][X] = (f32)(((s8*)DMEM)[(addr+8)^ BYTE_XOR]);
++		gSP.lights.xyz[i][Y] = (f32)(((s8*)DMEM)[(addr+9)^ BYTE_XOR]);
++		gSP.lights.xyz[i][Z] = (f32)(((s8*)DMEM)[(addr+10)^ BYTE_XOR]);
+ 		addr += 24;
+ 	}
+ 	for (i = 0; i < 2; i++)
+ 	{
+-		gSP.lookat.xyz[i][X] = (f32)(((s8*)DMEM)[(addr+8)^3]);
+-		gSP.lookat.xyz[i][Y] = (f32)(((s8*)DMEM)[(addr+9)^3]);
+-		gSP.lookat.xyz[i][Z] = (f32)(((s8*)DMEM)[(addr+10)^3]);
++		gSP.lookat.xyz[i][X] = (f32)(((s8*)DMEM)[(addr+8)^ BYTE_XOR]);
++		gSP.lookat.xyz[i][Y] = (f32)(((s8*)DMEM)[(addr+9)^ BYTE_XOR]);
++		gSP.lookat.xyz[i][Z] = (f32)(((s8*)DMEM)[(addr+10)^ BYTE_XOR]);
+ 		gSP.lookatEnable = (i == 0) || (gSP.lookat.xyz[i][X] != 0 && gSP.lookat.xyz[i][Y] != 0);
+ 		addr += 24;
+ 	}
+@@ -298,9 +298,9 @@ void ZSort_Lighting( u32 _w0, u32 _w1 )
+ 	for (u32 i = 0; i < num; i++) {
+ 		SPVertex & vtx = pVtx[i];
+ 
+-		vtx.nx = ((s8*)DMEM)[(nsrs++)^3];
+-		vtx.ny = ((s8*)DMEM)[(nsrs++)^3];
+-		vtx.nz = ((s8*)DMEM)[(nsrs++)^3];
++		vtx.nx = ((s8*)DMEM)[(nsrs++)^ BYTE_XOR];
++		vtx.ny = ((s8*)DMEM)[(nsrs++)^ BYTE_XOR];
++		vtx.nz = ((s8*)DMEM)[(nsrs++)^ BYTE_XOR];
+ 		TransformVectorNormalize( &vtx.nx, gSP.matrix.modelView[gSP.matrix.modelViewi] );
+ 		gSPLightVertex(vtx);
+ 		f32 fLightDir[3] = {vtx.nx, vtx.ny, vtx.nz};
+@@ -319,17 +319,17 @@ void ZSort_Lighting( u32 _w0, u32 _w1 )
+ 		vtx.a = 1.0f;
+ 		if (use_material)
+ 		{
+-			vtx.r *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^3], 8 );
+-			vtx.g *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^3], 8 );
+-			vtx.b *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^3], 8 );
+-			vtx.a = _FIXED2FLOATCOLOR(DMEM[(csrs++)^3], 8 );
++			vtx.r *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^ BYTE_XOR], 8 );
++			vtx.g *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^ BYTE_XOR], 8 );
++			vtx.b *= _FIXED2FLOATCOLOR(DMEM[(csrs++)^ BYTE_XOR], 8 );
++			vtx.a = _FIXED2FLOATCOLOR(DMEM[(csrs++)^ BYTE_XOR], 8 );
+ 		}
+-		DMEM[(cdest++)^3] = (u8)(vtx.r * 255.0f);
+-		DMEM[(cdest++)^3] = (u8)(vtx.g * 255.0f);
+-		DMEM[(cdest++)^3] = (u8)(vtx.b * 255.0f);
+-		DMEM[(cdest++)^3] = (u8)(vtx.a * 255.0f);
+-		((s16*)DMEM)[(tdest++)^1] = (s16)(vtx.s * 32.0f);
+-		((s16*)DMEM)[(tdest++)^1] = (s16)(vtx.t * 32.0f);
++		DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.r * 255.0f);
++		DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.g * 255.0f);
++		DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.b * 255.0f);
++		DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.a * 255.0f);
++		((s16*)DMEM)[(tdest++)^ HALFIDX_XOR] = (s16)(vtx.s * 32.0f);
++		((s16*)DMEM)[(tdest++)^ HALFIDX_XOR] = (s16)(vtx.t * 32.0f);
+ 	}
+ }
+ 
+@@ -395,9 +395,9 @@ void ZSort_MultMPMTX( u32 _w0, u32 _w1 )
+ 	zSortVDest v;
+ 	memset(&v, 0, sizeof(zSortVDest));
+ 	for (int i = 0; i < num; ++i) {
+-		s16 sx = saddr[(idx++)^1];
+-		s16 sy = saddr[(idx++)^1];
+-		s16 sz = saddr[(idx++)^1];
++		s16 sx = saddr[(idx++)^ HALFIDX_XOR];
++		s16 sy = saddr[(idx++)^ HALFIDX_XOR];
++		s16 sz = saddr[(idx++)^ HALFIDX_XOR];
+ 		f32 x = sx*gSP.matrix.combined[0][0] + sy*gSP.matrix.combined[1][0] + sz*gSP.matrix.combined[2][0] + gSP.matrix.combined[3][0];
+ 		f32 y = sx*gSP.matrix.combined[0][1] + sy*gSP.matrix.combined[1][1] + sz*gSP.matrix.combined[2][1] + gSP.matrix.combined[3][1];
+ 		f32 z = sx*gSP.matrix.combined[0][2] + sy*gSP.matrix.combined[1][2] + sz*gSP.matrix.combined[2][2] + gSP.matrix.combined[3][2];
+@@ -510,14 +510,14 @@ void ZSort_MoveMem( u32 _w0, u32 _w1 )
+ 	case GZM_VIEWPORT:   // VIEWPORT
+ 	{
+ 		u32 a = addr >> 1;
+-		const f32 scale_x = _FIXED2FLOAT( *(s16*)&RDRAM[(a+0)^1], 2 );
+-		const f32 scale_y = _FIXED2FLOAT( *(s16*)&RDRAM[(a+1)^1], 2 );
+-		const f32 scale_z = _FIXED2FLOAT( *(s16*)&RDRAM[(a+2)^1], 10 );
+-		const s16 fm = ((s16*)RDRAM)[(a+3)^1];
+-		const f32 trans_x = _FIXED2FLOAT( *(s16*)&RDRAM[(a+4)^1], 2 );
+-		const f32 trans_y = _FIXED2FLOAT( *(s16*)&RDRAM[(a+5)^1], 2 );
+-		const f32 trans_z = _FIXED2FLOAT( *(s16*)&RDRAM[(a+6)^1], 10 );
+-		const s16 fo = ((s16*)RDRAM)[(a+7)^1];
++		const f32 scale_x = _FIXED2FLOAT( *(s16*)&RDRAM[(a+0)^ HALFIDX_XOR], 2 );
++		const f32 scale_y = _FIXED2FLOAT( *(s16*)&RDRAM[(a+1)^ HALFIDX_XOR], 2 );
++		const f32 scale_z = _FIXED2FLOAT( *(s16*)&RDRAM[(a+2)^ HALFIDX_XOR], 10 );
++		const s16 fm = ((s16*)RDRAM)[(a+3)^ HALFIDX_XOR];
++		const f32 trans_x = _FIXED2FLOAT( *(s16*)&RDRAM[(a+4)^ HALFIDX_XOR], 2 );
++		const f32 trans_y = _FIXED2FLOAT( *(s16*)&RDRAM[(a+5)^ HALFIDX_XOR], 2 );
++		const f32 trans_z = _FIXED2FLOAT( *(s16*)&RDRAM[(a+6)^ HALFIDX_XOR], 10 );
++		const s16 fo = ((s16*)RDRAM)[(a+7)^ HALFIDX_XOR];
+ 		gSPFogFactor(fm, fo);
+ 
+ 		gSP.viewport.vscale[0] = scale_x;
+diff --git a/src/uCodes/ZSort.h b/src/uCodes/ZSort.h
+index fa91797..6b49c8f 100644
+--- a/src/uCodes/ZSort.h
++++ b/src/uCodes/ZSort.h
+@@ -1,15 +1,12 @@
+ #ifndef ZSORT_H
+ #define ZSORT_H
+ 
++// Overlaid on DMEM, see N64_WORD* in Types.h
+ struct zSortVDest{
+-	s16 sy;
+-	s16 sx;
++	N64_WORD2(s16 sy, s16 sx);
+ 	s32 invw;
+-	s16 yi;
+-	s16 xi;
+-	s16 wi;
+-	u8 fog;
+-	u8 cc;
++	N64_WORD2(s16 yi, s16 xi);
++	N64_WORD3(s16 wi, u8 fog, u8 cc);
+ };
+ 
+ typedef f32 M44[4][4];
+diff --git a/src/uCodes/ZSortBOSS.cpp b/src/uCodes/ZSortBOSS.cpp
+index 2c61a79..5a5639a 100644
+--- a/src/uCodes/ZSortBOSS.cpp
++++ b/src/uCodes/ZSortBOSS.cpp
+@@ -132,8 +132,8 @@ void StoreMatrix( f32 mtx[4][4], u32 address )
+ 	for (u32 i = 0; i < 4; i++) {
+ 		for (u32 j = 0; j < 4; j++) {
+ 			const auto element = GetIntMatrixElement(mtx[i][j]);
+-			n64Mat->fraction[i][j^1] = element.second;
+-			n64Mat->integer[i][j^1] = element.first;
++			n64Mat->fraction[i][j^ HALFIDX_XOR] = element.second;
++			n64Mat->integer[i][j^ HALFIDX_XOR] = element.first;
+ 		}
+ 	}
+ }
+@@ -185,14 +185,14 @@ void ZSortBOSS_MoveMem( u32 _w0, u32 _w1 )
+ 	if((_w0 & 0xfff) == 0x0) {
+ 		u32 a = addr >> 1;
+ 
+-		const f32 scale_x = _FIXED2FLOAT( ((s16*)RDRAM)[(a+0)^1], 2 );
+-		const f32 scale_y = _FIXED2FLOAT( ((s16*)RDRAM)[(a+1)^1], 2 );
+-		const f32 scale_z = _FIXED2FLOAT( ((s16*)RDRAM)[(a+2)^1], 10 );
+-		const s16 fm = ((s16*)RDRAM)[(a+3)^1];
+-		const f32 trans_x = _FIXED2FLOAT( ((s16*)RDRAM)[(a+4)^1], 2 );
+-		const f32 trans_y = _FIXED2FLOAT( ((s16*)RDRAM)[(a+5)^1], 2 );
+-		const f32 trans_z = _FIXED2FLOAT( ((s16*)RDRAM)[(a+6)^1], 10 );
+-		const s16 fo = ((s16*)RDRAM)[(a+7)^1];
++		const f32 scale_x = _FIXED2FLOAT( ((s16*)RDRAM)[(a+0)^ HALFIDX_XOR], 2 );
++		const f32 scale_y = _FIXED2FLOAT( ((s16*)RDRAM)[(a+1)^ HALFIDX_XOR], 2 );
++		const f32 scale_z = _FIXED2FLOAT( ((s16*)RDRAM)[(a+2)^ HALFIDX_XOR], 10 );
++		const s16 fm = ((s16*)RDRAM)[(a+3)^ HALFIDX_XOR];
++		const f32 trans_x = _FIXED2FLOAT( ((s16*)RDRAM)[(a+4)^ HALFIDX_XOR], 2 );
++		const f32 trans_y = _FIXED2FLOAT( ((s16*)RDRAM)[(a+5)^ HALFIDX_XOR], 2 );
++		const f32 trans_z = _FIXED2FLOAT( ((s16*)RDRAM)[(a+6)^ HALFIDX_XOR], 10 );
++		const s16 fo = ((s16*)RDRAM)[(a+7)^ HALFIDX_XOR];
+ 		gSPFogFactor(fm, fo);
+ 
+ 		gSP.viewport.vscale[0] = scale_x;
+@@ -329,9 +329,9 @@ void ZSortBOSS_MultMPMTX( u32 _w0, u32 _w1 )
+ 	memset(&v, 0, sizeof(zSortVDest));
+ 
+ 	for(int i = 0; i < num; ++i) {
+-		s16 sx = saddr[(idx++)^1];
+-		s16 sy = saddr[(idx++)^1];
+-		s16 sz = saddr[(idx++)^1];
++		s16 sx = saddr[(idx++)^ HALFIDX_XOR];
++		s16 sy = saddr[(idx++)^ HALFIDX_XOR];
++		s16 sz = saddr[(idx++)^ HALFIDX_XOR];
+ 		f32 x = sx*gSP.matrix.combined[0][0] + sy*gSP.matrix.combined[1][0] + sz*gSP.matrix.combined[2][0] + gSP.matrix.combined[3][0];
+ 		f32 y = sx*gSP.matrix.combined[0][1] + sy*gSP.matrix.combined[1][1] + sz*gSP.matrix.combined[2][1] + gSP.matrix.combined[3][1];
+ 		f32 z = sx*gSP.matrix.combined[0][2] + sy*gSP.matrix.combined[1][2] + sz*gSP.matrix.combined[2][2] + gSP.matrix.combined[3][2];
+@@ -396,23 +396,23 @@ void ZSortBOSS_DrawObject(u8 * _addr, u32 _type)
+ 
+ 	for(u32 i = 0; i < vnum; ++i) {
+ 		SPVertex & vtx = pVtx[i];
+-		vtx.x = _FIXED2FLOAT(((s16*)_addr)[0 ^ 1], 2);
+-		vtx.y = _FIXED2FLOAT(((s16*)_addr)[1 ^ 1], 2);
++		vtx.x = _FIXED2FLOAT(((s16*)_addr)[0 ^ HALFIDX_XOR], 2);
++		vtx.y = _FIXED2FLOAT(((s16*)_addr)[1 ^ HALFIDX_XOR], 2);
+ 		vtx.z = 0.0f;
+-		vtx.r = _FIXED2FLOATCOLOR(_addr[4^3], 8 );
+-		vtx.g = _FIXED2FLOATCOLOR(_addr[5^3], 8 );
+-		vtx.b = _FIXED2FLOATCOLOR(_addr[6^3], 8 );
+-		vtx.a = _FIXED2FLOATCOLOR(_addr[7^3], 8 );
++		vtx.r = _FIXED2FLOATCOLOR(_addr[4^ BYTE_XOR], 8 );
++		vtx.g = _FIXED2FLOATCOLOR(_addr[5^ BYTE_XOR], 8 );
++		vtx.b = _FIXED2FLOATCOLOR(_addr[6^ BYTE_XOR], 8 );
++		vtx.a = _FIXED2FLOATCOLOR(_addr[7^ BYTE_XOR], 8 );
+ 		vtx.flag = 0;
+ 		vtx.HWLight = 0;
+ 		vtx.clip = 0;
+ 		if(textured != 0) {
+ 			if (gDP.otherMode.texturePersp != 0) {
+-				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ 1], 5);
+-				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ 1], 5);
++				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ HALFIDX_XOR], 5);
++				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ HALFIDX_XOR], 5);
+ 			} else {
+-				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ 1], 6);
+-				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ 1], 6);
++				vtx.s = _FIXED2FLOAT(((s16*)_addr)[4 ^ HALFIDX_XOR], 6);
++				vtx.t = _FIXED2FLOAT(((s16*)_addr)[5 ^ HALFIDX_XOR], 6);
+ 			}
+ 
+ 			int invw = ((int*)_addr)[3];
+@@ -528,7 +528,7 @@ void ZSortBOSS_Lighting( u32 _w0, u32 _w1 )
+ 	tdest >>= 1;
+ 
+ 	u32 r4 = _w0 << 7;
+-	u32 r9 = DMEM[0x944];
++	u32 r9 = DMEM[0x944 ^ LEIMG_XOR];
+ 	assert(r9 == 0);
+ 
+ 	GraphicsDrawer & drawer = dwnd().getDrawer();
+@@ -538,9 +538,9 @@ void ZSortBOSS_Lighting( u32 _w0, u32 _w1 )
+ 	for(u32 i = 0; i < num; i++) {
+ 		SPVertex & vtx = pVtx[i];
+ 
+-		vtx.nx = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^3],8);
+-		vtx.ny = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^3],8);
+-		vtx.nz = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^3],8);
++		vtx.nx = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^ BYTE_XOR],8);
++		vtx.ny = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^ BYTE_XOR],8);
++		vtx.nz = _FIXED2FLOAT(((s8*)DMEM)[(nsrs++)^ BYTE_XOR],8);
+ 
+ 		// TODO: implement light vertex if ever needed
+ 		//gSPLightVertex(vtx);
+@@ -553,13 +553,13 @@ void ZSortBOSS_Lighting( u32 _w0, u32 _w1 )
+ 		vtx.t = (y + 0.5f) * 1024.0f;
+ 
+ 		// TODO: is this ever send to RDRAM?
+-		//DMEM[(cdest++)^3] = (u8)(vtx.r * 255.0f);
+-		//DMEM[(cdest++)^3] = (u8)(vtx.g * 255.0f);
+-		//DMEM[(cdest++)^3] = (u8)(vtx.b * 255.0f);
+-		//DMEM[(cdest++)^3] = (u8)(vtx.a * 255.0f);
++		//DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.r * 255.0f);
++		//DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.g * 255.0f);
++		//DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.b * 255.0f);
++		//DMEM[(cdest++)^ BYTE_XOR] = (u8)(vtx.a * 255.0f);
+ 
+-		((s16*)DMEM)[(tdest++)^1] = (s16)vtx.s;
+-		((s16*)DMEM)[(tdest++)^1] = (s16)vtx.t;
++		((s16*)DMEM)[(tdest++)^ HALFIDX_XOR] = (s16)vtx.s;
++		((s16*)DMEM)[(tdest++)^ HALFIDX_XOR] = (s16)vtx.t;
+ 	}
+ 
+ 	LOG(LOG_VERBOSE, "ZSortBOSS_Lighting (0x%08x, 0x%08x)", _w0, _w1);
+@@ -625,21 +625,21 @@ void ZSortBOSS_TransformLights( u32 _w0, u32 _w1 )
+ 	{
+ 		assert(0);
+ 
+-		gSP.lights.rgb[i][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+0)^3], 8 );
+-		gSP.lights.rgb[i][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+1)^3], 8 );
+-		gSP.lights.rgb[i][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+2)^3], 8 );
++		gSP.lights.rgb[i][R] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+0)^ BYTE_XOR], 8 );
++		gSP.lights.rgb[i][G] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+1)^ BYTE_XOR], 8 );
++		gSP.lights.rgb[i][B] = _FIXED2FLOATCOLOR(((u8*)DMEM)[(addr+8+2)^ BYTE_XOR], 8 );
+ 
+-		gSP.lights.xyz[i][X] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+0)^3]),8);
+-		gSP.lights.xyz[i][Y] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+1)^3]),8);
+-		gSP.lights.xyz[i][Z] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+2)^3]),8);
++		gSP.lights.xyz[i][X] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+0)^ BYTE_XOR]),8);
++		gSP.lights.xyz[i][Y] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+1)^ BYTE_XOR]),8);
++		gSP.lights.xyz[i][Z] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+2)^ BYTE_XOR]),8);
+ 		ZSortBOSS_TransformVectorNormalize( gSP.lights.xyz[i], gSP.matrix.modelView[gSP.matrix.modelViewi] );
+ 		addr += 24;
+ 	}
+ 	for(int i = 0; i < 2; i++)
+ 	{
+-		gSP.lookat.xyz[i][X] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+0)^3]),8);
+-		gSP.lookat.xyz[i][Y] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+1)^3]),8);
+-		gSP.lookat.xyz[i][Z] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+2)^3]),8);
++		gSP.lookat.xyz[i][X] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+0)^ BYTE_XOR]),8);
++		gSP.lookat.xyz[i][Y] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+1)^ BYTE_XOR]),8);
++		gSP.lookat.xyz[i][Z] = _FIXED2FLOAT((((s8*)DMEM)[(addr+16+2)^ BYTE_XOR]),8);
+ 		ZSortBOSS_TransformVectorNormalize( gSP.lookat.xyz[i], gSP.matrix.modelView[gSP.matrix.modelViewi] );
+ 		addr += 24;
+ 	}
+@@ -668,8 +668,8 @@ void ZSortBOSS_Audio2( u32 _w0, u32 _w1 )
+ 
+ 	// Written by previous ZSortBOSS_MoveWord
+ 	u16 v11[2];
+-	v11[0] = ((u16*)DMEM)[(0x904>>1)^1];
+-	v11[1] = ((u16*)DMEM)[((0x904+2)>>1)^1];
++	v11[0] = ((u16*)DMEM)[(0x904>>1)^ HALFIDX_XOR];
++	v11[1] = ((u16*)DMEM)[((0x904+2)>>1)^ HALFIDX_XOR];
+ 
+ 	for(int i = 0; i < len; i+=4) {
+ 
+@@ -681,10 +681,10 @@ void ZSortBOSS_Audio2( u32 _w0, u32 _w1 )
+ 			fractpart = fabsf(modff(val, &intpart));
+ 			int index = ((int)intpart) << 1;
+ 
+-			s16 v9 = ((s16*)DMEM)[((0x30+index)>>1)^1];
+-			s16 v10 = ((s16*)DMEM)[((0x32+index)>>1)^1];
++			s16 v9 = ((s16*)DMEM)[((0x30+index)>>1)^ HALFIDX_XOR];
++			s16 v10 = ((s16*)DMEM)[((0x32+index)>>1)^ HALFIDX_XOR];
+ 			s16 v12 = v10 - v9;
+-			s16 v13 = ((s16*)DMEM)[(dst>>1)^1];
++			s16 v13 = ((s16*)DMEM)[(dst>>1)^ HALFIDX_XOR];
+ 
+ 			for(int k = 0; k < 2; k++) {
+ 
+@@ -696,7 +696,7 @@ void ZSortBOSS_Audio2( u32 _w0, u32 _w1 )
+ 				res2 = v13 << 16;
+ 				res3 = (res2 + res1) >> 16;
+ 
+-				((s16*)DMEM)[(dst>>1)^1] = res3;
++				((s16*)DMEM)[(dst>>1)^ HALFIDX_XOR] = res3;
+ 				dst+=2;
+ 			}
+ 		}
+@@ -712,7 +712,7 @@ void ZSortBOSS_Audio3( u32 _w0, u32 _w1 )
+ 
+ 	for(int i = 0; i < 8; i++) {
+ 		for(int j = 0; j < 8; j++) {
+-			gstate.table[i][j] = ((s16*)RDRAM)[((addr+(i<<4)+(j<<1))>>1)^1];
++			gstate.table[i][j] = ((s16*)RDRAM)[((addr+(i<<4)+(j<<1))>>1)^ HALFIDX_XOR];
+ 		}
+ 	}
+ 
+@@ -736,12 +736,12 @@ void ZSortBOSS_Audio4( u32 _w0, u32 _w1 )
+ 	int len = (_w0 & 0xfff);
+ 
+ 	// Written by previous ZSortBOSS_MoveWord
+-	s16 v1 = ((s16*)DMEM)[(0>>1)^1];
+-	s16 v2 = ((s16*)DMEM)[(2>>1)^1];
++	s16 v1 = ((s16*)DMEM)[(0>>1)^ HALFIDX_XOR];
++	s16 v2 = ((s16*)DMEM)[(2>>1)^ HALFIDX_XOR];
+ 
+ 	for(int l1 = len; l1 != 0; l1-=9) {
+ 
+-		u32 r9 = ((u8*)RDRAM)[(src++)^3];
++		u32 r9 = ((u8*)RDRAM)[(src++)^ BYTE_XOR];
+ 		int index = (r9 & 0xf) << 1;
+ 
+ 		if(index > 6) {
+@@ -757,10 +757,10 @@ void ZSortBOSS_Audio4( u32 _w0, u32 _w1 )
+ 
+ 		for(int l2 = 0; l2 < 2; l2++) {
+ 
+-			s32 a = ((s8*)RDRAM)[(src++)^3];
+-			s32 b = ((s8*)RDRAM)[(src++)^3];
+-			s32 c = ((s8*)RDRAM)[(src++)^3];
+-			s32 d = ((s8*)RDRAM)[(src++)^3];
++			s32 a = ((s8*)RDRAM)[(src++)^ BYTE_XOR];
++			s32 b = ((s8*)RDRAM)[(src++)^ BYTE_XOR];
++			s32 c = ((s8*)RDRAM)[(src++)^ BYTE_XOR];
++			s32 d = ((s8*)RDRAM)[(src++)^ BYTE_XOR];
+ 
+ 			s16 coeff[8];
+ 			coeff[0] = a>>4;
+@@ -785,10 +785,10 @@ void ZSortBOSS_Audio4( u32 _w0, u32 _w1 )
+ 
+ 				s32 res2 = v1*gstate.table[index][i] + v2*gstate.table[index+1][i];
+ 
+-				dst[i^1] = (res1*c2 + res2*c2) >> 16;
++				dst[i^ HALFIDX_XOR] = (res1*c2 + res2*c2) >> 16;
+ 			}
+-			v1 = dst[6^1];
+-			v2 = dst[7^1];
++			v1 = dst[6^ HALFIDX_XOR];
++			v2 = dst[7^ HALFIDX_XOR];
+ 			dst += 8;
+ 		}
+ 	}

@@ -1,0 +1,63 @@
+#include <cstdio>
+#include "Types.h"
+#include "gDP.h"
+int main(){
+gDPInfo::OtherMode o; gDPCombine c; gDPTile t;
+o._u64=0; o.alphaCompare=~0u; printf("om alphaCompare %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.depthSource=~0u; printf("om depthSource %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.AAEnable=~0u; printf("om AAEnable %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.depthCompare=~0u; printf("om depthCompare %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.depthUpdate=~0u; printf("om depthUpdate %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.imageRead=~0u; printf("om imageRead %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.colorOnCvg=~0u; printf("om colorOnCvg %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.cvgDest=~0u; printf("om cvgDest %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.depthMode=~0u; printf("om depthMode %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.cvgXAlpha=~0u; printf("om cvgXAlpha %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.alphaCvgSel=~0u; printf("om alphaCvgSel %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.forceBlender=~0u; printf("om forceBlender %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.textureEdge=~0u; printf("om textureEdge %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c2_m2b=~0u; printf("om c2_m2b %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c1_m2b=~0u; printf("om c1_m2b %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c2_m2a=~0u; printf("om c2_m2a %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c1_m2a=~0u; printf("om c1_m2a %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c2_m1b=~0u; printf("om c2_m1b %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c1_m1b=~0u; printf("om c1_m1b %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c2_m1a=~0u; printf("om c2_m1a %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.c1_m1a=~0u; printf("om c1_m1a %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.blendMask=~0u; printf("om blendMask %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.alphaDither=~0u; printf("om alphaDither %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.colorDither=~0u; printf("om colorDither %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.combineKey=~0u; printf("om combineKey %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.convert_one=~0u; printf("om convert_one %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.bi_lerp1=~0u; printf("om bi_lerp1 %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.bi_lerp0=~0u; printf("om bi_lerp0 %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.textureFilter=~0u; printf("om textureFilter %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.textureLUT=~0u; printf("om textureLUT %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.textureLOD=~0u; printf("om textureLOD %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.textureDetail=~0u; printf("om textureDetail %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.texturePersp=~0u; printf("om texturePersp %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.cycleType=~0u; printf("om cycleType %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.unusedColorDither=~0u; printf("om unusedColorDither %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.pipelineMode=~0u; printf("om pipelineMode %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+o._u64=0; o.pad=~0u; printf("om pad %016llx %08x %08x\n",(unsigned long long)o._u64,o.h,o.l);
+c.mux=0; c.aA1=~0u; printf("cb aA1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.sbA1=~0u; printf("cb sbA1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.aRGB1=~0u; printf("cb aRGB1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.aA0=~0u; printf("cb aA0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.sbA0=~0u; printf("cb sbA0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.aRGB0=~0u; printf("cb aRGB0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.mA1=~0u; printf("cb mA1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.saA1=~0u; printf("cb saA1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.sbRGB1=~0u; printf("cb sbRGB1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.sbRGB0=~0u; printf("cb sbRGB0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.mRGB1=~0u; printf("cb mRGB1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.saRGB1=~0u; printf("cb saRGB1 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.mA0=~0u; printf("cb mA0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.saA0=~0u; printf("cb saA0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.mRGB0=~0u; printf("cb mRGB0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+c.mux=0; c.saRGB0=~0u; printf("cb saRGB0 %016llx %08x %08x\n",(unsigned long long)c.mux,c.muxs0,c.muxs1);
+t.cmt=0;t.cms=0; t.mirrort=1; printf("tile mirrort %08x %08x\n",t.cmt,t.cms);
+t.cmt=0;t.cms=0; t.clampt=1; printf("tile clampt %08x %08x\n",t.cmt,t.cms);
+t.cmt=0;t.cms=0; t.mirrors=1; printf("tile mirrors %08x %08x\n",t.cmt,t.cms);
+t.cmt=0;t.cms=0; t.clamps=1; printf("tile clamps %08x %08x\n",t.cmt,t.cms);
+return 0;}

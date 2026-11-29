@@ -1,0 +1,118 @@
+diff --git a/projects/unix/Makefile b/projects/unix/Makefile
+index 85e74aa..39d61bd 100644
+--- a/projects/unix/Makefile
++++ b/projects/unix/Makefile
+@@ -165,6 +165,16 @@ endif
+ # directory paths
+ SRCDIR = ../../src
+ OBJDIR = _obj$(POSTFIX)
++
++# 32-bit PowerPC: standardmaessig ohne AltiVec bauen (ueberschreibbar, z. B.
++# PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec" oder PPC_CPU_FLAGS="-mcpu=7450 -mno-altivec")
++ifeq ($(CPU)$(ARCH_DETECTED), PPC32BITS)
++  PPC_CPU_FLAGS ?= -mcpu=powerpc -mno-altivec -mabi=no-altivec
++  # char is unsigned on PowerPC, signed on x86; the plugins rely on signed char
++  CFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  CXXFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  LDFLAGS += $(PPC_CPU_FLAGS)
++endif
+ SUBDIR = ../../subprojects
+ 
+ # base CFLAGS, LDLIBS, and LDFLAGS
+@@ -320,8 +330,9 @@ endif
+ CFLAGS += $(ZLIB_CFLAGS)
+ LDLIBS += $(ZLIB_LDLIBS)
+ 
++# BUNDLED_MINIZIP=1 always uses subprojects/minizip (no libminizip.so.1 needed at runtime)
+ ifeq ($(origin MINIZIP_CFLAGS) $(origin MINIZIP_LDLIBS), undefined undefined)
+-  ifeq ($(shell $(PKG_CONFIG) --modversion minizip 2>/dev/null),)
++  ifeq ($(if $(filter 1,$(BUNDLED_MINIZIP)),,$(shell $(PKG_CONFIG) --modversion minizip 2>/dev/null)),)
+     CFLAGS += -DNOCRYPT -DNOUNCRYPT -I$(SUBDIR)
+     MINIZIP_SOURCE = \
+       $(SUBDIR)/minizip/ioapi.c \
+diff --git a/src/api/m64p_plugin.h b/src/api/m64p_plugin.h
+index 76671fd..790504c 100644
+--- a/src/api/m64p_plugin.h
++++ b/src/api/m64p_plugin.h
+@@ -149,6 +149,34 @@ typedef struct {
+ 
+ typedef union {
+     unsigned int Value;
++#if defined(M64P_BIG_ENDIAN) || (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
++    /* Big-endian hosts (e.g. PowerPC): GCC allocates bitfields starting at the
++     * most significant bit, so the fields are declared in reverse order to keep
++     * the same bit positions in Value as on little-endian hosts
++     * (R_DPAD = bit 0, ..., X_AXIS = bits 16-23, Y_AXIS = bits 24-31). */
++    struct {
++        signed   Y_AXIS       : 8;
++        signed   X_AXIS       : 8;
++
++        unsigned Reserved2    : 1;
++        unsigned Reserved1    : 1;
++        unsigned L_TRIG       : 1;
++        unsigned R_TRIG       : 1;
++        unsigned U_CBUTTON    : 1;
++        unsigned D_CBUTTON    : 1;
++        unsigned L_CBUTTON    : 1;
++        unsigned R_CBUTTON    : 1;
++
++        unsigned A_BUTTON     : 1;
++        unsigned B_BUTTON     : 1;
++        unsigned Z_TRIG       : 1;
++        unsigned START_BUTTON : 1;
++        unsigned U_DPAD       : 1;
++        unsigned D_DPAD       : 1;
++        unsigned L_DPAD       : 1;
++        unsigned R_DPAD       : 1;
++    };
++#else
+     struct {
+         unsigned R_DPAD       : 1;
+         unsigned L_DPAD       : 1;
+@@ -171,6 +199,7 @@ typedef union {
+         signed   X_AXIS       : 8;
+         signed   Y_AXIS       : 8;
+     };
++#endif
+ } BUTTONS;
+ 
+ typedef struct {
+diff --git a/src/api/vidext.c b/src/api/vidext.c
+index 82cc108..9f37dd3 100644
+--- a/src/api/vidext.c
++++ b/src/api/vidext.c
+@@ -372,6 +372,15 @@ EXPORT m64p_error CALL VidExt_SetVideoMode(int Width, int Height, int BitsPerPix
+         if (l_RenderMode == M64P_RENDER_OPENGL)
+         {
+             l_pGLContext = SDL_GL_CreateContext(l_pWindow);
++            if (l_pGLContext == NULL)
++            {
++                /* without this check SDL_GL_MakeCurrent(window, NULL) succeeds and the
++                 * video plugin crashes later on its first GL call */
++                DebugMessage(M64MSG_ERROR, "SDL_GL_CreateContext failed: %s", SDL_GetError());
++                SDL_DestroyWindow(l_pWindow);
++                l_pWindow = NULL;
++                return M64ERR_SYSTEM_FAIL;
++            }
+             if (SDL_GL_MakeCurrent(l_pWindow, l_pGLContext) != 0)
+             {
+                 DebugMessage(M64MSG_ERROR, "SDL_GL_MakeCurrent failed: %s", SDL_GetError());
+diff --git a/src/device/controllers/game_controller.c b/src/device/controllers/game_controller.c
+index 4a516a1..4a2afea 100644
+--- a/src/device/controllers/game_controller.c
++++ b/src/device/controllers/game_controller.c
+@@ -208,7 +208,13 @@ static void process_controller_command(void* jbd,
+     case JCMD_CONTROLLER_READ: {
+         JOYBUS_CHECK_COMMAND_FORMAT(1, 4)
+ 
+-        *((uint32_t*)(rx_buf)) = input_;
++        /* input_ uses the BUTTONS layout (buttons in bits 0-15, X in 16-23,
++         * Y in 24-31). Store it byte by byte so the joybus response has the
++         * same byte order on little- and big-endian hosts. */
++        rx_buf[0] = (uint8_t)(input_ >> 0);
++        rx_buf[1] = (uint8_t)(input_ >> 8);
++        rx_buf[2] = (uint8_t)(input_ >> 16);
++        rx_buf[3] = (uint8_t)(input_ >> 24);
+ #ifdef COMPARE_CORE
+         CoreCompareDataSync(4, rx_buf);
+ #endif

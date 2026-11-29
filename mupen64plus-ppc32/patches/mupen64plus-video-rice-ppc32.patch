@@ -1,0 +1,3381 @@
+diff --git a/projects/unix/Makefile b/projects/unix/Makefile
+index 899a318..4312a9e 100644
+--- a/projects/unix/Makefile
++++ b/projects/unix/Makefile
+@@ -148,6 +148,16 @@ endif
+ SRCDIR = ../../src
+ OBJDIR = _obj$(POSTFIX)
+ 
++# 32-bit PowerPC: standardmaessig ohne AltiVec bauen (ueberschreibbar, z. B.
++# PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec" oder PPC_CPU_FLAGS="-mcpu=7450 -mno-altivec")
++ifeq ($(CPU)$(ARCH_DETECTED), PPC32BITS)
++  PPC_CPU_FLAGS ?= -mcpu=powerpc -mno-altivec -mabi=no-altivec
++  # char is unsigned on PowerPC, signed on x86; the plugins rely on signed char
++  CFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  CXXFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  LDFLAGS += $(PPC_CPU_FLAGS)
++endif
++
+ # base CFLAGS, LDLIBS, and LDFLAGS
+ OPTFLAGS ?= -O3 -flto
+ WARNFLAGS ?= -Wall
+diff --git a/src/Config.cpp b/src/Config.cpp
+index 961a1c7..5ba2c5d 100644
+--- a/src/Config.cpp
++++ b/src/Config.cpp
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ /*
+ Copyright (C) 2003 Rice1964
+ 
+@@ -24,6 +25,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ 
+ #define M64P_PLUGIN_PROTOTYPES 1
+ #include "Config.h"
++#include "FrameBuffer.h"
+ #include "Debugger.h"
+ #include "DeviceBuilder.h"
+ #include "RenderBase.h"
+@@ -163,9 +165,24 @@ void GenerateFrameBufferOptions(void)
+     if( CDeviceBuilder::GetGeneralDeviceType() == OGL_DEVICE )
+     {
+         // OpenGL does not support much yet
+-        if( currentRomOptions.N64FrameBufferEmuType != FRM_BUF_NONE )
++        // Back buffer as texture / write back to RDRAM is implemented with
++        // glReadPixels (FrameBuffer.cpp); the other modes are ignored.
++        // Note: ini values are stored +1 (0 = default), see Ini_GetRomOptions.
++        if( currentRomOptions.N64FrameBufferEmuType == FRM_BUF_BASIC ||
++            currentRomOptions.N64FrameBufferEmuType == FRM_BUF_BASIC_AND_WRITEBACK )
++            ;   // implemented (CopyBackBufferToRenderTexture / StoreBackBufferToRDRAM)
++        else if( currentRomOptions.N64FrameBufferEmuType == FRM_BUF_WRITEBACK_AND_RELOAD )
++            currentRomOptions.N64FrameBufferEmuType = FRM_BUF_BASIC_AND_WRITEBACK;
++        else if( currentRomOptions.N64FrameBufferEmuType != FRM_BUF_NONE )
+             currentRomOptions.N64FrameBufferEmuType = FRM_BUF_IGNORE;
+-        if( currentRomOptions.N64RenderToTextureEmuType != TXT_BUF_NONE )
++        // Render-to-texture (used as texture, optionally written back to RDRAM)
++        // is implemented with a framebuffer object (COGLRenderTexture).
++        if( currentRomOptions.N64RenderToTextureEmuType == TXT_BUF_NORMAL ||
++            currentRomOptions.N64RenderToTextureEmuType == TXT_BUF_WRITE_BACK )
++            ;   // implemented (COGLRenderTexture with a framebuffer object)
++        else if( currentRomOptions.N64RenderToTextureEmuType == TXT_BUF_WRITE_BACK_AND_RELOAD )
++            currentRomOptions.N64RenderToTextureEmuType = TXT_BUF_WRITE_BACK;
++        else if( currentRomOptions.N64RenderToTextureEmuType != TXT_BUF_NONE )
+             currentRomOptions.N64RenderToTextureEmuType = TXT_BUF_IGNORE;
+     }
+ 
+@@ -246,6 +263,12 @@ void GenerateFrameBufferOptions(void)
+     {
+         frameBufferOptions.bUpdateCIInfo = true;
+     }
++
++    if( RiceFBDebug() )
++        fprintf(stderr, "Rice FB: rom '%s': FrameBufferEmulation %d, RenderToTexture %d -> writeBackBuf %d, renderTextures %d, writeBackTex %d\n",
++                (const char *)g_curRomInfo.szGameName, (int)currentRomOptions.N64FrameBufferEmuType,
++                (int)currentRomOptions.N64RenderToTextureEmuType, (int)frameBufferOptions.bWriteBackBufToRDRAM,
++                (int)frameBufferOptions.bSupportRenderTextures, (int)frameBufferOptions.bRenderTextureWriteBack);
+ }
+ 
+ BOOL InitConfiguration(void)
+@@ -683,6 +706,10 @@ void GenerateCurrentRomOptions()
+     else currentRomOptions.bAccurateTextureMapping--;
+ 
+     options.bUseFullTMEM = ((options.bFullTMEM && (g_curRomInfo.dwFullTMEM == 0)) || g_curRomInfo.dwFullTMEM == 2);
++#ifdef RICE_BIG_ENDIAN
++    // the full TMEM emulation (UnswapCopy into TMEM) is not ported to big-endian hosts
++    options.bUseFullTMEM = FALSE;
++#endif
+ 
+     GenerateFrameBufferOptions();
+ 
+@@ -1309,6 +1336,12 @@ void __cdecl DebuggerAppendMsg (const char * Message, ...);
+ 
+ static int FindIniEntry(uint32 dwCRC1, uint32 dwCRC2, uint8 nCountryID, char* szName, int PrintInfo)
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* the ini keys hold the CRCs as a little-endian host reads them from the
++     * header in N64 byte order */
++    dwCRC1 = __builtin_bswap32(dwCRC1);
++    dwCRC2 = __builtin_bswap32(dwCRC2);
++#endif
+     uint32 i;
+     unsigned char szCRC[50+1];
+ 
+diff --git a/src/ConvertImage.cpp b/src/ConvertImage.cpp
+index 6202bf4..d0a378c 100644
+--- a/src/ConvertImage.cpp
++++ b/src/ConvertImage.cpp
+@@ -99,7 +99,7 @@ void ConvertRGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+         for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+         {
+-            uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ nFiddle];
++            uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(nFiddle)];
+ 
+             dwDst[x] = Convert555ToRGBA(w);
+ 
+@@ -227,27 +227,27 @@ void ConvertIA4(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = OneToEight[(b & 0x10) >> 4];  
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = OneToEight[(b & 0x10) >> 4];  
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // Do two pixels at a time
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 // Even
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = OneToEight[(b & 0x10) >> 4];  
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = OneToEight[(b & 0x10) >> 4];  
+                 // Odd
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = OneToEight[(b & 0x01)     ];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = OneToEight[(b & 0x01)     ];
+ 
+                 dwByteOffset++;
+             }
+@@ -265,27 +265,27 @@ void ConvertIA4(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = OneToEight[(b & 0x10) >> 4];  
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = OneToEight[(b & 0x10) >> 4];  
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // Do two pixels at a time
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 // Even
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = ThreeToEight[(b & 0xE0) >> 5];
+-                *pDst++ = OneToEight[(b & 0x10) >> 4];  
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = ThreeToEight[(b & 0xE0) >> 5];
++                *leImg8(pDst++) = OneToEight[(b & 0x10) >> 4];  
+                 // Odd
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = ThreeToEight[(b & 0x0E) >> 1];
+-                *pDst++ = OneToEight[(b & 0x01)     ];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = ThreeToEight[(b & 0x0E) >> 1];
++                *leImg8(pDst++) = OneToEight[(b & 0x01)     ];
+ 
+                 dwByteOffset++;
+             }
+@@ -327,13 +327,13 @@ void ConvertIA8(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+                 uint8 I = FourToEight[(b & 0xf0)>>4];
+ 
+-                *pDst++ = I;
+-                *pDst++ = I;
+-                *pDst++ = I;
+-                *pDst++ = FourToEight[(b & 0x0f)   ];
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = FourToEight[(b & 0x0f)   ];
+ 
+                 dwByteOffset++;
+             }
+@@ -351,13 +351,13 @@ void ConvertIA8(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[(dwByteOffset++) ^ 0x3];
++                uint8 b = pSrc[(dwByteOffset++) ^ BXOR(0x3)];
+                 uint8 I = *(FourToEightArray+(b>>4));
+ 
+-                *pDst++ = I;
+-                *pDst++ = I;
+-                *pDst++ = I;
+-                *pDst++ = *(FourToEightArray+(b&0xF));
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = I;
++                *leImg8(pDst++) = *(FourToEightArray+(b&0xF));
+             }
+         }
+     }   
+@@ -394,12 +394,12 @@ void ConvertIA16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset^nFiddle];
++                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(nFiddle)];
+ 
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w & 0xFF);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w & 0xFF);
+ 
+                 dwWordOffset += 2;
+             }
+@@ -416,12 +416,12 @@ void ConvertIA16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset^0x2];
++                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(0x2)];
+ 
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w >> 8);
+-                *pDst++ = (uint8)(w & 0xFF);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w >> 8);
++                *leImg8(pDst++) = (uint8)(w & 0xFF);
+ 
+                 dwWordOffset += 2;
+             }
+@@ -477,27 +477,27 @@ void ConvertI4(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two pixels at a time
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 // Even
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   // Other implementations seem to or in (b&0xF0)>>4
+-                *pDst++ = FourToEight[(b & 0xF0)>>4]; // why?
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   // Other implementations seem to or in (b&0xF0)>>4
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4]; // why?
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   
+                 // Odd
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
+ 
+                 dwByteOffset++;
+             }
+@@ -517,27 +517,27 @@ void ConvertI4(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two pixels at a time
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 // Even
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   // Other implementations seem to or in (b&0xF0)>>4
+-                *pDst++ = FourToEight[(b & 0xF0)>>4]; // why?
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];
+-                *pDst++ = FourToEight[(b & 0xF0)>>4];   
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   // Other implementations seem to or in (b&0xF0)>>4
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4]; // why?
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];
++                *leImg8(pDst++) = FourToEight[(b & 0xF0)>>4];   
+                 // Odd
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
+-                *pDst++ = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
++                *leImg8(pDst++) = FourToEight[(b & 0x0F)];
+ 
+                 dwByteOffset++;
+             }
+@@ -572,12 +572,12 @@ void ConvertI8(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = *(uint8*)((pSrc+dwByteOffset)^nFiddle);
++                uint8 b = *(uint8*)((pSrc+dwByteOffset)^BXOR(nFiddle));
+ 
+-                *pDst++ = b;
+-                *pDst++ = b;
+-                *pDst++ = b;
+-                *pDst++ = b;        // Alpha not 255?
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;        // Alpha not 255?
+ 
+                 dwByteOffset++;
+             }
+@@ -593,12 +593,12 @@ void ConvertI8(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = *(uint8*)((pSrc+dwByteOffset)^0x3);
++                uint8 b = *(uint8*)((pSrc+dwByteOffset)^BXOR(0x3));
+ 
+-                *pDst++ = b;
+-                *pDst++ = b;
+-                *pDst++ = b;
+-                *pDst++ = b;        // Alpha not 255?
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;
++                *leImg8(pDst++) = b;        // Alpha not 255?
+ 
+                 dwByteOffset++;
+             }
+@@ -622,6 +622,14 @@ void ConvertCI4( CTexture * p_texture, const TxtrInfo & tinfo )
+     {
+         ConvertCI4_IA16( p_texture, tinfo );                    
+     }
++    else
++    {
++        // No palette (RGBA 4/8 bit with TLUT off): the N64 reads the texels as
++        // intensity, like GLideN64 does. Converting nothing left the texture
++        // with uninitialized memory (e.g. green square in the Mario Kart 64
++        // player select on big-endian hosts).
++        ConvertI4( p_texture, tinfo );
++    }
+ }
+ 
+ //*****************************************************************************
+@@ -637,6 +645,14 @@ void ConvertCI8( CTexture * p_texture, const TxtrInfo & tinfo )
+     {
+         ConvertCI8_IA16( p_texture, tinfo );                    
+     }
++    else
++    {
++        // No palette (RGBA 4/8 bit with TLUT off): the N64 reads the texels as
++        // intensity, like GLideN64 does. Converting nothing left the texture
++        // with uninitialized memory (e.g. green square in the Mario Kart 64
++        // player select on big-endian hosts).
++        ConvertI8( p_texture, tinfo );
++    }
+ }
+ 
+ // Used by Starfox intro
+@@ -668,9 +684,9 @@ void ConvertCI4_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+                 uint8 bhi = (b&0xf0)>>4;
+-                *pDst = Convert555ToRGBA(pPal[bhi^1]);    // Remember palette is in different endian order!
++                *pDst = Convert555ToRGBA(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                 {
+                     *pDst |= 0xFF000000;
+@@ -679,13 +695,13 @@ void ConvertCI4_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two at a time
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = Convert555ToRGBA(pPal[bhi^1]);    // Remember palette is in different endian order!
+-                pDst[1] = Convert555ToRGBA(pPal[blo^1]);    // Remember palette is in different endian order!
++                pDst[0] = Convert555ToRGBA(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
++                pDst[1] = Convert555ToRGBA(pPal[blo ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+ 
+                 if( bIgnoreAlpha )
+                 {
+@@ -710,9 +726,9 @@ void ConvertCI4_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+                 uint8 bhi = (b&0xf0)>>4;
+-                *pDst = Convert555ToRGBA(pPal[bhi^1]);    // Remember palette is in different endian order!
++                *pDst = Convert555ToRGBA(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                 {
+                     *pDst |= 0xFF000000;
+@@ -721,13 +737,13 @@ void ConvertCI4_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two at a time
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = Convert555ToRGBA(pPal[bhi^1]);    // Remember palette is in different endian order!
+-                pDst[1] = Convert555ToRGBA(pPal[blo^1]);    // Remember palette is in different endian order!
++                pDst[0] = Convert555ToRGBA(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
++                pDst[1] = Convert555ToRGBA(pPal[blo ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+                 
+                 if( bIgnoreAlpha )
+                 {
+@@ -778,22 +794,22 @@ void ConvertCI4_IA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+                 uint8 bhi = (b&0xf0)>>4;
+-                *pDst = ConvertIA16ToRGBA(pPal[bhi^1]);   // Remember palette is in different endian order!
++                *pDst = ConvertIA16ToRGBA(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                     *pDst |= 0xFF000000;
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two at a time
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = ConvertIA16ToRGBA(pPal[bhi^1]);   // Remember palette is in different endian order!
+-                pDst[1] = ConvertIA16ToRGBA(pPal[blo^1]);   // Remember palette is in different endian order!
++                pDst[0] = ConvertIA16ToRGBA(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
++                pDst[1] = ConvertIA16ToRGBA(pPal[blo ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 
+                 if( bIgnoreAlpha )
+                 {
+@@ -818,22 +834,22 @@ void ConvertCI4_IA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             if (tinfo.WidthToLoad == 1)
+             {
+                 // corner case
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+                 uint8 bhi = (b&0xf0)>>4;
+-                *pDst = ConvertIA16ToRGBA(pPal[bhi^1]);   // Remember palette is in different endian order!
++                *pDst = ConvertIA16ToRGBA(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                     *pDst |= 0xFF000000;
+             }
+             else for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+                 // two pixels at a time
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = ConvertIA16ToRGBA(pPal[bhi^1]);   // Remember palette is in different endian order!
+-                pDst[1] = ConvertIA16ToRGBA(pPal[blo^1]);   // Remember palette is in different endian order!
++                pDst[0] = ConvertIA16ToRGBA(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
++                pDst[1] = ConvertIA16ToRGBA(pPal[blo ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 
+                 if( bIgnoreAlpha )
+                 {
+@@ -884,9 +900,9 @@ void ConvertCI8_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+-                *pDst++ = Convert555ToRGBA(pPal[b^1]);  // Remember palette is in different endian order!
++                *pDst++ = Convert555ToRGBA(pPal[b ^ HALFIDX_XOR]);  // Remember palette is in different endian order!
+                 
+                 if( bIgnoreAlpha )
+                 {
+@@ -907,9 +923,9 @@ void ConvertCI8_RGBA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+-                *pDst++ = Convert555ToRGBA(pPal[b^1]);  // Remember palette is in different endian order!
++                *pDst++ = Convert555ToRGBA(pPal[b ^ HALFIDX_XOR]);  // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                 {
+                     *(pDst-1) |= 0xFF000000;
+@@ -958,9 +974,9 @@ void ConvertCI8_IA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+-                *pDst++ = ConvertIA16ToRGBA(pPal[b^1]); // Remember palette is in different endian order!
++                *pDst++ = ConvertIA16ToRGBA(pPal[b ^ HALFIDX_XOR]); // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                 {
+                     *(pDst-1) |= 0xFF000000;
+@@ -980,9 +996,9 @@ void ConvertCI8_IA16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+-                *pDst++ = ConvertIA16ToRGBA(pPal[b^1]); // Remember palette is in different endian order!
++                *pDst++ = ConvertIA16ToRGBA(pPal[b ^ HALFIDX_XOR]); // Remember palette is in different endian order!
+                 if( bIgnoreAlpha )
+                 {
+                     *(pDst-1) |= 0xFF000000;
+@@ -1024,10 +1040,10 @@ void ConvertYUV(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (x = 0; x < tinfo.WidthToLoad/2; x++)
+             {
+-                int y0 = *(uint8*)&pByteSrc[(dwWordOffset+1)^nFiddle];
+-                int y1 = *(uint8*)&pByteSrc[(dwWordOffset+3)^nFiddle];
+-                int u0 = *(uint8*)&pByteSrc[(dwWordOffset  )^nFiddle];
+-                int v0 = *(uint8*)&pByteSrc[(dwWordOffset+2)^nFiddle];
++                int y0 = *(uint8*)&pByteSrc[(dwWordOffset+1) ^ BXOR(nFiddle)];
++                int y1 = *(uint8*)&pByteSrc[(dwWordOffset+3) ^ BXOR(nFiddle)];
++                int u0 = *(uint8*)&pByteSrc[(dwWordOffset  ) ^ BXOR(nFiddle)];
++                int v0 = *(uint8*)&pByteSrc[(dwWordOffset+2) ^ BXOR(nFiddle)];
+ 
+                 dwDst[x*2+0] = ConvertYUV16ToR8G8B8(y0,u0,v0);
+                 dwDst[x*2+1] = ConvertYUV16ToR8G8B8(y1,u0,v0);
+@@ -1059,10 +1075,10 @@ void ConvertYUV(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+                 for (x = 0; x < tinfo.WidthToLoad/2; x++)
+                 {
+-                    int y0 = *(uint8*)&pByteSrc[(dwWordOffset+2)^nFiddle];
+-                    int v0 = *(uint8*)&pByteSrc[(dwWordOffset+1)^nFiddle];
+-                    int y1 = *(uint8*)&pByteSrc[(dwWordOffset  )^nFiddle];
+-                    int u0 = *(uint8*)&pByteSrc[(dwWordOffset+3)^nFiddle];
++                    int y0 = *(uint8*)&pByteSrc[(dwWordOffset+2) ^ BXOR(nFiddle)];
++                    int v0 = *(uint8*)&pByteSrc[(dwWordOffset+1) ^ BXOR(nFiddle)];
++                    int y1 = *(uint8*)&pByteSrc[(dwWordOffset  ) ^ BXOR(nFiddle)];
++                    int u0 = *(uint8*)&pByteSrc[(dwWordOffset+3) ^ BXOR(nFiddle)];
+ 
+                     dwDst[x*2+0] = ConvertYUV16ToR8G8B8(y0,u0,v0);
+                     dwDst[x*2+1] = ConvertYUV16ToR8G8B8(y1,u0,v0);
+diff --git a/src/ConvertImage16.cpp b/src/ConvertImage16.cpp
+index d2eb813..3a29439 100644
+--- a/src/ConvertImage16.cpp
++++ b/src/ConvertImage16.cpp
+@@ -101,7 +101,7 @@ void ConvertRGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ nFiddle];
++                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(nFiddle)];
+ 
+                 wDst[x] = Convert555ToR4G4B4A4(w);
+                 
+@@ -123,7 +123,7 @@ void ConvertRGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ 0x2];
++                uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(0x2)];
+ 
+                 wDst[x] = Convert555ToR4G4B4A4(w);
+                 
+@@ -182,10 +182,10 @@ void ConvertRGBA32_16(CTexture *pTexture, const TxtrInfo &tinfo)
+                     for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+                     {
+ 
+-                        *pDst++ = R4G4B4A4_MAKE((pS[3]>>4),  // Red
+-                                                (pS[2]>>4),  // Green
+-                                                (pS[1]>>4),  // Blue
+-                                                (pS[0]>>4)); // Alpha
++                        *pDst++ = R4G4B4A4_MAKE((pS[(3) ^ LEIMG_XOR]>>4),  // Red
++                                                (pS[(2) ^ LEIMG_XOR]>>4),  // Green
++                                                (pS[(1) ^ LEIMG_XOR]>>4),  // Blue
++                                                (pS[(0) ^ LEIMG_XOR]>>4)); // Alpha
+                         pS+=4;
+                     }
+                 }
+@@ -198,10 +198,10 @@ void ConvertRGBA32_16(CTexture *pTexture, const TxtrInfo &tinfo)
+                     n = 0;
+                     for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+                     {
+-                        *pDst++ = R4G4B4A4_MAKE((pS[(n^0x8) + 3]>>4),   // Red
+-                                                (pS[(n^0x8) + 2]>>4),   // Green
+-                                                (pS[(n^0x8) + 1]>>4),   // Blue
+-                                                (pS[(n^0x8) + 0]>>4));  // Alpha
++                        *pDst++ = R4G4B4A4_MAKE((pS[((n^0x8) + 3) ^ LEIMG_XOR]>>4),   // Red
++                                                (pS[((n^0x8) + 2) ^ LEIMG_XOR]>>4),   // Green
++                                                (pS[((n^0x8) + 1) ^ LEIMG_XOR]>>4),   // Blue
++                                                (pS[((n^0x8) + 0) ^ LEIMG_XOR]>>4));  // Alpha
+ 
+                         n += 4;
+                     }
+@@ -217,10 +217,10 @@ void ConvertRGBA32_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+                 for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+                 {
+-                    *pDst++ = R4G4B4A4_MAKE((pS[3]>>4),     // Red
+-                                            (pS[2]>>4),     // Green
+-                                            (pS[1]>>4),     // Blue
+-                                            (pS[0]>>4));    // Alpha
++                    *pDst++ = R4G4B4A4_MAKE((pS[(3) ^ LEIMG_XOR]>>4),     // Red
++                                            (pS[(2) ^ LEIMG_XOR]>>4),     // Green
++                                            (pS[(1) ^ LEIMG_XOR]>>4),     // Blue
++                                            (pS[(0) ^ LEIMG_XOR]>>4));    // Alpha
+                     pS+=4;
+                 }
+             }
+@@ -261,7 +261,7 @@ void ConvertIA4_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             // Do two pixels at a time
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 // Even
+                 *pDst++ = R4G4B4A4_MAKE(ThreeToFour[(b & 0xE0) >> 5],
+@@ -291,7 +291,7 @@ void ConvertIA4_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             // Do two pixels at a time
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 // Even
+                 *pDst++ = R4G4B4A4_MAKE(ThreeToFour[(b & 0xE0) >> 5],
+@@ -340,7 +340,7 @@ void ConvertIA8_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 *pDst++ = R4G4B4A4_MAKE( ((b&0xf0)>>4),((b&0xf0)>>4),((b&0xf0)>>4),(b&0x0f));
+ 
+@@ -359,7 +359,7 @@ void ConvertIA8_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 *pDst++ = R4G4B4A4_MAKE(((b&0xf0)>>4),((b&0xf0)>>4),((b&0xf0)>>4),(b&0x0f));
+ 
+@@ -392,7 +392,7 @@ void ConvertIA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+         for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+         {
+-            uint16 w = *(uint16 *)&pByteSrc[dwWordOffset^0x2];
++            uint16 w = *(uint16 *)&pByteSrc[dwWordOffset ^ HXOR(0x2)];
+ 
+             uint8 i = (uint8)(w >> 12);
+             uint8 a = (uint8)(w & 0xFF);
+@@ -445,7 +445,7 @@ void ConvertI4_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 // Even
+                 //*pDst++ = R4G4B4A4_MAKE(b>>4, b>>4, b>>4, b>>4);
+@@ -469,7 +469,7 @@ void ConvertI4_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 // Even
+                 //*pDst++ = R4G4B4A4_MAKE(b>>4, b>>4, b>>4, b>>4);
+@@ -512,7 +512,7 @@ void ConvertI8_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = *(uint8*)((pSrc+dwByteOffset)^nFiddle);
++                uint8 b = *(uint8*)((pSrc+dwByteOffset)^BXOR(nFiddle));
+ 
+                 *pDst++ = R4G4B4A4_MAKE(b>>4,
+                                         b>>4,
+@@ -533,7 +533,7 @@ void ConvertI8_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = *(uint8*)((pSrc+dwByteOffset)^0x3);
++                uint8 b = *(uint8*)((pSrc+dwByteOffset)^BXOR(0x3));
+ 
+                 *pDst++ = R4G4B4A4_MAKE(b>>4,
+                                         b>>4,
+@@ -578,13 +578,13 @@ void ConvertCI4_RGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = Convert555ToR4G4B4A4(pPal[bhi^1]);    // Remember palette is in different endian order!
+-                pDst[1] = Convert555ToR4G4B4A4(pPal[blo^1]);    // Remember palette is in different endian order!
++                pDst[0] = Convert555ToR4G4B4A4(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
++                pDst[1] = Convert555ToR4G4B4A4(pPal[blo ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+                 pDst+=2;
+ 
+                 dwByteOffset++;
+@@ -602,13 +602,13 @@ void ConvertCI4_RGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = Convert555ToR4G4B4A4(pPal[bhi^1]);    // Remember palette is in different endian order!
+-                pDst[1] = Convert555ToR4G4B4A4(pPal[blo^1]);    // Remember palette is in different endian order!
++                pDst[0] = Convert555ToR4G4B4A4(pPal[bhi ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
++                pDst[1] = Convert555ToR4G4B4A4(pPal[blo ^ HALFIDX_XOR]);    // Remember palette is in different endian order!
+                 pDst+=2;
+ 
+                 dwByteOffset++;
+@@ -632,6 +632,14 @@ void ConvertCI4_16( CTexture * p_texture, const TxtrInfo & tinfo )
+     {
+         ConvertCI4_IA16_16( p_texture, tinfo );                 
+     }
++    else
++    {
++        // No palette (RGBA 4/8 bit with TLUT off): the N64 reads the texels as
++        // intensity, like GLideN64 does. Converting nothing left the texture
++        // with uninitialized memory (e.g. green square in the Mario Kart 64
++        // player select on big-endian hosts).
++        ConvertI4_16( p_texture, tinfo );
++    }
+ }
+ 
+ //*****************************************************************************
+@@ -647,6 +655,14 @@ void ConvertCI8_16( CTexture * p_texture, const TxtrInfo & tinfo )
+     {
+         ConvertCI8_IA16_16( p_texture, tinfo );                 
+     }
++    else
++    {
++        // No palette (RGBA 4/8 bit with TLUT off): the N64 reads the texels as
++        // intensity, like GLideN64 does. Converting nothing left the texture
++        // with uninitialized memory (e.g. green square in the Mario Kart 64
++        // player select on big-endian hosts).
++        ConvertI8_16( p_texture, tinfo );
++    }
+ }
+ 
+ // Used by Starfox intro
+@@ -675,13 +691,13 @@ void ConvertCI4_IA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = ConvertIA16ToR4G4B4A4(pPal[bhi^1]);   // Remember palette is in different endian order!
+-                pDst[1] = ConvertIA16ToR4G4B4A4(pPal[blo^1]);   // Remember palette is in different endian order!
++                pDst[0] = ConvertIA16ToR4G4B4A4(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
++                pDst[1] = ConvertIA16ToR4G4B4A4(pPal[blo ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 pDst += 2;
+                 dwByteOffset++;
+             }
+@@ -697,13 +713,13 @@ void ConvertCI4_IA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x+=2)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+                 uint8 bhi = (b&0xf0)>>4;
+                 uint8 blo = (b&0x0f);
+ 
+-                pDst[0] = ConvertIA16ToR4G4B4A4(pPal[bhi^1]);   // Remember palette is in different endian order!
+-                pDst[1] = ConvertIA16ToR4G4B4A4(pPal[blo^1]);   // Remember palette is in different endian order!
++                pDst[0] = ConvertIA16ToR4G4B4A4(pPal[bhi ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
++                pDst[1] = ConvertIA16ToR4G4B4A4(pPal[blo ^ HALFIDX_XOR]);   // Remember palette is in different endian order!
+                 pDst+=2;
+ 
+                 dwByteOffset++;
+@@ -741,9 +757,9 @@ void ConvertCI8_RGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+-                *pDst++ = Convert555ToR4G4B4A4(pPal[b^1]);  // Remember palette is in different endian order!
++                *pDst++ = Convert555ToR4G4B4A4(pPal[b ^ HALFIDX_XOR]);  // Remember palette is in different endian order!
+ 
+                 dwByteOffset++;
+             }
+@@ -759,9 +775,9 @@ void ConvertCI8_RGBA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+-                *pDst++ = Convert555ToR4G4B4A4(pPal[b^1]);  // Remember palette is in different endian order!
++                *pDst++ = Convert555ToR4G4B4A4(pPal[b ^ HALFIDX_XOR]);  // Remember palette is in different endian order!
+ 
+                 dwByteOffset++;
+             }
+@@ -798,9 +814,9 @@ void ConvertCI8_IA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ nFiddle];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(nFiddle)];
+ 
+-                *pDst++ = ConvertIA16ToR4G4B4A4(pPal[b^1]); // Remember palette is in different endian order!
++                *pDst++ = ConvertIA16ToR4G4B4A4(pPal[b ^ HALFIDX_XOR]); // Remember palette is in different endian order!
+ 
+                 dwByteOffset++;
+             }
+@@ -816,9 +832,9 @@ void ConvertCI8_IA16_16(CTexture *pTexture, const TxtrInfo &tinfo)
+             
+             for (uint32 x = 0; x < tinfo.WidthToLoad; x++)
+             {
+-                uint8 b = pSrc[dwByteOffset ^ 0x3];
++                uint8 b = pSrc[dwByteOffset ^ BXOR(0x3)];
+ 
+-                *pDst++ = ConvertIA16ToR4G4B4A4(pPal[b^1]); // Remember palette is in different endian order!
++                *pDst++ = ConvertIA16ToR4G4B4A4(pPal[b ^ HALFIDX_XOR]); // Remember palette is in different endian order!
+ 
+                 dwByteOffset++;
+             }
+@@ -857,10 +873,10 @@ void ConvertYUV_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+             for (x = 0; x < tinfo.WidthToLoad/2; x++)
+             {
+-                int y0 = *(uint8*)&pByteSrc[(dwWordOffset+1)^nFiddle];
+-                int y1 = *(uint8*)&pByteSrc[(dwWordOffset+3)^nFiddle];
+-                int u0 = *(uint8*)&pByteSrc[(dwWordOffset  )^nFiddle];
+-                int v0 = *(uint8*)&pByteSrc[(dwWordOffset+2)^nFiddle];
++                int y0 = *(uint8*)&pByteSrc[(dwWordOffset+1) ^ BXOR(nFiddle)];
++                int y1 = *(uint8*)&pByteSrc[(dwWordOffset+3) ^ BXOR(nFiddle)];
++                int u0 = *(uint8*)&pByteSrc[(dwWordOffset  ) ^ BXOR(nFiddle)];
++                int v0 = *(uint8*)&pByteSrc[(dwWordOffset+2) ^ BXOR(nFiddle)];
+ 
+                 wDst[x*2+0] = ConvertYUV16ToR4G4B4(y0,u0,v0);
+                 wDst[x*2+1] = ConvertYUV16ToR4G4B4(y1,u0,v0);
+@@ -894,10 +910,10 @@ void ConvertYUV_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+                 for (x = 0; x < tinfo.WidthToLoad/2; x++)
+                 {
+-                    uint32 y0 = *(uint8*)&pByteSrc[(dwWordOffset+1)^nFiddle];
+-                    uint32 y1 = *(uint8*)&pByteSrc[(dwWordOffset+3)^nFiddle];
+-                    uint32 u0 = *(uint8*)&pByteSrc[(dwWordOffset  )^nFiddle];
+-                    uint32 v0 = *(uint8*)&pByteSrc[(dwWordOffset+2)^nFiddle];
++                    uint32 y0 = *(uint8*)&pByteSrc[(dwWordOffset+1) ^ BXOR(nFiddle)];
++                    uint32 y1 = *(uint8*)&pByteSrc[(dwWordOffset+3) ^ BXOR(nFiddle)];
++                    uint32 u0 = *(uint8*)&pByteSrc[(dwWordOffset  ) ^ BXOR(nFiddle)];
++                    uint32 v0 = *(uint8*)&pByteSrc[(dwWordOffset+2) ^ BXOR(nFiddle)];
+ 
+                     wDst[x*2+0] = ConvertYUV16ToR4G4B4(y0,u0,v0);
+                     wDst[x*2+1] = ConvertYUV16ToR4G4B4(y1,u0,v0);
+@@ -919,10 +935,10 @@ void ConvertYUV_16(CTexture *pTexture, const TxtrInfo &tinfo)
+ 
+                 for (x = 0; x < tinfo.WidthToLoad/2; x++)
+                 {
+-                    uint32 y0 = *(uint8*)&pByteSrc[(dwWordOffset+1)^3];
+-                    uint32 y1 = *(uint8*)&pByteSrc[(dwWordOffset+3)^3];
+-                    uint32 u0 = *(uint8*)&pByteSrc[(dwWordOffset  )^3];
+-                    uint32 v0 = *(uint8*)&pByteSrc[(dwWordOffset+2)^3];
++                    uint32 y0 = *(uint8*)&pByteSrc[(dwWordOffset+1) ^ BXOR(3)];
++                    uint32 y1 = *(uint8*)&pByteSrc[(dwWordOffset+3) ^ BXOR(3)];
++                    uint32 u0 = *(uint8*)&pByteSrc[(dwWordOffset  ) ^ BXOR(3)];
++                    uint32 v0 = *(uint8*)&pByteSrc[(dwWordOffset+2) ^ BXOR(3)];
+ 
+                     wDst[x*2+0] = ConvertYUV16ToR4G4B4(y0,u0,v0);
+                     wDst[x*2+1] = ConvertYUV16ToR4G4B4(y1,u0,v0);
+diff --git a/src/Debugger.cpp b/src/Debugger.cpp
+index 716eb1e..4147940 100644
+--- a/src/Debugger.cpp
++++ b/src/Debugger.cpp
+@@ -308,8 +308,8 @@ void DumpMatrixAt(uint32 dwPC)
+     {
+         for (uint32 dwJ = 0; dwJ < 4; dwJ++)
+         {
+-            int nDataHi = *(short  *)(g_pRDRAMu8 + ((dwPC+(dwI<<3)+(dwJ<<1)     )^0x2));
+-            int nDataLo = *(uint16 *)(g_pRDRAMu8 + ((dwPC+(dwI<<3)+(dwJ<<1) + 32)^0x2));
++            int nDataHi = *(short  *)(g_pRDRAMu8 + ((dwPC+(dwI<<3)+(dwJ<<1)     )^ HALF_XOR));
++            int nDataLo = *(uint16 *)(g_pRDRAMu8 + ((dwPC+(dwI<<3)+(dwJ<<1) + 32)^ HALF_XOR));
+             mat.m[dwI][dwJ] = (float)((nDataHi << 16) | nDataLo) * fRecip;
+         }
+     }
+diff --git a/src/FrameBuffer.cpp b/src/FrameBuffer.cpp
+index e3b8d3e..3425d91 100644
+--- a/src/FrameBuffer.cpp
++++ b/src/FrameBuffer.cpp
+@@ -30,6 +30,9 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #include "FrameBuffer.h"
+ #include "GraphicsContext.h"
+ #include "RSP_Parser.h"
++#include "osal_opengl.h"
++#include <stdio.h>
++#include <stdlib.h>
+ #include "Render.h"
+ #include "RenderBase.h"
+ #include "UcodeDefs.h"
+@@ -507,14 +510,14 @@ void TexRectToFrameBuffer_8b(uint32 dwXL, uint32 dwYL, uint32 dwXH, uint32 dwYH,
+ 
+         for (uint32 x = 0; x < dwWidth; x++)
+         {
+-            if( (((y+dwTop)*dwDstPitch+x+dwLeft)^0x3) > maxOff )
++            if( (((y+dwTop)*dwDstPitch+x+dwLeft)^ BYTE_XOR) > maxOff )
+             {
+ #ifdef DEBUGGER
+                 TRACE0("Warning: Offset exceeds limit");
+ #endif
+                 continue;
+             }
+-            dwDst[((y+dwTop)*dwDstPitch+x+dwLeft)^0x3] = dwSrc[(uint32)(dwByteOffset+x*xScale) ^ 0x3];
++            dwDst[((y+dwTop)*dwDstPitch+x+dwLeft)^ BYTE_XOR] = dwSrc[(uint32)(dwByteOffset+x*xScale) ^ BYTE_XOR];
+         }
+     }
+ 
+@@ -543,7 +546,7 @@ void TexRectToN64FrameBuffer_16b(uint32 x0, uint32 y0, uint32 width, uint32 heig
+ 
+         for (uint32 x = 0; x < width; x++)
+         {
+-            pN64Buffer[x+x0] = ConvertRGBATo555(pSrc[x]);
++            pN64Buffer[HIXOR(x+x0)] = ConvertRGBATo555(pSrc[x]);
+         }
+     }
+ 
+@@ -1921,7 +1924,7 @@ void FrameBufferManager::CopyBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz,
+                     uint8 a = pS0[indexes[j]+3];
+ 
+                     // Liner
+-                    *(pD+(j^1)) = ConvertRGBATo555( r, g, b, a);
++                    *(pD+(j^ HALFIDX_XOR)) = ConvertRGBATo555( r, g, b, a);
+                 }
+             }
+         }
+@@ -1952,7 +1955,7 @@ void FrameBufferManager::CopyBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz,
+                                                 (pS[pos+3]));       // Alpha
+                     
+                     //*pD = CIFindIndex(tempword);
+-                    *(pD+(j^3)) = RevTlutTable[tempword];
++                    *(pD+(j^ BYTE_XOR)) = RevTlutTable[tempword];
+                 }
+             }
+         }
+@@ -1986,7 +1989,7 @@ void FrameBufferManager::CopyBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz,
+                     uint32 b = pS0[indexes[j]+0];
+ 
+                     // Liner
+-                    *(pD+(j^3)) = (uint8)((r+b+g)/3);
++                    *(pD+(j^ BYTE_XOR)) = (uint8)((r+b+g)/3);
+                 }
+             }
+         }
+@@ -2085,3 +2088,91 @@ void FrameBufferManager::SaveBackBuffer(int ciInfoIdx, RECT* pSrcRect, bool forc
+     g_uRecentCIInfoPtrs[ciInfoIdx]->bCopied = true;
+ }
+ 
++
++
++bool RiceFBDebug(void)
++{
++    static int enabled = -1;
++    if (enabled < 0)
++    {
++        const char *env = getenv("RICE_FB_DEBUG");
++        enabled = (env != NULL && env[0] == '1') ? 1 : 0;
++    }
++    return enabled == 1;
++}
++
++// OpenGL: copy the current back buffer (the whole N64 frame, scaled to the
++// window) into the N64 color image in RDRAM.
++void FrameBufferManager::StoreBackBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz, uint32 width,
++    uint32 height, uint32 bufWidth, uint32 bufHeight, uint32 startaddr, uint32 memsize, uint32 pitch,
++    SURFFORMAT surf_fmt)
++{
++#ifndef USE_GLES
++    if (pitch == 0)
++        pitch = width;  // CopyBufferToRDRAM divides by the pitch
++    if (width == 0 || height == 0 || bufWidth == 0 || bufHeight == 0 || width > 600 || addr >= g_dwRamSize)
++        return;
++    if (addr + ((width * height) << siz >> 1) > g_dwRamSize)
++        return;
++
++    GLint readFbo = 0;
++    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &readFbo);
++    if (readFbo != 0)
++        return;  // a render texture is bound, the back buffer is not the source
++
++    std::vector<uint8> tmp(bufWidth * bufHeight * 4);
++    std::vector<uint8> buf(bufWidth * bufHeight * 4);
++    glReadBuffer(GL_BACK);
++    glPixelStorei(GL_PACK_ALIGNMENT, 4);
++    glReadPixels(0, windowSetting.statusBarHeightToUse, bufWidth, bufHeight, GL_BGRA, GL_UNSIGNED_BYTE, &tmp[0]);
++    const uint32 rowBytes = bufWidth * 4;
++    for (uint32 y = 0; y < bufHeight; y++)
++        memcpy(&buf[y * rowBytes], &tmp[(bufHeight - 1 - y) * rowBytes], rowBytes);
++
++    if (RiceFBDebug())
++        fprintf(stderr, "Rice FB: back buffer -> RDRAM 0x%08X fmt %u siz %u %ux%u (window %ux%u)\n",
++                addr, fmt, siz, width, height, bufWidth, bufHeight);
++
++    CopyBufferToRDRAM(addr, fmt, siz, width, height, bufWidth, bufHeight, startaddr, memsize, pitch,
++                      TEXTURE_FMT_A8R8G8B8, &buf[0], rowBytes);
++#endif
++}
++
++// OpenGL: copy the current back buffer into the texture of the render texture
++// created by SetBackBufferAsRenderTexture (window size), so that the N64 can
++// use its frame buffer as a texture (FrameBufferEmulation "basic").
++void FrameBufferManager::CopyBackBufferToRenderTexture(int idx, RecentCIInfo &ciInfo, RECT* pRect)
++{
++#ifndef USE_GLES
++    if (idx < 0 || idx >= numOfTxtBufInfos)
++        return;
++    CRenderTexture *pRenderTexture = gRenderTextureInfos[idx].pRenderTexture;
++    if (pRenderTexture == NULL || pRenderTexture->m_pTexture == NULL)
++        return;
++
++    GLint readFbo = 0;
++    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &readFbo);
++    if (readFbo != 0)
++        return;
++
++    DrawInfo di;
++    if (!pRenderTexture->m_pTexture->StartUpdate(&di))
++        return;
++    const uint32 width = std::min<uint32>(windowSetting.uDisplayWidth, di.dwCreatedWidth);
++    const uint32 height = std::min<uint32>(windowSetting.uDisplayHeight, di.dwCreatedHeight);
++    if (width > 0 && height > 0)
++    {
++        std::vector<uint8> tmp(width * height * 4);
++        glReadBuffer(GL_BACK);
++        glPixelStorei(GL_PACK_ALIGNMENT, 4);
++        // u32 A8R8G8B8 values, the format of Rice textures
++        glReadPixels(0, windowSetting.statusBarHeightToUse, width, height, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, &tmp[0]);
++        for (uint32 y = 0; y < height; y++)
++            memcpy((uint8*)di.lpSurface + y * di.lPitch, &tmp[(height - 1 - y) * width * 4], width * 4);
++    }
++    pRenderTexture->m_pTexture->EndUpdate(&di);
++
++    if (RiceFBDebug())
++        fprintf(stderr, "Rice FB: back buffer 0x%08X -> texture %d (%ux%u)\n", ciInfo.dwAddr, idx, width, height);
++#endif
++}
+diff --git a/src/FrameBuffer.h b/src/FrameBuffer.h
+index 1bad423..5c013e4 100644
+--- a/src/FrameBuffer.h
++++ b/src/FrameBuffer.h
+@@ -82,13 +82,13 @@ public:
+ 
+     // Device dependent functions
+     virtual void SaveBackBuffer(int ciInfoIdx, RECT* pRect=NULL, bool forceToSaveToRDRAM = false);    // Copy the current back buffer to temp buffer
+-    virtual void CopyBackBufferToRenderTexture(int idx, RecentCIInfo &ciInfo, RECT* pRect=NULL) {}    // Copy the current back buffer to temp buffer
++    virtual void CopyBackBufferToRenderTexture(int idx, RecentCIInfo &ciInfo, RECT* pRect=NULL);    // Copy the current back buffer to temp buffer
+     virtual void CopyBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz, uint32 width, 
+         uint32 height, uint32 bufWidth, uint32 bufHeight, uint32 startaddr, 
+         uint32 memsize, uint32 pitch, TextureFmt bufFmt, void *surf, uint32 bufPitch);
+     virtual void StoreBackBufferToRDRAM(uint32 addr, uint32 fmt, uint32 siz, uint32 width, 
+         uint32 height, uint32 bufWidth, uint32 bufHeight, uint32 startaddr=0xFFFFFFFF, 
+-        uint32 memsize=0xFFFFFFFF, uint32 pitch=0, SURFFORMAT surf_fmt=SURFFMT_A8R8G8B8) {}
++        uint32 memsize=0xFFFFFFFF, uint32 pitch=0, SURFFORMAT surf_fmt=SURFFMT_A8R8G8B8);
+ #ifdef DEBUGGER
+     virtual void DisplayRenderTexture(int infoIdx = -1);
+ #endif
+@@ -110,6 +110,9 @@ extern RenderTextureInfo *g_pRenderTextureInfo;
+ 
+ extern FrameBufferManager* g_pFrameBufferManager;
+ 
++// RICE_FB_DEBUG=1: report frame buffer / render-to-texture activity on stderr
++bool RiceFBDebug(void);
++
+ extern RecentCIInfo g_RecentCIInfo[];
+ extern RecentViOriginInfo g_RecentVIOriginInfo[];
+ extern RenderTextureInfo gRenderTextureInfos[];
+diff --git a/src/OGLCombiner.cpp b/src/OGLCombiner.cpp
+index 7cb069c..844611e 100644
+--- a/src/OGLCombiner.cpp
++++ b/src/OGLCombiner.cpp
+@@ -152,6 +152,26 @@ static const char *fragmentFill =
+ "gl_FragColor = uFillColor;\n"
+ "}\n";
+ 
++// Plain texture copy for DrawFrameBuffer (InitCombinerBlenderForSimpleTextureDraw).
++// Before, that path drew with whatever program was bound last; right after a
++// window resize no valid program was bound and the driver crashed.
++static const char *fragmentCopy =
++"#version " GLSL_VERSION "\n"
++"#ifdef GL_ES\n"
++"precision lowp float;\n"
++"#else\n"
++"#define lowp\n"
++"#define mediump\n"
++"#define highp\n"
++"#endif\n"
++"\n"
++"uniform sampler2D uTex0;\n"
++"varying vec2 vertexTexCoord0;\n"
++"void main()\n"
++"{\n"
++"gl_FragColor = texture2D(uTex0, vertexTexCoord0);\n"
++"}\n";
++
+ static const char *fragmentShaderFooter =
+ "gl_FragColor = outColor;\n"
+ "}\n";
+@@ -259,10 +279,24 @@ COGLColorCombiner::COGLColorCombiner(CRender *pRender) :
+     m_fillProgram  = createProgram(m_vtxShader, frgShaderFill);
+     m_fillColorLoc = glGetUniformLocation(m_fillProgram,"uFillColor"); OPENGL_CHECK_ERRORS
+     glDeleteShader( frgShaderFill ); OPENGL_CHECK_ERRORS
++
++    GLuint frgShaderCopy = createShader( GL_FRAGMENT_SHADER, fragmentCopy );
++    m_copyProgram = createProgram(m_vtxShader, frgShaderCopy);
++    glDeleteShader( frgShaderCopy ); OPENGL_CHECK_ERRORS
++    useProgram( m_copyProgram );
++    glUniform1i( glGetUniformLocation(m_copyProgram, "uTex0"), 0 ); OPENGL_CHECK_ERRORS
+ }
+ 
+ COGLColorCombiner::~COGLColorCombiner()
+ {
++    // Do not leave a deleted program bound: it would be freed later while
++    // other code still restores it by name (window resize crash).
++    glUseProgram( 0 ); OPENGL_CHECK_ERRORS
++    m_currentProgram = CC_NULL_PROGRAM;
++
++    if ( glIsProgram( m_copyProgram ) == GL_TRUE )
++        glDeleteProgram( m_copyProgram ); OPENGL_CHECK_ERRORS
++
+     if( glIsShader( m_vtxShader ) == GL_TRUE )
+         glDeleteShader(m_vtxShader); OPENGL_CHECK_ERRORS
+ 
+@@ -1481,6 +1515,12 @@ void COGLBlender::Disable()
+ 
+ void COGLColorCombiner::InitCombinerBlenderForSimpleTextureDraw(uint32 tile)
+ {
++    useProgram( m_copyProgram );
++    glEnableVertexAttribArray(VS_POSITION);
++    OPENGL_CHECK_ERRORS;
++    glEnableVertexAttribArray(VS_TEXCOORD0);
++    OPENGL_CHECK_ERRORS;
++
+     if( g_textures[tile].m_pCTexture )
+     {
+         m_pOGLRender->EnableTexUnit(0,TRUE);
+diff --git a/src/OGLCombiner.h b/src/OGLCombiner.h
+index 83a31df..fa6ac5b 100644
+--- a/src/OGLCombiner.h
++++ b/src/OGLCombiner.h
+@@ -102,6 +102,7 @@ private:
+     GLuint m_vtxShader;    // Generate vertex shader once as it never change
+     GLuint m_fillProgram;  // Generate fill program once as it never change
+     GLint  m_fillColorLoc; // fill color uniform's program location
++    GLuint m_copyProgram;  // plain texture copy, used to draw the N64 frame buffer
+ 
+     std::vector<ShaderSaveType> m_generatedPrograms;
+     GLuint m_currentProgram; // Used to avoid multiple glUseProgram calls
+diff --git a/src/OGLGraphicsContext.cpp b/src/OGLGraphicsContext.cpp
+index e4e57ba..2839e34 100644
+--- a/src/OGLGraphicsContext.cpp
++++ b/src/OGLGraphicsContext.cpp
+@@ -410,7 +410,8 @@ void COGLGraphicsContext::UpdateFrame(bool swaponly)
+ 
+        (*renderCallback)(status.bScreenIsDrawn);
+ 
+-       glUseProgram(program);
++       if (program != 0 && glIsProgram(program))
++           glUseProgram(program);
+    }
+ 
+    CoreVideo_GL_SwapBuffers();
+diff --git a/src/RDP_Texture.h b/src/RDP_Texture.h
+index 291a880..1ab09bf 100644
+--- a/src/RDP_Texture.h
++++ b/src/RDP_Texture.h
+@@ -1236,12 +1236,12 @@ uint32 dwPalAddress = g_TI.dwAddr + dwRDRAMOffset;
+ //Copy PAL to the PAL memory
+ uint16 *srcPal = (uint16*)(g_pRDRAMu8 + (dwPalAddress& (g_dwRamSize-1)) );
+ for (uint32 i=0; i<dwCount && i<0x100; i++)
+-    g_wRDPTlut[(i+dwTMEMOffset)^1] = srcPal[i^1];
++    g_wRDPTlut[(i+dwTMEMOffset)^ HALFIDX_XOR] = srcPal[i^ HALFIDX_XOR];
+ 
+ if( options.bUseFullTMEM )
+     {
+     for (uint32 i=0; i<dwCount && i+tile.dwTMem<0x200; i++)
+-        *(uint16*)(&g_Tmem.g_Tmem64bit[tile.dwTMem+i]) = srcPal[i^1];
++        *(uint16*)(&g_Tmem.g_Tmem64bit[tile.dwTMem+i]) = srcPal[i^ HALFIDX_XOR];
+     }
+ 
+ LOG_TEXTURE(
+diff --git a/src/RSP_GBI1.h b/src/RSP_GBI1.h
+index 74e2dbd..0b3b8e1 100644
+--- a/src/RSP_GBI1.h
++++ b/src/RSP_GBI1.h
+@@ -238,25 +238,25 @@ void DisplayVertexInfo(uint32 dwAddr, uint32 dwV0, uint32 dwN)
+ 
+         for (uint32 dwV = dwV0; dwV < dwV0 + dwN; dwV++)
+         {
+-            float x = (float)psSrc[0^0x1];
+-            float y = (float)psSrc[1^0x1];
+-            float z = (float)psSrc[2^0x1];
++            float x = (float)psSrc[0^ HALFIDX_XOR];
++            float y = (float)psSrc[1^ HALFIDX_XOR];
++            float z = (float)psSrc[2^ HALFIDX_XOR];
+ 
+             //uint32 wFlags = g_dwVtxFlags[dwV]; //(uint16)psSrc[3^0x1];
+             uint32 wFlags = 0;
+ 
+-            uint8 a = pcSrc[12^0x3];
+-            uint8 b = pcSrc[13^0x3];
+-            uint8 c = pcSrc[14^0x3];
+-            uint8 d = pcSrc[15^0x3];
++            uint8 a = pcSrc[12^ BYTE_XOR];
++            uint8 b = pcSrc[13^ BYTE_XOR];
++            uint8 c = pcSrc[14^ BYTE_XOR];
++            uint8 d = pcSrc[15^ BYTE_XOR];
+             
+             //int nTU = (int)(short)(psSrc[4^0x1]<<4);
+             //int nTV = (int)(short)(psSrc[5^0x1]<<4);
+ 
+             //float tu = (float)(nTU>>4);
+             //float tv = (float)(nTV>>4);
+-            float tu = (float)(short)(psSrc[4^0x1]);
+-            float tv = (float)(short)(psSrc[5^0x1]);
++            float tu = (float)(short)(psSrc[4^ HALFIDX_XOR]);
++            float tv = (float)(short)(psSrc[5^ HALFIDX_XOR]);
+ 
+             XVECTOR4 & t = g_vecProjected[dwV];
+ 
+@@ -287,18 +287,18 @@ void RSP_MoveMemLight(uint32 dwLight, uint32 dwAddr)
+         gRSPn64lights[dwLight].dwRGBA       = pdwBase[0];
+         gRSPn64lights[dwLight].dwRGBACopy   = pdwBase[1];
+         short* pdwBase16 = (short*)pcBase;
+-        x       = pdwBase16[5];
+-        y       = pdwBase16[4];
+-        z       = pdwBase16[7];
+-        range   = pdwBase16[6];
++        x       = pdwBase16[HIXOR(5)];
++        y       = pdwBase16[HIXOR(4)];
++        z       = pdwBase16[HIXOR(7)];
++        range   = pdwBase16[HIXOR(6)];
+     }
+     else
+     {
+         gRSPn64lights[dwLight].dwRGBA       = pdwBase[0];
+         gRSPn64lights[dwLight].dwRGBACopy   = pdwBase[1];
+-        x       = pcBase[8 ^ 0x3];
+-        y       = pcBase[9 ^ 0x3];
+-        z       = pcBase[10 ^ 0x3];
++        x       = pcBase[8 ^ BYTE_XOR];
++        y       = pcBase[9 ^ BYTE_XOR];
++        z       = pcBase[10 ^ BYTE_XOR];
+     }
+ 
+                     
+@@ -345,15 +345,15 @@ void RSP_MoveMemViewport(uint32 dwAddr)
+     short trans[4];
+ 
+     // dwAddr is offset into RD_RAM of 8 x 16bits of data...
+-    scale[0] = *(short *)(g_pRDRAMu8 + ((dwAddr+(0*2))^0x2));
+-    scale[1] = *(short *)(g_pRDRAMu8 + ((dwAddr+(1*2))^0x2));
+-    scale[2] = *(short *)(g_pRDRAMu8 + ((dwAddr+(2*2))^0x2));
+-    scale[3] = *(short *)(g_pRDRAMu8 + ((dwAddr+(3*2))^0x2));
+-
+-    trans[0] = *(short *)(g_pRDRAMu8 + ((dwAddr+(4*2))^0x2));
+-    trans[1] = *(short *)(g_pRDRAMu8 + ((dwAddr+(5*2))^0x2));
+-    trans[2] = *(short *)(g_pRDRAMu8 + ((dwAddr+(6*2))^0x2));
+-    trans[3] = *(short *)(g_pRDRAMu8 + ((dwAddr+(7*2))^0x2));
++    scale[0] = *(short *)(g_pRDRAMu8 + ((dwAddr+(0*2))^ HALF_XOR));
++    scale[1] = *(short *)(g_pRDRAMu8 + ((dwAddr+(1*2))^ HALF_XOR));
++    scale[2] = *(short *)(g_pRDRAMu8 + ((dwAddr+(2*2))^ HALF_XOR));
++    scale[3] = *(short *)(g_pRDRAMu8 + ((dwAddr+(3*2))^ HALF_XOR));
++
++    trans[0] = *(short *)(g_pRDRAMu8 + ((dwAddr+(4*2))^ HALF_XOR));
++    trans[1] = *(short *)(g_pRDRAMu8 + ((dwAddr+(5*2))^ HALF_XOR));
++    trans[2] = *(short *)(g_pRDRAMu8 + ((dwAddr+(6*2))^ HALF_XOR));
++    trans[3] = *(short *)(g_pRDRAMu8 + ((dwAddr+(7*2))^ HALF_XOR));
+ 
+ 
+     int nCenterX = trans[0]/4;
+diff --git a/src/RSP_GBI2.h b/src/RSP_GBI2.h
+index 8677f13..f1f8390 100644
+--- a/src/RSP_GBI2.h
++++ b/src/RSP_GBI2.h
+@@ -746,9 +746,9 @@ void RSP_GBI2_MoveMem(Gfx *gfx)
+             {
+                 s8 * pcBase = g_pRDRAMs8 + addr;
+                 LOG_UCODE("    RSP_GBI1_MV_MEM_LOOKATX %f %f %f",
+-                    (float)pcBase[8 ^ 0x3],
+-                    (float)pcBase[9 ^ 0x3],
+-                    (float)pcBase[10 ^ 0x3]);
++                    (float)pcBase[8 ^ BYTE_XOR],
++                    (float)pcBase[9 ^ BYTE_XOR],
++                    (float)pcBase[10 ^ BYTE_XOR]);
+ 
+             }
+             break;
+@@ -756,9 +756,9 @@ void RSP_GBI2_MoveMem(Gfx *gfx)
+             {
+                 s8 * pcBase = g_pRDRAMs8 + addr;
+                 LOG_UCODE("    RSP_GBI1_MV_MEM_LOOKATY %f %f %f",
+-                    (float)pcBase[8 ^ 0x3],
+-                    (float)pcBase[9 ^ 0x3],
+-                    (float)pcBase[10 ^ 0x3]);
++                    (float)pcBase[8 ^ BYTE_XOR],
++                    (float)pcBase[9 ^ BYTE_XOR],
++                    (float)pcBase[10 ^ BYTE_XOR]);
+             }
+             break;
+         default:        //0x30/48/60
+diff --git a/src/RSP_GBI_Others.h b/src/RSP_GBI_Others.h
+index 377fce5..cd7e558 100644
+--- a/src/RSP_GBI_Others.h
++++ b/src/RSP_GBI_Others.h
+@@ -248,14 +248,14 @@ void RDP_GFX_DumpVtxInfoDKR(uint32 dwAddr, uint32 dwV0, uint32 dwN)
+         i = 0;
+         for (dwV = dwV0; dwV < dwV0 + dwN; dwV++)
+         {
+-            float x = (float)psSrc[(i + 0) ^ 1];
+-            float y = (float)psSrc[(i + 1) ^ 1];
+-            float z = (float)psSrc[(i + 2) ^ 1];
++            float x = (float)psSrc[(i + 0) ^ HALFIDX_XOR];
++            float y = (float)psSrc[(i + 1) ^ HALFIDX_XOR];
++            float z = (float)psSrc[(i + 2) ^ HALFIDX_XOR];
+ 
+             //uint16 wFlags = CRender::g_pRender->m_dwVecFlags[dwV]; //(uint16)psSrc[3^0x1];
+ 
+-            uint16 wA = psSrc[(i + 3) ^ 1];
+-            uint16 wB = psSrc[(i + 4) ^ 1];
++            uint16 wA = psSrc[(i + 3) ^ HALFIDX_XOR];
++            uint16 wB = psSrc[(i + 4) ^ HALFIDX_XOR];
+ 
+             uint8 a = wA>>8;
+             uint8 b = (uint8)wA;
+@@ -277,11 +277,11 @@ void RDP_GFX_DumpVtxInfoDKR(uint32 dwAddr, uint32 dwV0, uint32 dwN)
+         for (dwV = dwV0; dwV < dwV0 + dwN; dwV++)
+         {
+             LOG_UCODE(" #%02d %04x %04x %04x %04x %04x",
+-                dwV, pwSrc[(i + 0) ^ 1],
+-                pwSrc[(i + 1) ^ 1],
+-                pwSrc[(i + 2) ^ 1],
+-                pwSrc[(i + 3) ^ 1],
+-                pwSrc[(i + 4) ^ 1]);
++                dwV, pwSrc[(i + 0) ^ HALFIDX_XOR],
++                pwSrc[(i + 1) ^ HALFIDX_XOR],
++                pwSrc[(i + 2) ^ HALFIDX_XOR],
++                pwSrc[(i + 3) ^ HALFIDX_XOR],
++                pwSrc[(i + 4) ^ HALFIDX_XOR]);
+ 
+             i += 5;
+         }
+@@ -406,8 +406,8 @@ void TexRectToN64FrameBuffer_YUV_16b(uint32 x0, uint32 y0, uint32 width, uint32
+             int y1 = (uint8)(val>>16)&0xFF;
+             int u  = (uint8)(val>>24)&0xFF;
+ 
+-            pN64Dst[x+x0] = ConvertYUVtoR5G5B5X1(y0,u,v);
+-            pN64Dst[x+x0+1] = ConvertYUVtoR5G5B5X1(y1,u,v);
++            pN64Dst[HIXOR(x+x0)] = ConvertYUVtoR5G5B5X1(y0,u,v);
++            pN64Dst[HIXOR(x+x0+1)] = ConvertYUVtoR5G5B5X1(y1,u,v);
+         }
+     }
+ }
+@@ -816,7 +816,7 @@ void RSP_Vtx_Conker(Gfx *gfx)
+         {
+             for( uint32 component = 0; component < 3; component++ )
+             {
+-                uint32 offset = (((i << 1) + component) ^ 3);
++                uint32 offset = (((i << 1) + component) ^ BYTE_XOR);
+                 if( offset > maxNormalOffset )
+                     maxNormalOffset = offset;
+             }
+@@ -1453,8 +1453,8 @@ void PD_LoadMatrix_0xb4(uint32 addr)
+     {
+         for (int j = 0; j < 4; j++) 
+         {
+-            int  hi = *(short *)((unsigned char*)data + (((i<<3)+(j<<1)     )^0x2));
+-            int  lo = *(uint16*)((unsigned char*)data + (((i<<3)+(j<<1) + 32)^0x2));
++            int  hi = *(short *)((unsigned char*)data + (((i<<3)+(j<<1)     )^ HALF_XOR));
++            int  lo = *(uint16*)((unsigned char*)data + (((i<<3)+(j<<1) + 32)^ HALF_XOR));
+             matToLoad.m[i][j] = (float)((hi<<16) | lo) * fRecip;
+         }
+     }
+diff --git a/src/RSP_GBI_Sprite2D.h b/src/RSP_GBI_Sprite2D.h
+index a69d354..a19bc09 100644
+--- a/src/RSP_GBI_Sprite2D.h
++++ b/src/RSP_GBI_Sprite2D.h
+@@ -37,6 +37,24 @@ void RSP_GBI_Sprite2DBase(Gfx *gfx)
+ }
+ 
+ typedef struct{
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint32 SourceImagePointer;
++    uint32 TlutPointer;
++    short Stride;
++    short SubImageWidth;
++    short SubImageHeight;
++    char SourceImageType;
++    char SourceImageBitSize;
++    short scaleX;
++    short scaleY;
++    char dummy1[2];
++    short SourceImageOffsetS;
++    short SourceImageOffsetT;
++    short px;
++    short py;
++    char dummy2[2];
++#else
+     uint32 SourceImagePointer;
+     uint32 TlutPointer;
+ 
+@@ -59,6 +77,7 @@ typedef struct{
+     char  dummy2[2]; 
+     short py;
+ 
++#endif
+ } PuzzleMasterSprite;
+ 
+ void RSP_GBI_Sprite2D_PuzzleMaster64(Gfx *gfx)
+diff --git a/src/RSP_Parser.cpp b/src/RSP_Parser.cpp
+index 88b509e..7d08e1a 100644
+--- a/src/RSP_Parser.cpp
++++ b/src/RSP_Parser.cpp
+@@ -710,15 +710,15 @@ uint32 DLParser_CheckUcode(uint32 ucStart, uint32 ucDStart, uint32 ucSize, uint3
+         uint32 scanSize = std::min<uint32>(0x1000, g_dwRamSize - base) & ~3U;
+         for ( uint32 i = 0; i + 2 < scanSize; i++ )
+         {
+-            if ( g_pRDRAMs8[ base + ((i+0) ^ 3) ] == 'R' &&
+-                 g_pRDRAMs8[ base + ((i+1) ^ 3) ] == 'S' &&
+-                 g_pRDRAMs8[ base + ((i+2) ^ 3) ] == 'P' )
++            if ( g_pRDRAMs8[ base + ((i+0) ^ BYTE_XOR) ] == 'R' &&
++                 g_pRDRAMs8[ base + ((i+1) ^ BYTE_XOR) ] == 'S' &&
++                 g_pRDRAMs8[ base + ((i+2) ^ BYTE_XOR) ] == 'P' )
+             {
+                 uint32 length = 0;
+                 while ( i < scanSize && length + 1 < sizeof(str) &&
+-                        g_pRDRAMs8[ base + (i ^ 3) ] >= ' ' )
++                        g_pRDRAMs8[ base + (i ^ BYTE_XOR) ] >= ' ' )
+                 {
+-                    str[length++] = g_pRDRAMs8[ base + (i ^ 3) ];
++                    str[length++] = g_pRDRAMs8[ base + (i ^ BYTE_XOR) ];
+                     i++;
+                 }
+                 str[length] = 0;
+@@ -732,8 +732,17 @@ uint32 DLParser_CheckUcode(uint32 ucStart, uint32 ucDStart, uint32 ucSize, uint3
+         //uint32 size = ucDSize;
+         base = ucStart & 0x1fffffff;
+ 
+-        uint32 crc_size = ComputeCRC32( 0, &g_pRDRAMu8[ base ], 8);//size );
+-        uint32 crc_800 = ComputeCRC32( 0, &g_pRDRAMu8[ base ], 0x800 );
++#ifdef RICE_BIG_ENDIAN
++        // g_UcodeData holds CRCs of the little-endian host byte image of RDRAM
++        uint8 ucodeImage[0x800];
++        for (uint32 k = 0; k < 0x800; k++)
++            ucodeImage[k] = g_pRDRAMu8[(base + k) ^ 3];
++        const uint8 *ucodeBytes = ucodeImage;
++#else
++        const uint8 *ucodeBytes = &g_pRDRAMu8[ base ];
++#endif
++        uint32 crc_size = ComputeCRC32( 0, ucodeBytes, 8);//size );
++        uint32 crc_800 = ComputeCRC32( 0, ucodeBytes, 0x800 );
+         uint32 ucode;
+         ucode = DLParser_IdentifyUcode( crc_size, crc_800, (char*)str );
+         if ( (int)ucode == ~0 )
+@@ -1340,7 +1349,7 @@ void DLParser_FillRect(Gfx *gfx)
+             {
+                 for( uint32 j=x0; j<x1; j++ )
+                 {
+-                    *(uint16*)((base+pitch*i+j)^2) = color;
++                    *(uint16*)((base+pitch*i+j)^ HALF_XOR) = color;
+                 }
+             }
+         }
+@@ -1367,7 +1376,7 @@ void DLParser_FillRect(Gfx *gfx)
+                 {
+                     for( uint32 j=x0; j<x1; j++ )
+                     {
+-                        *(uint16*)((base+pitch*i+j)^2) = color;
++                        *(uint16*)((base+pitch*i+j)^ HALF_XOR) = color;
+                     }
+                 }
+             }
+@@ -1380,7 +1389,7 @@ void DLParser_FillRect(Gfx *gfx)
+                 {
+                     for( uint32 j=x0; j<x1; j++ )
+                     {
+-                        *(uint8*)((base+pitch*i+j)^3) = color;
++                        *(uint8*)((base+pitch*i+j)^ BYTE_XOR) = color;
+                     }
+                 }
+             }
+@@ -1807,8 +1816,8 @@ void LoadMatrix(uint32 addr)
+     {
+         for (int j = 0; j < 4; j++) 
+         {
+-            int hi = *(short *)(g_pRDRAMu8 + ((addr+(i<<3)+(j<<1)     )^0x2));
+-            int lo = *(unsigned short *)(g_pRDRAMu8 + ((addr+(i<<3)+(j<<1) + 32)^0x2));
++            int hi = *(short *)(g_pRDRAMu8 + ((addr+(i<<3)+(j<<1)     )^ HALF_XOR));
++            int lo = *(unsigned short *)(g_pRDRAMu8 + ((addr+(i<<3)+(j<<1) + 32)^ HALF_XOR));
+             matToLoad.m[i][j] = (float)((hi<<16) | lo) * fRecip;
+         }
+     }
+diff --git a/src/RSP_Parser.h b/src/RSP_Parser.h
+index 346379d..8789c60 100644
+--- a/src/RSP_Parser.h
++++ b/src/RSP_Parser.h
+@@ -450,7 +450,21 @@ struct LoadCmdInfo
+     unsigned int dxt    :12;
+ };
+ 
+-typedef struct {    // This is in Intel format
++typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint32 SourceImagePointer;
++    uint32 TlutPointer;
++    short Stride;
++    short SubImageWidth;
++    short SubImageHeight;
++    char SourceImageType;
++    char SourceImageBitSize;
++    short SourceImageOffsetS;
++    short SourceImageOffsetT;
++    char dummy[4];
++#else
++    // This is in Intel format
+   uint32 SourceImagePointer;
+   uint32 TlutPointer;
+ 
+@@ -465,6 +479,7 @@ typedef struct {    // This is in Intel format
+   short SourceImageOffsetS;
+ 
+   char  dummy[4]; 
++#endif
+ } SpriteStruct;         //Converted Sprint struct in Intel format
+ 
+ typedef struct{
+@@ -481,6 +496,18 @@ typedef struct{
+ // Blender equation: (A*P+B*M)/(A+B)
+ typedef struct
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: this struct is read through a cast of a uint16 (the
++     * blender bits), whose bits 15..0 occupy the first 16 allocated bits */
++    unsigned int    c1_m1a:2;
++    unsigned int    c2_m1a:2;
++    unsigned int    c1_m1b:2;
++    unsigned int    c2_m1b:2;
++    unsigned int    c1_m2a:2;
++    unsigned int    c2_m2a:2;
++    unsigned int    c1_m2b:2;
++    unsigned int    c2_m2b:2;
++#else
+     unsigned int    c2_m2b:2; // M (cycle 2)
+     unsigned int    c1_m2b:2; // M (cycle 1)
+     unsigned int    c2_m2a:2; // B (cycle 2)
+@@ -489,10 +516,49 @@ typedef struct
+     unsigned int    c1_m1b:2; // P (cycle 1)
+     unsigned int    c2_m1a:2; // A (cycle 2)
+     unsigned int    c1_m1a:2; // A (cycle 1)
++#endif
+ } RDP_BlenderSetting;
+ 
+ typedef struct
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    union {
++        struct {
++            unsigned int blender : 16;
++            unsigned int tex_edge : 1;
++            unsigned int force_bl : 1;
++            unsigned int alpha_cvg_sel : 1;
++            unsigned int cvg_x_alpha : 1;
++            unsigned int zmode : 2;
++            unsigned int cvg_dst : 2;
++            unsigned int clr_on_cvg : 1;
++            unsigned int im_rd : 1;
++            unsigned int z_upd : 1;
++            unsigned int z_cmp : 1;
++            unsigned int aa_en : 1;
++            unsigned int depth_source : 1;
++            unsigned int alpha_compare : 2;
++            unsigned int pad : 8;
++            unsigned int atomic_prim : 1;
++            unsigned int reserved : 1;
++            unsigned int cycle_type : 2;
++            unsigned int text_persp : 1;
++            unsigned int text_detail : 1;
++            unsigned int text_sharpen : 1;
++            unsigned int text_lod : 1;
++            unsigned int text_tlut : 2;
++            unsigned int text_filt : 2;
++            unsigned int text_conv : 3;
++            unsigned int key_en : 1;
++            unsigned int rgb_dither : 2;
++            unsigned int alpha_dither : 2;
++            unsigned int blend_mask : 4;
++        };
++        uint64 _u64;
++        uint32 _u32[2];
++    };
++#else
+     union
+     {
+         struct
+@@ -542,6 +608,7 @@ typedef struct
+         uint64          _u64;
+         uint32          _u32[2];
+     };
++#endif
+ } RDP_OtherMode;
+ 
+ 
+@@ -576,16 +643,16 @@ typedef struct
+ #define RSPSegmentAddr(seg) ( gRSP.segments[((seg)>>24)&0x0F] + ((seg)&0x00FFFFFF) )
+ #define RDRAM_UWORD(addr)   (*(uint32 *)((addr)+g_pRDRAMu8))
+ #define RDRAM_SWORD(addr)   (*(s32 *)((addr)+g_pRDRAMu8))
+-#define RDRAM_UHALF(addr)   (*(uint16 *)(((addr)^2)+g_pRDRAMu8))
+-#define RDRAM_SHALF(addr)   (*(short *)(((addr)^2)+g_pRDRAMu8))
+-#define RDRAM_UBYTE(addr)   (*(uint8 *)(((addr)^3)+g_pRDRAMu8))
+-#define RDRAM_SBYTE(addr)   (*(s8 *)(((addr)^3)+g_pRDRAMu8))
++#define RDRAM_UHALF(addr)   (*(uint16 *)(((addr)^ HALF_XOR)+g_pRDRAMu8))
++#define RDRAM_SHALF(addr)   (*(short *)(((addr)^ HALF_XOR)+g_pRDRAMu8))
++#define RDRAM_UBYTE(addr)   (*(uint8 *)(((addr)^ BYTE_XOR)+g_pRDRAMu8))
++#define RDRAM_SBYTE(addr)   (*(s8 *)(((addr)^ BYTE_XOR)+g_pRDRAMu8))
+ #define pRDRAM_UWORD(addr)  ((uint32 *)((addr)+g_pRDRAMu8))
+ #define pRDRAM_SWORD(addr)  ((s32 *)((addr)+g_pRDRAMu8))
+-#define pRDRAM_UHALF(addr)  ((uint16 *)(((addr)^2)+g_pRDRAMu8))
+-#define pRDRAM_SHALF(addr)  ((short *)(((addr)^2)+g_pRDRAMu8))
+-#define pRDRAM_UBYTE(addr)  ((uint8 *)(((addr)^3)+g_pRDRAMu8))
+-#define pRDRAM_SBYTE(addr)  ((s8 *)(((addr)^3)+g_pRDRAMu8))
++#define pRDRAM_UHALF(addr)  ((uint16 *)(((addr)^ HALF_XOR)+g_pRDRAMu8))
++#define pRDRAM_SHALF(addr)  ((short *)(((addr)^ HALF_XOR)+g_pRDRAMu8))
++#define pRDRAM_UBYTE(addr)  ((uint8 *)(((addr)^ BYTE_XOR)+g_pRDRAMu8))
++#define pRDRAM_SBYTE(addr)  ((s8 *)(((addr)^ BYTE_XOR)+g_pRDRAMu8))
+ 
+ extern uint16 g_wRDPTlut[];
+ extern const char *textluttype[4];
+diff --git a/src/RSP_S2DEX.cpp b/src/RSP_S2DEX.cpp
+index a389da3..be67d6b 100644
+--- a/src/RSP_S2DEX.cpp
++++ b/src/RSP_S2DEX.cpp
+@@ -335,7 +335,7 @@ void RSP_S2DEX_SPObjLoadTxtr(Gfx *gfx)
+ 
+         for( uint32 i=offset; i<offset+size; i++ )
+         {
+-            g_wRDPTlut[i^1] = RDRAM_UHALF(addr);
++            g_wRDPTlut[i^ HALFIDX_XOR] = RDRAM_UHALF(addr);
+             addr += 2;
+             //g_wRDPTlut[i] = (*(uint16 *)(addr+g_pRDRAMu8));
+             //g_wRDPTlut[i] = *(srcPal++);
+diff --git a/src/RSP_S2DEX.h b/src/RSP_S2DEX.h
+index 045292d..9b5dfc1 100644
+--- a/src/RSP_S2DEX.h
++++ b/src/RSP_S2DEX.h
+@@ -42,7 +42,19 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #define S2DEX_BGLT_LOADBLOCK    0x0033
+ #define S2DEX_BGLT_LOADTILE     0xfff4
+ 
+-typedef struct  {       //Intel format
++typedef struct  {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint32 type;
++    uint32 image;
++    uint16 tmem;
++    uint16 tsize;
++    uint16 tline;
++    uint16 sid;
++    uint32 flag;
++    uint32 mask;
++#else
++       //Intel format
+   uint32    type;   
+   uint32    image;
+   
+@@ -54,9 +66,22 @@ typedef struct  {       //Intel format
+ 
+   uint32    flag;   
+   uint32    mask;   
++#endif
+ } uObjTxtrBlock;    
+ 
+-typedef struct  {       //Intel Format
++typedef struct  {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint32 type;
++    uint32 image;
++    uint16 tmem;
++    uint16 twidth;
++    uint16 theight;
++    uint16 sid;
++    uint32 flag;
++    uint32 mask;
++#else
++       //Intel Format
+   uint32    type;   
+   uint32    image;
+ 
+@@ -68,9 +93,22 @@ typedef struct  {       //Intel Format
+ 
+   uint32    flag;   
+   uint32    mask;   
++#endif
+ } uObjTxtrTile;         // 24 bytes
+ 
+-typedef struct  {       // Intel Format
++typedef struct  {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint32 type;
++    uint32 image;
++    uint16 phead;
++    uint16 pnum;
++    uint16 zero;
++    uint16 sid;
++    uint32 flag;
++    uint32 mask;
++#else
++       // Intel Format
+   uint32    type;   
+   uint32    image;
+   
+@@ -82,6 +120,7 @@ typedef struct  {       // Intel Format
+   
+   uint32    flag;   
+   uint32    mask;   
++#endif
+ } uObjTxtrTLUT;     
+ 
+ typedef union {
+@@ -90,7 +129,25 @@ typedef union {
+   uObjTxtrTLUT       tlut;
+ } uObjTxtr;
+ 
+-typedef struct {        // Intel format
++typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    short objX;
++    uint16 scaleW;
++    uint16 imageW;
++    uint16 paddingX;
++    short objY;
++    uint16 scaleH;
++    uint16 imageH;
++    uint16 paddingY;
++    uint16 imageStride;
++    uint16 imageAdrs;
++    uint8 imageFmt;
++    uint8 imageSiz;
++    uint8 imagePal;
++    uint8 imageFlags;
++#else
++        // Intel format
+   uint16  scaleW;       
+   short  objX;          
+   
+@@ -110,6 +167,7 @@ typedef struct {        // Intel format
+   uint8   imagePal;     
+   uint8   imageSiz;     
+   uint8   imageFmt;     
++#endif
+ } uObjSprite;           
+ 
+ 
+@@ -118,7 +176,19 @@ typedef struct  {
+   uObjSprite    sprite;
+ } uObjTxSprite;     /* 48 bytes */
+ 
+-typedef struct {        // Intel format
++typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    s32 A;
++    s32 B;
++    s32 C;
++    s32 D;
++    short X;
++    short Y;
++    uint16 BaseScaleX;
++    uint16 BaseScaleY;
++#else
++        // Intel format
+   s32       A, B, C, D; 
+ 
+   short     Y;          
+@@ -126,6 +196,7 @@ typedef struct {        // Intel format
+ 
+   uint16   BaseScaleY;  
+   uint16   BaseScaleX;  
++#endif
+ } uObjMtx;              
+ 
+ typedef struct {
+@@ -136,14 +207,47 @@ typedef struct {
+   float   BaseScaleY;
+ } uObjMtxReal;
+ 
+-typedef struct {        //Intel format
++typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    short X;
++    short Y;
++    uint16 BaseScaleX;
++    uint16 BaseScaleY;
++#else
++        //Intel format
+   short   Y;            
+   short   X;            
+   uint16   BaseScaleY;  
+   uint16   BaseScaleX;  
++#endif
+ } uObjSubMtx;           
+ 
+-typedef struct  {       // Intel Format
++typedef struct  {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint16 imageX;
++    uint16 imageW;
++    short frameX;
++    uint16 frameW;
++    uint16 imageY;
++    uint16 imageH;
++    short frameY;
++    uint16 frameH;
++    uint32 imagePtr;
++    uint16 imageLoad;
++    uint8 imageFmt;
++    uint8 imageSiz;
++    uint16 imagePal;
++    uint16 imageFlip;
++    uint16 tmemW;
++    uint16 tmemH;
++    uint16 tmemLoadSH;
++    uint16 tmemLoadTH;
++    uint16 tmemSizeW;
++    uint16 tmemSize;
++#else
++       // Intel Format
+   uint16    imageW;     
+   uint16    imageX;     
+ 
+@@ -171,9 +275,32 @@ typedef struct  {       // Intel Format
+   uint16    tmemLoadSH; 
+   uint16    tmemSize;   
+   uint16    tmemSizeW;  
++#endif
+ } uObjBg;               
+ 
+-typedef struct  {   // Intel Format
++typedef struct  {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    uint16 imageX;
++    uint16 imageW;
++    short frameX;
++    uint16 frameW;
++    uint16 imageY;
++    uint16 imageH;
++    short frameY;
++    uint16 frameH;
++    uint32 imagePtr;
++    uint16 imageLoad;
++    uint8 imageFmt;
++    uint8 imageSiz;
++    uint16 imagePal;
++    uint16 imageFlip;
++    uint16 scaleW;
++    uint16 scaleH;
++    s32 imageYorig;
++    uint8 padding[4];
++#else
++   // Intel Format
+   uint16    imageW;     
+   uint16    imageX;     
+ 
+@@ -200,6 +327,7 @@ typedef struct  {   // Intel Format
+ 
+   s32       imageYorig; 
+   uint8     padding[4];
++#endif
+ } uObjScaleBg;
+ 
+ #endif
+diff --git a/src/Render.cpp b/src/Render.cpp
+index d88dc85..cc47cfa 100644
+--- a/src/Render.cpp
++++ b/src/Render.cpp
+@@ -1347,7 +1347,7 @@ bool SaveCITextureToFile(TxtrCacheEntry &entry, char *filename, bool bShow, bool
+ 
+         for( int i=0; i<16; i++ )
+         {
+-            pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^1]) : ConvertIA16ToRGBA(pPal[i^1]);
++            pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^ HALFIDX_XOR]) : ConvertIA16ToRGBA(pPal[i^ HALFIDX_XOR]);
+         }
+     }
+     else
+@@ -1358,7 +1358,7 @@ bool SaveCITextureToFile(TxtrCacheEntry &entry, char *filename, bool bShow, bool
+ 
+         for( int i=0; i<256; i++ )
+         {
+-            pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^1]) : ConvertIA16ToRGBA(pPal[i^1]);
++            pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^ HALFIDX_XOR]) : ConvertIA16ToRGBA(pPal[i^ HALFIDX_XOR]);
+         }
+     }
+ 
+diff --git a/src/RenderBase.cpp b/src/RenderBase.cpp
+index efeb3ff..76dd1a5 100644
+--- a/src/RenderBase.cpp
++++ b/src/RenderBase.cpp
+@@ -1245,11 +1245,11 @@ inline void ReplaceAlphaWithFogFactor(int i)
+     {
+         // Use fog factor to replace vertex alpha
+         if( g_vecProjected[i].z > 1 )
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = 0xFF;
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = 0xFF;
+         if( g_vecProjected[i].z < 0 )
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = 0;
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = 0;
+         else
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = (uint8)(g_vecProjected[i].z*255);    
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = (uint8)(g_vecProjected[i].z*255);    
+     }
+ }
+ 
+@@ -1332,7 +1332,7 @@ void ProcessVertexDataSSE(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+                 g_dwVtxDifColor[i] = SSELightVert();
+             else
+                 g_dwVtxDifColor[i] = LightVert(g_normal, i);
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = vert.rgba.a; // still use alpha from the vertex
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = vert.rgba.a; // still use alpha from the vertex
+         }
+         else
+         {
+@@ -1444,7 +1444,7 @@ void ProcessVertexDataNoSSE(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+ 
+             Vec3TransformNormal(g_normal, gRSPmodelViewTop);
+             g_dwVtxDifColor[i] = LightVert(g_normal, i);
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = vert.rgba.a; // still use alpha from the vertex
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = vert.rgba.a; // still use alpha from the vertex
+         }
+         else
+         {
+@@ -1706,9 +1706,9 @@ void ProcessVertexDataDKR(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+     {
+         XVECTOR3 w;
+ 
+-        g_vtxNonTransformed[i].x = (float)*(short*)((pVtxBase+nOff + 0) ^ 2);
+-        g_vtxNonTransformed[i].y = (float)*(short*)((pVtxBase+nOff + 2) ^ 2);
+-        g_vtxNonTransformed[i].z = (float)*(short*)((pVtxBase+nOff + 4) ^ 2);
++        g_vtxNonTransformed[i].x = (float)*(short*)((pVtxBase+nOff + 0) ^ HALF_XOR);
++        g_vtxNonTransformed[i].y = (float)*(short*)((pVtxBase+nOff + 2) ^ HALF_XOR);
++        g_vtxNonTransformed[i].z = (float)*(short*)((pVtxBase+nOff + 4) ^ HALF_XOR);
+ 
+         //if( status.isSSEEnabled )
+         //  SSEVec3TransformDKR(g_vtxTransformed[i], g_vtxNonTransformed[i]);
+@@ -1749,8 +1749,8 @@ void ProcessVertexDataDKR(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+ 
+         RSP_Vtx_Clipping(i);
+ 
+-        short wA = *(short*)((pVtxBase+nOff + 6) ^ 2);
+-        short wB = *(short*)((pVtxBase+nOff + 8) ^ 2);
++        short wA = *(short*)((pVtxBase+nOff + 6) ^ HALF_XOR);
++        short wB = *(short*)((pVtxBase+nOff + 8) ^ HALF_XOR);
+ 
+         s8 r = (s8)(wA >> 8);
+         s8 g = (s8)(wA);
+@@ -1831,10 +1831,10 @@ void ProcessVertexDataPD(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+         RSP_Vtx_Clipping(i);
+ 
+         uint8 *addr = g_pRDRAMu8+dwPDCIAddr+ (vert.cidx&0xFF);
+-        uint32 a = addr[0];
+-        uint32 r = addr[3];
+-        uint32 g = addr[2];
+-        uint32 b = addr[1];
++        uint32 a = addr[0 ^ LEIMG_XOR];
++        uint32 r = addr[3 ^ LEIMG_XOR];
++        uint32 g = addr[2 ^ LEIMG_XOR];
++        uint32 b = addr[1 ^ LEIMG_XOR];
+ 
+         if( gRSP.bLightingEnable )
+         {
+@@ -1853,7 +1853,7 @@ void ProcessVertexDataPD(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+                 Vec3TransformNormal(g_normal, gRSPmodelViewTop);
+                 g_dwVtxDifColor[i] = LightVert(g_normal, i);
+             }
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = (uint8)a;    // still use alpha from the vertex
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = (uint8)a;    // still use alpha from the vertex
+         }
+         else
+         {
+@@ -1979,7 +1979,7 @@ void ProcessVertexDataConker(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+                 g_dwVtxDifColor[i] |= (b    );          
+             }
+ 
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = vert.rgba.a; // still use alpha from the vertex
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = vert.rgba.a; // still use alpha from the vertex
+         }
+         else
+         {
+@@ -2008,9 +2008,9 @@ void ProcessVertexDataConker(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+         // can't generate tex coord)
+         if (gRSP.bTextureGen && gRSP.bLightingEnable )
+         {
+-                g_normal.x = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+0)^3)+dwConkerVtxZAddr);
+-                g_normal.y = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+1)^3)+dwConkerVtxZAddr);
+-                g_normal.z = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+2)^3)+dwConkerVtxZAddr);
++                g_normal.x = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+0)^ BYTE_XOR)+dwConkerVtxZAddr);
++                g_normal.y = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+1)^ BYTE_XOR)+dwConkerVtxZAddr);
++                g_normal.z = (float)*(char*)(g_pRDRAMu8+ (((i<<1)+2)^ BYTE_XOR)+dwConkerVtxZAddr);
+                 Vec3TransformNormal(g_normal, gRSPmodelViewTop);
+                 TexGen(g_fVtxTxtCoords[i].x, g_fVtxTxtCoords[i].y);
+         }
+@@ -2027,13 +2027,36 @@ void ProcessVertexDataConker(uint32 dwAddr, uint32 dwV0, uint32 dwNum)
+ 
+ 
+ typedef struct{
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    short x;
++    short y;
++    short z;
++    short flag;
++#else
+     short y;
+     short x;
+     short flag;
+     short z;
++#endif
+ } RS_Vtx_XYZ;
+ 
+ typedef union {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    struct {
++        uint8 r;
++        uint8 g;
++        uint8 b;
++        uint8 a;
++    };
++    struct {
++        char nx;
++        char ny;
++        char nz;
++        char na;
++    };
++#else
+     struct {
+         uint8 a;
+         uint8 b;
+@@ -2046,6 +2069,7 @@ typedef union {
+         char ny;    //g
+         char nx;    //r
+     };
++#endif
+ } RS_Vtx_Color;
+ 
+ 
+@@ -2114,7 +2138,7 @@ void ProcessVertexData_Rogue_Squadron(uint32 dwXYZAddr, uint32 dwColorAddr, uint
+                 Vec3TransformNormal(g_normal, gRSPmodelViewTop);
+                 g_dwVtxDifColor[i] = LightVert(g_normal, i);
+             }
+-            *(((uint8*)&(g_dwVtxDifColor[i]))+3) = vertcolors.a;    // still use alpha from the vertex
++            *(((uint8*)&(g_dwVtxDifColor[i]))+(3 ^ LEIMG_XOR)) = vertcolors.a;    // still use alpha from the vertex
+         }
+         else
+         {
+diff --git a/src/RenderTexture.cpp b/src/RenderTexture.cpp
+index 4d0e1aa..51a1e5c 100644
+--- a/src/RenderTexture.cpp
++++ b/src/RenderTexture.cpp
+@@ -17,6 +17,9 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+ 
+ #include <stddef.h>
++#include <stdio.h>
++#include <algorithm>
++#include <string.h>
+ 
+ #include "Debugger.h"
+ #include "FrameBuffer.h"
+@@ -25,13 +28,66 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #include "Texture.h"
+ #include "TextureManager.h"
+ #include "osal_opengl.h"
++#include "Video.h"
++#include "FrameBuffer.h"
++
++#ifndef USE_GLES
++// Framebuffer object functions (OpenGL 3.0 / ARB_framebuffer_object), loaded
++// on first use through the core's video extension
++namespace {
++struct FboFuncs
++{
++    PFNGLGENFRAMEBUFFERSPROC         genFramebuffers;
++    PFNGLDELETEFRAMEBUFFERSPROC      deleteFramebuffers;
++    PFNGLBINDFRAMEBUFFERPROC         bindFramebuffer;
++    PFNGLFRAMEBUFFERTEXTURE2DPROC    framebufferTexture2D;
++    PFNGLGENRENDERBUFFERSPROC        genRenderbuffers;
++    PFNGLDELETERENDERBUFFERSPROC     deleteRenderbuffers;
++    PFNGLBINDRENDERBUFFERPROC        bindRenderbuffer;
++    PFNGLRENDERBUFFERSTORAGEPROC     renderbufferStorage;
++    PFNGLFRAMEBUFFERRENDERBUFFERPROC framebufferRenderbuffer;
++    PFNGLCHECKFRAMEBUFFERSTATUSPROC  checkFramebufferStatus;
++    bool ok;
++};
++
++FboFuncs &Fbo()
++{
++    static FboFuncs f;
++    static bool loaded = false;
++    if (!loaded)
++    {
++        loaded = true;
++#define LOAD_FBO(member, type, name) f.member = (type) CoreVideo_GL_GetProcAddress(name)
++        LOAD_FBO(genFramebuffers,         PFNGLGENFRAMEBUFFERSPROC,         "glGenFramebuffers");
++        LOAD_FBO(deleteFramebuffers,      PFNGLDELETEFRAMEBUFFERSPROC,      "glDeleteFramebuffers");
++        LOAD_FBO(bindFramebuffer,         PFNGLBINDFRAMEBUFFERPROC,         "glBindFramebuffer");
++        LOAD_FBO(framebufferTexture2D,    PFNGLFRAMEBUFFERTEXTURE2DPROC,    "glFramebufferTexture2D");
++        LOAD_FBO(genRenderbuffers,        PFNGLGENRENDERBUFFERSPROC,        "glGenRenderbuffers");
++        LOAD_FBO(deleteRenderbuffers,     PFNGLDELETERENDERBUFFERSPROC,     "glDeleteRenderbuffers");
++        LOAD_FBO(bindRenderbuffer,        PFNGLBINDRENDERBUFFERPROC,        "glBindRenderbuffer");
++        LOAD_FBO(renderbufferStorage,     PFNGLRENDERBUFFERSTORAGEPROC,     "glRenderbufferStorage");
++        LOAD_FBO(framebufferRenderbuffer, PFNGLFRAMEBUFFERRENDERBUFFERPROC, "glFramebufferRenderbuffer");
++        LOAD_FBO(checkFramebufferStatus,  PFNGLCHECKFRAMEBUFFERSTATUSPROC,  "glCheckFramebufferStatus");
++#undef LOAD_FBO
++        f.ok = f.genFramebuffers && f.deleteFramebuffers && f.bindFramebuffer && f.framebufferTexture2D &&
++               f.genRenderbuffers && f.deleteRenderbuffers && f.bindRenderbuffer && f.renderbufferStorage &&
++               f.framebufferRenderbuffer && f.checkFramebufferStatus;
++        if (!f.ok)
++            DebugMessage(M64MSG_WARNING, "Render-to-texture disabled: framebuffer objects not available");
++    }
++    return f;
++}
++} // namespace
++#endif
+ 
+ // ===========================================================================
+ COGLRenderTexture::COGLRenderTexture(int width, int height, RenderTextureInfo* pInfo, TextureUsage usage)
+     :   CRenderTexture(width, height, pInfo, usage),
+         m_pOGLTexture(NULL)
+ {
+-    if( usage == AS_BACK_BUFFER_SAVE )
++    // AS_RENDER_TARGET also gets a texture: the texture manager may hand out
++    // txtEntry.pTexture of an active render texture, it must not be NULL
++    if( usage == AS_BACK_BUFFER_SAVE || usage == AS_RENDER_TARGET )
+     {
+         m_pTexture = m_pOGLTexture = new COGLTexture(width, height, usage);
+         if( !m_pTexture )
+@@ -44,6 +100,11 @@ COGLRenderTexture::COGLRenderTexture(int width, int height, RenderTextureInfo* p
+     m_width = width;
+     m_height = height;
+     m_beingRendered = false;
++
++    m_fbo = m_fboColorTex = m_fboDepth = 0;
++    m_fboWidth = m_fboHeight = 0;
++    m_widthCreated = width;
++    m_heightCreated = height;
+ }
+ 
+ COGLRenderTexture::~COGLRenderTexture()
+@@ -55,6 +116,7 @@ COGLRenderTexture::~COGLRenderTexture()
+     }
+ 
+     ShutdownPBuffer();
++    DestroyFBO();
+     SAFE_DELETE(m_pTexture);
+     m_pOGLTexture = NULL;
+     m_beingRendered = false;
+@@ -69,16 +131,185 @@ void COGLRenderTexture::ShutdownPBuffer(void)
+ {
+ }
+ 
++bool COGLRenderTexture::CreateFBO(void)
++{
++#ifndef USE_GLES
++    FboFuncs &f = Fbo();
++    if (!f.ok)
++        return false;
++
++    // Same size as the default framebuffer: the OGL renderer computes viewport,
++    // scissor and vertex positions from the window size and the status bar.
++    m_fboWidth = windowSetting.uDisplayWidth;
++    m_fboHeight = windowSetting.uDisplayHeight + windowSetting.statusBarHeightToUse;
++    if (m_fboWidth <= 0 || m_fboHeight <= 0)
++        return false;
++
++    GLint oldTex = 0;
++    glGetIntegerv(GL_TEXTURE_BINDING_2D, &oldTex);
++    glGenTextures(1, &m_fboColorTex);
++    glBindTexture(GL_TEXTURE_2D, m_fboColorTex);
++    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
++    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
++    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, m_fboWidth, m_fboHeight, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, NULL);
++    glBindTexture(GL_TEXTURE_2D, oldTex);
++
++    f.genRenderbuffers(1, &m_fboDepth);
++    f.bindRenderbuffer(GL_RENDERBUFFER, m_fboDepth);
++    f.renderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, m_fboWidth, m_fboHeight);
++    f.bindRenderbuffer(GL_RENDERBUFFER, 0);
++
++    f.genFramebuffers(1, &m_fbo);
++    f.bindFramebuffer(GL_FRAMEBUFFER, m_fbo);
++    f.framebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_fboColorTex, 0);
++    f.framebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_fboDepth);
++    GLenum status = f.checkFramebufferStatus(GL_FRAMEBUFFER);
++    if (status != GL_FRAMEBUFFER_COMPLETE)
++    {
++        DebugMessage(M64MSG_WARNING, "Render-to-texture: framebuffer object incomplete (0x%04x)", status);
++        f.bindFramebuffer(GL_FRAMEBUFFER, 0);
++        DestroyFBO();
++        return false;
++    }
++
++    // start from a cleared buffer, like a freshly allocated N64 buffer
++    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
++    glClearDepth(1.0f);
++    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
++    f.bindFramebuffer(GL_FRAMEBUFFER, 0);
++    return true;
++#else
++    return false;
++#endif
++}
++
++void COGLRenderTexture::DestroyFBO(void)
++{
++#ifndef USE_GLES
++    FboFuncs &f = Fbo();
++    if (m_fbo && f.ok)
++        f.deleteFramebuffers(1, &m_fbo);
++    if (m_fboDepth && f.ok)
++        f.deleteRenderbuffers(1, &m_fboDepth);
++    if (m_fboColorTex)
++        glDeleteTextures(1, &m_fboColorTex);
++#endif
++    m_fbo = m_fboColorTex = m_fboDepth = 0;
++}
++
+ bool COGLRenderTexture::SetAsRenderTarget(bool enable)
+ {
+-   return true;
++#ifndef USE_GLES
++    if (m_usage != AS_RENDER_TARGET)
++        return true;
++
++    FboFuncs &f = Fbo();
++    if (enable)
++    {
++        if (m_fbo == 0 && !CreateFBO())
++            return false;
++        if (RiceFBDebug() && m_pInfo != NULL)
++            fprintf(stderr, "Rice FB: render to texture at RDRAM 0x%08X, %ux%u\n",
++                    m_pInfo->CI_Info.dwAddr, m_pInfo->N64Width, m_pInfo->N64Height);
++        f.bindFramebuffer(GL_FRAMEBUFFER, m_fbo);
++        m_beingRendered = true;
++    }
++    else
++    {
++        if (m_fbo && f.ok)
++            f.bindFramebuffer(GL_FRAMEBUFFER, 0);
++        if (m_beingRendered && m_pTexture != NULL)
++            CopyToTexture(m_pTexture);  // keep its own texture up to date for sampling
++        m_beingRendered = false;
++    }
++    return true;
++#else
++    return true;
++#endif
++}
++
++// Reads the top-left width x height pixels of the FBO, rows top-down.
++// asARGBWords: u32 A8R8G8B8 values (texture data), otherwise B,G,R,A bytes
++// (the layout CopyBufferToRDRAM reads).
++bool COGLRenderTexture::ReadPixels(std::vector<uint8> &buf, uint32 &width, uint32 &height, bool asARGBWords)
++{
++#ifndef USE_GLES
++    FboFuncs &f = Fbo();
++    if (m_fbo == 0 || !f.ok)
++        return false;
++    if (width > (uint32)m_fboWidth) width = m_fboWidth;
++    if (height > (uint32)m_fboHeight) height = m_fboHeight;
++    if (width == 0 || height == 0)
++        return false;
++
++    std::vector<uint8> tmp(width * height * 4);
++    GLint oldRead = 0;
++    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &oldRead);
++    f.bindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo);
++    glPixelStorei(GL_PACK_ALIGNMENT, 4);
++    // N64 row 0 is at the top of the viewport, i.e. GL row m_fboHeight-1
++    glReadPixels(0, m_fboHeight - height, width, height, GL_BGRA,
++                 asARGBWords ? GL_UNSIGNED_INT_8_8_8_8_REV : GL_UNSIGNED_BYTE, &tmp[0]);
++    f.bindFramebuffer(GL_READ_FRAMEBUFFER, oldRead);
++
++    buf.resize(width * height * 4);
++    const uint32 pitch = width * 4;
++    for (uint32 y = 0; y < height; y++)
++        memcpy(&buf[y * pitch], &tmp[(height - 1 - y) * pitch], pitch);
++    return true;
++#else
++    return false;
++#endif
+ }
+ 
+ void COGLRenderTexture::LoadTexture(TxtrCacheEntry* pEntry)
+ {
++    if (pEntry != NULL)
++        CopyToTexture(pEntry->pTexture);
++}
++
++void COGLRenderTexture::CopyToTexture(CTexture *pTexture)
++{
++    if (m_usage != AS_RENDER_TARGET || pTexture == NULL || m_pInfo == NULL)
++        return;
++
++    uint32 width = m_pInfo->bufferWidth;
++    uint32 height = m_pInfo->knownHeight ? m_pInfo->bufferHeight : (uint32)(m_pInfo->maxUsedHeight * m_pInfo->scaleY);
++    std::vector<uint8> buf;
++    if (!ReadPixels(buf, width, height, true))
++        return;
++
++    DrawInfo di;
++    if (!pTexture->StartUpdate(&di))
++        return;
++    uint32 w = std::min<uint32>(width, di.dwCreatedWidth);
++    uint32 h = std::min<uint32>(height, di.dwCreatedHeight);
++    for (uint32 y = 0; y < h; y++)
++        memcpy((uint8*)di.lpSurface + y * di.lPitch, &buf[y * width * 4], w * 4);
++    pTexture->EndUpdate(&di);
+ }
+ 
+ void COGLRenderTexture::StoreToRDRAM(int infoIdx)
+ {
++    if (m_usage != AS_RENDER_TARGET || m_pInfo == NULL)
++        return;
++
++    RenderTextureInfo &info = *m_pInfo;
++    uint32 n64Height = info.knownHeight ? info.N64Height : (uint32)info.maxUsedHeight;
++    if (info.N64Width == 0 || n64Height == 0)
++        return;
++    uint32 bufWidth = info.bufferWidth;
++    uint32 bufHeight = (uint32)(n64Height * info.scaleY + 0.5f);
++
++    std::vector<uint8> buf;
++    if (!ReadPixels(buf, bufWidth, bufHeight, false))   // may clamp to the FBO size
++        return;
++
++    if (RiceFBDebug())
++        fprintf(stderr, "Rice FB: render texture -> RDRAM 0x%08X fmt %u siz %u %ux%u (buffer %ux%u)\n",
++                info.CI_Info.dwAddr, info.CI_Info.dwFormat, info.CI_Info.dwSize, info.N64Width, n64Height, bufWidth, bufHeight);
++    g_pFrameBufferManager->CopyBufferToRDRAM(info.CI_Info.dwAddr, info.CI_Info.dwFormat, info.CI_Info.dwSize,
++        info.N64Width, n64Height, bufWidth, bufHeight, 0xFFFFFFFF, 0xFFFFFFFF, info.N64Width,
++        TEXTURE_FMT_A8R8G8B8, &buf[0], bufWidth * 4);
+ }
+ 
+diff --git a/src/RenderTexture.h b/src/RenderTexture.h
+index ab68ecc..5a6a408 100644
+--- a/src/RenderTexture.h
++++ b/src/RenderTexture.h
+@@ -27,6 +27,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #include "typedefs.h"
+ 
+ class COGLTexture;
++#include <vector>
++
+ class CRenderTexture;
+ 
+ typedef struct {
+@@ -120,6 +122,18 @@ protected:
+ 
+ 
+     COGLTexture *m_pOGLTexture;
++
++    // OpenGL render-to-texture: an offscreen framebuffer object of the size of
++    // the window, so the renderer draws exactly as into the back buffer
++    bool    CreateFBO(void);
++    void    DestroyFBO(void);
++    bool    ReadPixels(std::vector<uint8> &buf, uint32 &width, uint32 &height, bool asARGBWords);
++    void    CopyToTexture(CTexture *pTexture);
++    unsigned int m_fbo;
++    unsigned int m_fboColorTex;
++    unsigned int m_fboDepth;
++    int     m_fboWidth;
++    int     m_fboHeight;
+ };
+ 
+ #endif
+diff --git a/src/RiceEndian.h b/src/RiceEndian.h
+new file mode 100644
+index 0000000..fdb3bee
+--- /dev/null
++++ b/src/RiceEndian.h
+@@ -0,0 +1,65 @@
++/*
++ * Host endianness support for the Rice video plugin (big-endian port).
++ *
++ * The emulator core keeps N64 memory (RDRAM, DMEM, ROM header) as host-native
++ * 32-bit words. Aligned 32-bit reads give the same value on every host; the
++ * position of bytes and halfwords inside a word depends on the host:
++ *   little-endian host: N64 byte a is at host byte a ^ 3, halfword at a ^ 2
++ *   big-endian host:    N64 byte a is at host byte a
++ * Rice keeps its palettes and RDRAM-derived buffers in the same layout.
++ *
++ * Porting rule: every value the plugin computes is identical on both hosts.
++ * Only the borders are adjusted: the XOR constants below, the field order of
++ * structs and bitfields overlaid on 32-bit N64 words (RICE_WORD*), and pixel
++ * data handed to OpenGL.
++ */
++#ifndef RICE_ENDIAN_H
++#define RICE_ENDIAN_H
++
++#if defined(M64P_BIG_ENDIAN) || (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
++#define RICE_BIG_ENDIAN 1
++#endif
++
++#ifdef RICE_BIG_ENDIAN
++#define BYTE_XOR     0   /* byte address of an 8-bit value                 */
++#define HALF_XOR     0   /* byte address of a 16-bit value                 */
++#define HALFIDX_XOR  0   /* index into a u16 view                          */
++#define LEIMG_XOR    3   /* host byte -> byte a little-endian host sees    */
++#else
++#define BYTE_XOR     3
++#define HALF_XOR     2
++#define HALFIDX_XOR  1
++#define LEIMG_XOR    0
++#endif
++
++/* Little-endian XOR value v of a sub-word access into RDRAM-layout memory
++ * -> value giving the same element on this host. v may also contain the
++ * endian-independent odd-line swap (0x4 bytes / 0x2 u16 index). */
++#define BXOR(v)   ((v) ^ LEIMG_XOR)          /* u8 element, byte address  */
++#define HXOR(v)   ((v) ^ (LEIMG_XOR & 2))    /* u16 element, byte address */
++#define HIXOR(v)  ((v) ^ (LEIMG_XOR >> 1))   /* u16 element, u16 index    */
++
++/* Members of one 32-bit word (plain fields or bitfields), listed in
++ * little-endian host order (LSB first, as Rice does); reversed on BE. */
++#ifdef RICE_BIG_ENDIAN
++#define RICE_WORD2(a, b)              b; a
++#define RICE_WORD3(a, b, c)           c; b; a
++#define RICE_WORD4(a, b, c, d)        d; c; b; a
++#else
++#define RICE_WORD2(a, b)              a; b
++#define RICE_WORD3(a, b, c)           a; b; c
++#define RICE_WORD4(a, b, c, d)        a; b; c; d
++#endif
++
++#ifdef __cplusplus
++#include <stdint.h>
++/* Pointer into a buffer of u32 pixels (A8R8G8B8 values) -> the byte a little-
++ * endian host would write through the same pointer. For code that builds
++ * pixels byte by byte (B, G, R, A). Buffers must be 4-byte aligned. */
++static inline unsigned char *leImg8(unsigned char *p)
++{
++    return (unsigned char *)((uintptr_t)p ^ LEIMG_XOR);
++}
++#endif
++
++#endif /* RICE_ENDIAN_H */
+diff --git a/src/TextureFilters.cpp b/src/TextureFilters.cpp
+index 49ee11a..5380447 100644
+--- a/src/TextureFilters.cpp
++++ b/src/TextureFilters.cpp
+@@ -1779,7 +1779,7 @@ bool LoadRGBABufferFromColorIndexedFile(char *filename, TxtrCacheEntry &entry, u
+             // 4-bit table
+             for( int i=0; i<16; i++ )
+             {
+-                pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^1]) : ConvertIA16ToRGBA(pPal[i^1]);
++                pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^ HALFIDX_XOR]) : ConvertIA16ToRGBA(pPal[i^ HALFIDX_XOR]);
+             }
+         }
+         else
+@@ -1787,7 +1787,7 @@ bool LoadRGBABufferFromColorIndexedFile(char *filename, TxtrCacheEntry &entry, u
+             // 8-bit table
+             for( int i=0; i<256; i++ )
+             {
+-                pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^1]) : ConvertIA16ToRGBA(pPal[i^1]);
++                pTable[i] = entry.ti.TLutFmt == TLUT_FMT_RGBA16 ? Convert555ToRGBA(pPal[i^ HALFIDX_XOR]) : ConvertIA16ToRGBA(pPal[i^ HALFIDX_XOR]);
+             }
+         }
+ 
+diff --git a/src/TextureManager.cpp b/src/TextureManager.cpp
+index 1a08875..8e1dec5 100644
+--- a/src/TextureManager.cpp
++++ b/src/TextureManager.cpp
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ /*
+ Copyright (C) 2003 Rice1964
+ 
+@@ -578,8 +580,27 @@ TxtrCacheEntry *g_lastTextureEntry=NULL;
+ bool lastEntryModified = false;
+ 
+ 
++// RICE_TX_DEBUG=1: log texture loads and a hash of the converted pixels (stderr)
++static bool RiceTXDebug(void)
++{
++    static int enabled = -1;
++    if (enabled < 0)
++        enabled = getenv("RICE_TX_DEBUG") != NULL ? 1 : 0;
++    return enabled == 1;
++}
++
+ TxtrCacheEntry * CTextureManager::GetTexture(TxtrInfo * pgti, bool fromTMEM, bool doCRCCheck, bool AutoExtendTexture)
+ {
++    if (RiceTXDebug())
++    {
++        static uint32 lastLog = 0xFFFFFFFF;
++        if (lastLog != status.gDlistCount)
++            fprintf(stderr, "Rice TX: --- frame %u\n", status.gDlistCount), lastLog = status.gDlistCount;
++        fprintf(stderr, "Rice TX: addr %08X fmt %u siz %u load %ux%u+%d+%d pitch %u create %ux%u tlut %u pal %u swapped %d tile %d tmem %d crc %d\n",
++                pgti->Address, pgti->Format, pgti->Size, pgti->WidthToLoad, pgti->HeightToLoad, pgti->LeftToLoad,
++                pgti->TopToLoad, pgti->Pitch, pgti->WidthToCreate, pgti->HeightToCreate, pgti->TLutFmt, pgti->Palette,
++                (int)pgti->bSwapped, pgti->tileNo, (int)fromTMEM, (int)doCRCCheck);
++    }
+     TxtrCacheEntry *pEntry;
+ 
+     if( g_curRomInfo.bDisableTextureCRC )
+@@ -879,6 +900,25 @@ void CTextureManager::ConvertTexture(TxtrCacheEntry * pEntry, bool fromTMEM)
+     if( pF )
+     {
+         pF( pEntry->pTexture, pEntry->ti );
++
++        if (RiceTXDebug())
++        {
++            // hash of the converted pixels (u32 A8R8G8B8 values), comparable across hosts
++            DrawInfo di;
++            uint32 hash = 2166136261u;
++            if (pEntry->pTexture->StartUpdate(&di))
++            {
++                for (uint32 y = 0; y < pEntry->ti.HeightToLoad && y < di.dwCreatedHeight; y++)
++                {
++                    const uint32 *row = (const uint32 *)((const uint8 *)di.lpSurface + y * di.lPitch);
++                    for (uint32 x = 0; x < pEntry->ti.WidthToLoad && x < di.dwCreatedWidth; x++)
++                        hash = (hash ^ row[x]) * 16777619u;
++                }
++            }
++            fprintf(stderr, "Rice TXC: addr %08X fmt %u siz %u %ux%u tlut %u hash %08X\n", pEntry->ti.Address,
++                    pEntry->ti.Format, pEntry->ti.Size, pEntry->ti.WidthToLoad, pEntry->ti.HeightToLoad,
++                    gRDP.otherMode.text_tlut, hash);
++        }
+     
+         LOG_TEXTURE(
+         {
+diff --git a/src/UcodeDefs.h b/src/UcodeDefs.h
+index 5f8bed8..b2a6cb4 100644
+--- a/src/UcodeDefs.h
++++ b/src/UcodeDefs.h
+@@ -21,6 +21,17 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #define _UCODE_DEFS_H_
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    union {
++        unsigned int w0;
++        struct {
++            unsigned int cmd:8;
++            unsigned int arg0:24;
++        };
++    };
++    unsigned int w1;
++#else
+     union {
+         unsigned int w0;
+         struct {
+@@ -29,26 +40,63 @@ typedef struct {
+         };
+     };
+     unsigned int w1;
++#endif
+ } Gwords;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int w0;
++    unsigned int flag:8;
++    unsigned int v0:8;
++    unsigned int v1:8;
++    unsigned int v2:8;
++#else
+     unsigned int w0;
+     unsigned int v2:8;
+     unsigned int v1:8;
+     unsigned int v0:8;
+     unsigned int flag:8;
++#endif
+ } GGBI0_Tri1;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int v2:8;
++    unsigned int v1:8;
++    unsigned int v0:8;
++    unsigned int flag:8;
++    unsigned int pad:24;
++#else
+     unsigned int v0:8;
+     unsigned int v1:8;
+     unsigned int v2:8;
+     unsigned int cmd:8;
+     unsigned int pad:24;
+     unsigned int flag:8;
++#endif
+ } GGBI2_Tri1;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int v5:7;
++    unsigned int :1;
++    unsigned int v4:7;
++    unsigned int :1;
++    unsigned int v3:7;
++    unsigned int :1;
++    unsigned int flag:8;
++    unsigned int v2:7;
++    unsigned int :1;
++    unsigned int v1:7;
++    unsigned int :1;
++    unsigned int v0:7;
++    unsigned int :1;
++#else
+     unsigned int :1;
+     unsigned int v3:7;
+     unsigned int :1;
+@@ -63,17 +111,38 @@ typedef struct {
+     unsigned int :1;
+     unsigned int v2:7;
+     unsigned int flag:8;
++#endif
+ } GGBI2_Tri2;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int w0;
++    unsigned int v3:8;
++    unsigned int v0:8;
++    unsigned int v1:8;
++    unsigned int v2:8;
++#else
+     unsigned int w0;
+     unsigned int v2:8;
+     unsigned int v1:8;
+     unsigned int v0:8;
+     unsigned int v3:8;
++#endif
+ } GGBI0_Ln3DTri2;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int v3:8;
++    unsigned int v4:8;
++    unsigned int v5:8;
++    unsigned int flag:8;
++    unsigned int v0:8;
++    unsigned int v1:8;
++    unsigned int v2:8;
++#else
+     unsigned int v5:8;
+     unsigned int v4:8;
+     unsigned int v3:8;
+@@ -83,9 +152,21 @@ typedef struct {
+     unsigned int v1:8;
+     unsigned int v0:8;
+     unsigned int flag:8;
++#endif
+ } GGBI1_Tri2;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int v5:8;
++    unsigned int v4:8;
++    unsigned int v3:8;
++    unsigned int flag:8;
++    unsigned int v2:8;
++    unsigned int v1:8;
++    unsigned int v0:8;
++#else
+     unsigned int v3:8;
+     unsigned int v4:8;
+     unsigned int v5:8;
+@@ -95,26 +176,56 @@ typedef struct {
+     unsigned int v1:8;
+     unsigned int v2:8;
+     unsigned int flag:8;
++#endif
+ } GGBI2_Line3D;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int n:4;
++    unsigned int v0:4;
++    unsigned int len:16;
++    unsigned int addr;
++#else
+     unsigned int len:16;
+     unsigned int v0:4;
+     unsigned int n:4;
+     unsigned int cmd:8;
+     unsigned int addr;
++#endif
+ } GGBI0_Vtx;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int v0:7;
++    unsigned int :1;
++    unsigned int n:6;
++    unsigned int len:10;
++    unsigned int addr;
++#else
+     unsigned int len:10;
+     unsigned int n:6;
+     unsigned int :1;
+     unsigned int v0:7;
+     unsigned int cmd:8;
+     unsigned int addr;
++#endif
+ } GGBI1_Vtx;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int :4;
++    unsigned int n:8;
++    unsigned int :4;
++    unsigned int vend:7;
++    unsigned int :1;
++    unsigned int addr;
++#else
+     unsigned int :1;
+     unsigned int vend:7;
+     unsigned int :4;
+@@ -122,18 +233,49 @@ typedef struct {
+     unsigned int :4;
+     unsigned int cmd:8;
+     unsigned int addr;
++#endif
+ } GGBI2_Vtx;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int fmt:3;
++    unsigned int siz:2;
++    unsigned int :7;
++    unsigned int width:12;
++    unsigned int addr;
++#else
+     unsigned int    width:12;
+     unsigned int    :7;
+     unsigned int    siz:2;
+     unsigned int    fmt:3;
+     unsigned int    cmd:8;
+     unsigned int    addr;
++#endif
+ } GSetImg;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int pad:8;
++    unsigned int prim_min_level:8;
++    unsigned int prim_level:8;
++    union {
++        unsigned int color;
++        struct {
++            unsigned int fillcolor2:16;
++            unsigned int fillcolor:16;
++        };
++        struct {
++            unsigned int r:8;
++            unsigned int g:8;
++            unsigned int b:8;
++            unsigned int a:8;
++        };
++    };
++#else
+     unsigned int    prim_level:8;
+     unsigned int    prim_min_level:8;
+     unsigned int    pad:8;
+@@ -152,16 +294,35 @@ typedef struct {
+             unsigned int r:8;
+         };
+     };
++#endif
+ } GSetColor;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int param:8;
++    unsigned int :16;
++    unsigned int addr;
++#else
+     unsigned int    :16;
+     unsigned int    param:8;
+     unsigned int    cmd:8;
+     unsigned int    addr;
++#endif
+ } GGBI0_Dlist;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int :5;
++    unsigned int push:1;
++    unsigned int load:1;
++    unsigned int projection:1;
++    unsigned int len:16;
++    unsigned int addr;
++#else
+     unsigned int    len:16;
+     unsigned int    projection:1;
+     unsigned int    load:1;
+@@ -169,16 +330,44 @@ typedef struct {
+     unsigned int    :5;
+     unsigned int    cmd:8;
+     unsigned int    addr;
++#endif
+ } GGBI0_Matrix;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int :24;
++    unsigned int :31;
++    unsigned int projection:1;
++#else
+     unsigned int    :24;
+     unsigned int    cmd:8;
+     unsigned int    projection:1;
+     unsigned int    :31;
++#endif
+ } GGBI0_PopMatrix;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    union {
++        struct {
++            unsigned int cmd:8;
++            unsigned int len:16;
++            unsigned int param:8;
++        };
++        struct {
++            unsigned int cmd2:8;
++            unsigned int len2:16;
++            unsigned int :5;
++            unsigned int projection:1;
++            unsigned int load:1;
++            unsigned int nopush:1;
++        };
++    };
++    unsigned int addr;
++#else
+     union {
+         struct {
+             unsigned int    param:8;
+@@ -195,23 +384,52 @@ typedef struct {
+         };
+     };
+     unsigned int    addr;
++#endif
+ } GGBI2_Matrix;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int offset:16;
++    unsigned int type:8;
++    unsigned int value;
++#else
+     unsigned int    type:8;
+     unsigned int    offset:16;
+     unsigned int    cmd:8;
+     unsigned int    value;
++#endif
+ } GGBI0_MoveWord;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int type:8;
++    unsigned int offset:16;
++    unsigned int value;
++#else
+     unsigned int    offset:16;
+     unsigned int    type:8;
+     unsigned int    cmd:8;
+     unsigned int    value;
++#endif
+ } GGBI2_MoveWord;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int :10;
++    unsigned int level:3;
++    unsigned int tile:3;
++    unsigned int :6;
++    unsigned int enable_gbi2:1;
++    unsigned int enable_gbi0:1;
++    unsigned int scaleS:16;
++    unsigned int scaleT:16;
++#else
+     unsigned int    enable_gbi0:1;
+     unsigned int    enable_gbi2:1;
+     unsigned int    :6;
+@@ -221,9 +439,20 @@ typedef struct {
+     unsigned int    cmd:8;
+     unsigned int    scaleT:16;
+     unsigned int    scaleS:16;
++#endif
+ } GTexture;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int sl:12;
++    unsigned int tl:12;
++    unsigned int pad:5;
++    unsigned int tile:3;
++    unsigned int sh:12;
++    unsigned int th:12;
++#else
+     unsigned int    tl:12;
+     unsigned int    sl:12;
+     unsigned int    cmd:8;
+@@ -232,9 +461,30 @@ typedef struct {
+     unsigned int    sh:12;
+     unsigned int    tile:3;
+     unsigned int    pad:5;
++#endif
+ } Gloadtile;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    unsigned int cmd:8;
++    unsigned int fmt:3;
++    unsigned int siz:2;
++    unsigned int pad0:1;
++    unsigned int line:9;
++    unsigned int tmem:9;
++    unsigned int pad1:5;
++    unsigned int tile:3;
++    unsigned int palette:4;
++    unsigned int ct:1;
++    unsigned int mt:1;
++    unsigned int maskt:4;
++    unsigned int shiftt:4;
++    unsigned int cs:1;
++    unsigned int ms:1;
++    unsigned int masks:4;
++    unsigned int shifts:4;
++#else
+     unsigned int    tmem:9;
+     unsigned int    line:9;
+     unsigned int    pad0:1;
+@@ -253,6 +503,7 @@ typedef struct {
+     unsigned int    palette:4;
+     unsigned int    tile:3;
+     unsigned int    pad1:5;
++#endif
+ } Gsettile;
+ 
+ typedef union {
+@@ -295,6 +546,28 @@ typedef union {
+ } Gfx;
+ 
+ typedef union {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    struct {
++        unsigned int w0;
++        unsigned int w1;
++        unsigned int w2;
++        unsigned int w3;
++    };
++    struct {
++        unsigned int cmd:8;
++        unsigned int xl:12;
++        unsigned int yl:12;
++        unsigned int pad1:5;
++        unsigned int tile:3;
++        unsigned int xh:12;
++        unsigned int yh:12;
++        unsigned int s:16;
++        unsigned int t:16;
++        unsigned int dsdx:16;
++        unsigned int dtdy:16;
++    };
++#else
+     struct {
+         unsigned int    w0;
+         unsigned int    w1;
+@@ -317,6 +590,7 @@ typedef union {
+         unsigned int    dtdy:16;/* Change in T per change in Y  */
+         unsigned int    dsdx:16;/* Change in S per change in X  */
+     };
++#endif
+ } Gtexrect;
+ 
+ #endif
+diff --git a/src/Video.cpp b/src/Video.cpp
+index c32e1ce..e80b15b 100644
+--- a/src/Video.cpp
++++ b/src/Video.cpp
+@@ -316,6 +316,9 @@ static bool StartVideo(void)
+     unsigned char *puc = (unsigned char *) &g_curRomInfo.romheader;
+     unsigned int i;
+     unsigned char temp;
++#ifndef RICE_BIG_ENDIAN
++    /* the header is stored as native 32-bit words: on little-endian hosts
++     * byte-swap it into N64 byte order (big-endian hosts already have it) */
+     for (i = 0; i < sizeof(ROMHeader); i += 4) /* byte-swap the ROM header */
+     {
+         temp     = puc[i];
+@@ -325,6 +328,7 @@ static bool StartVideo(void)
+         puc[i+1] = puc[i+2];
+         puc[i+2] = temp;
+     }
++#endif
+ 
+     ROM_GetRomNameFromHeader(g_curRomInfo.szGameName, &g_curRomInfo.romheader);
+     Ini_GetRomOptions(&g_curRomInfo);
+diff --git a/src/ppcrun-setup.log b/src/ppcrun-setup.log
+new file mode 100644
+index 0000000..4b53242
+--- /dev/null
++++ b/src/ppcrun-setup.log
+@@ -0,0 +1,14 @@
++apt=0
++mm=0
++I: cleaning package lists and apt cache...
++I: success in 7.7940 seconds
++apple_dri.so
++armada-drm_dri.so
++exynos_dri.so
++gm12u320_dri.so
++hdlcd_dri.so
++hx8357d_dri.so
++ili9163_dri.so
++ili9225_dri.so
++ili9341_dri.so
++ili9486_dri.so
+diff --git a/src/typedefs.h b/src/typedefs.h
+index 61e32fe..c9bad55 100644
+--- a/src/typedefs.h
++++ b/src/typedefs.h
+@@ -22,6 +22,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ 
+ #include "VectorMath.h"
+ #include "osal_preproc.h"
++#include "RiceEndian.h"
+ 
+ #define uchar  unsigned char
+ #define uint16 unsigned short
+@@ -164,6 +165,23 @@ typedef struct
+ } IVector3;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    float x;
++    float y;
++    float z;
++    float rhw;
++    union {
++        COLOR dcDiffuse;
++        struct {
++            uint8 a;
++            uint8 r;
++            uint8 g;
++            uint8 b;
++        };
++    };
++    TexCord tcord[2];
++#else
+     float x,y,z;
+     float rhw;
+     union {
+@@ -176,9 +194,26 @@ typedef struct {
+         };
+     };
+     TexCord tcord[2];
++#endif
+ } TLITVERTEX, *LPTLITVERTEX;
+ 
+ typedef struct {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    float x;
++    float y;
++    float z;
++    float rhw;
++    union {
++        COLOR dcDiffuse;
++        struct {
++            uint8 a;
++            uint8 r;
++            uint8 g;
++            uint8 b;
++        };
++    };
++#else
+     float x,y,z;
+     float rhw;
+     union {
+@@ -190,6 +225,7 @@ typedef struct {
+             uint8 a;
+         };
+     };
++#endif
+ } LITVERTEX, *LPLITVERTEX;
+ 
+ 
+@@ -204,6 +240,26 @@ typedef struct {
+ 
+ typedef struct
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    float x;
++    float y;
++    float z;
++    float nx;
++    float ny;
++    float nz;
++    union {
++        COLOR dcDiffuse;
++        struct {
++            uint8 a;
++            uint8 r;
++            uint8 g;
++            uint8 b;
++        };
++    };
++    float u;
++    float v;
++#else
+     float x,y,z;
+     float nx,ny,nz;
+     union {
+@@ -216,11 +272,57 @@ typedef struct
+         };
+     };
+     float u,v;
++#endif
+ }EXTERNAL_VERTEX, *LPSHADERVERTEX;
+ 
+ 
+ typedef struct
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    union {
++        struct {
++            float x;
++            float y;
++            float z;
++            float range;
++        };
++    };
++    union {
++        struct {
++            uint8 a;
++            uint8 b;
++            uint8 g;
++            uint8 r;
++        };
++        uint32 col;
++    };
++    union {
++        struct {
++            float fr;
++            float fg;
++            float fb;
++            float fa;
++        };
++        float fcolors[4];
++    };
++    union {
++        struct {
++            float tx;
++            float ty;
++            float tz;
++            float tdummy;
++        };
++    };
++    union {
++        struct {
++            float ox;
++            float oy;
++            float oz;
++            float odummy;
++        };
++    };
++#else
+     union {
+         struct {
+             float x;
+@@ -268,10 +370,34 @@ typedef struct
+             float odummy;
+         };
+     };
++#endif
+ } Light;
+ 
+ typedef struct
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    short x;
++    short y;
++    short z;
++    short flag;
++    short tu;
++    short tv;
++    union {
++        struct {
++            uint8 r;
++            uint8 g;
++            uint8 b;
++            uint8 a;
++        } rgba;
++        struct {
++            char nx;
++            char ny;
++            char nz;
++            char na;
++        } norma;
++    };
++#else
+     short y;
+     short x;
+     
+@@ -295,6 +421,7 @@ typedef struct
+             char nx;    //r
+         } norma;
+     };
++#endif
+ } FiddledVtx;
+ 
+ typedef struct
+@@ -313,12 +440,22 @@ typedef struct
+ 
+ typedef struct 
+ {
++#ifdef RICE_BIG_ENDIAN
++    /* big-endian host: members of each 32-bit word reversed */
++    short x;
++    short y;
++    short z;
++    uint16 cidx;
++    short s;
++    short t;
++#else
+     short y;
+     short   x;
+     uint16  cidx;
+     short z;
+     short t;
+     short s;
++#endif
+ } N64VtxPD;
+ 
+ class CTexture;

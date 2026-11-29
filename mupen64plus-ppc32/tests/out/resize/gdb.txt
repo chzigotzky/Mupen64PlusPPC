@@ -1,0 +1,112 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffd53ec6c0 (LWP 30)]
+[New Thread 0x7fffc72cc6c0 (LWP 31)]
+[New Thread 0x7fffc6acb6c0 (LWP 32)]
+[New Thread 0x7fffc62ca6c0 (LWP 33)]
+[New Thread 0x7fffc5ac96c0 (LWP 34)]
+[New Thread 0x7fffc52c86c0 (LWP 35)]
+[New Thread 0x7fffc4ac76c0 (LWP 36)]
+[New Thread 0x7fffaffff6c0 (LWP 37)]
+[New Thread 0x7fffaf7fe6c0 (LWP 38)]
+[New Thread 0x7fffaeffd6c0 (LWP 39)]
+[New Thread 0x7fffae7fc6c0 (LWP 40)]
+[New Thread 0x7fffadffb6c0 (LWP 41)]
+[New Thread 0x7fffad7fa6c0 (LWP 42)]
+[New Thread 0x7fffacff96c0 (LWP 43)]
+[New Thread 0x7fff93fff6c0 (LWP 44)]
+[New Thread 0x7fff937fe6c0 (LWP 45)]
+[New Thread 0x7fff92ffd6c0 (LWP 46)]
+[New Thread 0x7fff927fc6c0 (LWP 47)]
+[New Thread 0x7fff91ffb6c0 (LWP 48)]
+[New Thread 0x7fff917fa6c0 (LWP 49)]
+[New Thread 0x7fff90ff96c0 (LWP 50)]
+[New Thread 0x7fff6ffff6c0 (LWP 51)]
+ __  __                         __   _  _   ____  _             
+|  \/  |_   _ _ __   ___ _ __  / /_ | || | |  _ \| |_   _ ___ 
+| |\/| | | | | '_ \ / _ \ '_ \| '_ \| || |_| |_) | | | | / __|  
+| |  | | |_| | |_) |  __/ | | | (_) |__   _|  __/| | |_| \__ \  
+|_|  |_|\__,_| .__/ \___|_| |_|\___/   |_| |_|   |_|\__,_|___/  
+             |_|         https://mupen64plus.org/               
+Mupen64Plus Console User-Interface Version 2.6.0
+
+UI-Console: attached to core library 'Mupen64Plus Core' version 2.6.0
+Core: Couldn't open configuration file '/tmp/cfg/mupen64plus.cfg'.  Using defaults.
+Core Warning: No version number in 'Core' config section. Setting defaults.
+Core Warning: No version number in 'CoreEvents' config section. Setting defaults.
+Core: Using full mem base
+UI-Console Warning: No version number in 'UI-Console' config section. Setting defaults.
+Core: Goodname: Mario Kart 64 (U) [!]
+Core: Name: MARIOKART64         
+Core: MD5: 3A67D9986F54EB282924FCA4CD5F6DFF
+Core: CRC: 3E5055B6 2E92DA52
+Core: Imagetype: .z64 (native)
+Core: Rom size: 12582912 bytes (or 12 Mb or 96 Megabits)
+Core: Version: 1446
+Core: Manufacturer: Nintendo
+Core: Country: USA
+UI-Console Status: Cheat codes disabled.
+Video Warning: No version number in 'Rice-Video' config section. Setting defaults.
+Video Warning: Old parameter config version detected : 0, updating to 1;
+UI-Console: using Video plugin: 'Mupen64Plus OpenGL Video Plugin by Rice' v2.6.0
+UI-Console: using Audio plugin: <dummy>
+Input Warning: Missing or incompatible config section 'Input-SDL-Control1'. Clearing.
+Input Warning: Missing or incompatible config section 'Input-SDL-Control2'. Clearing.
+Input Warning: Missing or incompatible config section 'Input-SDL-Control3'. Clearing.
+Input Warning: Missing or incompatible config section 'Input-SDL-Control4'. Clearing.
+Input: Using auto-config file at: '/src/x86-install/usr/share/mupen64plus/InputAutoCfg.ini'
+UI-Console: using Input plugin: 'Mupen64Plus SDL Input Plugin' v2.6.0
+RSP Warning: No version number in 'Rsp-HLE' config section. Setting defaults.
+UI-Console: using RSP plugin: 'Hacktarux/Azimer High-Level Emulation RSP Plugin' v2.6.0
+Core Warning: Input plugin does not contain VRU support.
+Core: input plugin did not specify a render callback; there will be no on screen display by the input plugin.
+Input: 0 SDL joysticks were found.
+Input: N64 Controller #1: Forcing default keyboard configuration
+Input: Using auto-config file at: '/src/x86-install/usr/share/mupen64plus/InputAutoCfg.ini'
+Input: 1 controller(s) found, 1 plugged in and usable in the emulator
+Input Warning: Joystick #1 doesn't support rumble effect
+Input Warning: Joystick #2 doesn't support rumble effect
+Input Warning: Joystick #3 doesn't support rumble effect
+Input Warning: Joystick #4 doesn't support rumble effect
+Input: Mupen64Plus SDL Input Plugin version 2.6.0 initialized.
+RSP: RSP Fallback disabled !
+Core Warning: No audio plugin attached.  There will be no sound output.
+Core: Using video capture backend: dummy
+Core: Game controller 0 (Standard controller) has a Memory pak plugged in
+Core: Game controller 1 (Standard controller) has a Memory pak plugged in
+Core: Game controller 2 (Standard controller) has a Memory pak plugged in
+Core: Game controller 3 (Standard controller) has a Memory pak plugged in
+Core: Using CIC type X102
+Video: Disabled SSE processing.
+Video: Found ROM 'Mario Kart 64', CRC b655503e52da922e-45
+Video: Enabled hacks for game: 'MARIOKART64'
+Video: Initializing OpenGL Device Context.
+Core: Setting 32-bit video mode: 640x480
+Core Error: SDL swap interval (VSync) set failed: That operation is not supported
+Video Warning: Failed to set GL_BUFFER_SIZE to 32. (it's 24)
+Video Warning: Failed to set GL_DEPTH_SIZE to 16. (it's 24)
+Video: Using OpenGL: llvmpipe (LLVM 19.1.7, 256 bits) - 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1 : Mesa
+Input Warning: Joystick #1 doesn't support rumble effect
+Input Warning: Joystick #2 doesn't support rumble effect
+Input Warning: Joystick #3 doesn't support rumble effect
+Input Warning: Joystick #4 doesn't support rumble ef
+Thread 1 "mupen64plus" received signal SIGINT, Interrupt.
+0x00007fffd10bcc04 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#0  0x00007fffd10bcc04 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#1  0x00007fffd0b29a0e in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#2  0x00007fffd0cb175d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#3  0x00007fffd4b19f8b in OGLRender::RenderFillRect (this=0x55555feac940, dwColor=4278190080, depth=0) at ../../src/OGLRender.cpp:656
+#4  0x00007fffd4b1deba in CRender::FillRect (this=0x55555feac940, nX0=0, nY0=0, nX1=319, nY1=239, dwColor=4278190080) at ../../src/Render.cpp:412
+#5  0x00007fffd4b3fafa in DLParser_FillRect (gfx=0x7fffd5507ae0) at ../../src/RSP_Parser.cpp:1446
+#6  0x00007fffd4b3dd94 in DLParser_Process (pTask=0x7fffd93f0fc0) at ../../src/RSP_Parser.cpp:919
+#7  0x00007fffd4b7b4c8 in ProcessDListStep2 () at ../../src/Video.cpp:296
+#8  0x00007fffd4b7d1a3 in ProcessDList () at ../../src/Video.cpp:872
+#9  0x00007fffd4a84dda in ?? () from /src/x86-install/usr/lib/mupen64plus/mupen64plus-rsp-hle.so
+#10 0x00007fffd4a8beaf in DoRspCycles () from /src/x86-install/usr/lib/mupen64plus/mupen64plus-rsp-hle.so
+#11 0x00007ffff5a4b863 in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#12 0x00007ffff5a49a36 in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#13 0x00007ffff5a32f2e in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#14 0x00007ffff5a3d1fd in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#15 0x00007ffff5a4979d in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#16 0x00007ffff5a4fa01 in ?? () from /src/x86-install/usr/lib/libmupen64plus.so.2
+#17 0x000055555555739a in main ()

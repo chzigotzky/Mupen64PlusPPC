@@ -1,0 +1,43 @@
+diff --git a/projects/unix/Makefile b/projects/unix/Makefile
+index 718a3be..e625976 100644
+--- a/projects/unix/Makefile
++++ b/projects/unix/Makefile
+@@ -89,6 +89,18 @@ ifneq ("$(filter pentium i%86,$(HOST_CPU))","")
+   ARCH_DETECTED := 32BITS
+   PIC ?= 0
+ endif
++ifneq ("$(filter ppc macppc socppc powerpc,$(HOST_CPU))","")
++  CPU := PPC
++  ARCH_DETECTED := 32BITS
++  BIG_ENDIAN := 1
++  PIC ?= 1
++endif
++ifneq ("$(filter ppc64 powerpc64,$(HOST_CPU))","")
++  CPU := PPC
++  ARCH_DETECTED := 64BITS
++  BIG_ENDIAN := 1
++  PIC ?= 1
++endif
+ ifeq ("$(CPU)","OTHER")
+   PIC ?= 1
+ endif
+@@ -96,6 +108,19 @@ endif
+ SRCDIR = ../../src
+ OBJDIR = _obj$(POSTFIX)
+ 
++# 32-bit PowerPC: standardmaessig ohne AltiVec bauen (ueberschreibbar, z. B.
++# PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec" oder PPC_CPU_FLAGS="-mcpu=7450 -mno-altivec")
++ifeq ($(CPU)$(ARCH_DETECTED), PPC32BITS)
++  PPC_CPU_FLAGS ?= -mcpu=powerpc -mno-altivec -mabi=no-altivec
++  # char is unsigned on PowerPC, signed on x86; the plugins rely on signed char
++  CFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  CXXFLAGS += $(PPC_CPU_FLAGS) -fsigned-char
++  LDFLAGS += $(PPC_CPU_FLAGS)
++endif
++ifeq ($(BIG_ENDIAN), 1)
++  CFLAGS += -DM64P_BIG_ENDIAN
++endif
++
+ # base CFLAGS, LDLIBS, and LDFLAGS
+ OPTFLAGS ?= -O3 -flto
+ WARNFLAGS ?= -Wall

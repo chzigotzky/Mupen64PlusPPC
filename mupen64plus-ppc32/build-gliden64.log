@@ -1,0 +1,11 @@
+===== GLideN64 =====
+Interprocedural optimizations enabled
+-- Configuring done (1.6s)
+-- Generating done (0.4s)
+-- Build files have been written to: /src/GLideN64/build-ppc32
+[  3%] Built target osal
+[ 19%] Built target GLideNHQ
+[ 19%] Building CXX object CMakeFiles/mupen64plus-video-GLideN64.dir/gSP.cpp.o
+[ 19%] Linking CXX shared library plugin/Release/mupen64plus-video-GLideN64.so
+[100%] Built target mupen64plus-video-GLideN64
+Fertig. Ergebnis in /src/install
