@@ -198,6 +198,23 @@ Starten mit `--emumode 2`, zurück zum Interpreter mit `--emumode 1`.
 - Fehlersuche: `ND_TRACE=<datei>` schreibt Kompilierungen, Interrupts und MFC0/MTC0 mit Registerprüfsummen
   (Vergleich mit x86: `tests/diff-trace.sh`).
 
+## GTK64 – grafische Oberfläche (GTK2)
+
+`gtk64/` enthält **GTK64** (Mupen64Plus-GTK2 0.1), einen Launcher für Mupen64Plus. `build-ppc32.sh` baut
+ihn automatisch mit, wenn die GTK2-Entwicklungsdateien installiert sind (Debian: `libgtk2.0-dev`,
+Void: `gtk+-devel`); sonst wird er übersprungen. Einzeln: `NATIVE=1 ./build-ppc32.sh gtk64`.
+Er wird nach `bin/gtk64` installiert, dazu ein Menüeintrag `share/applications/gtk64.desktop`.
+
+- **Hauptfenster:** Liste der ROMs (`.z64`, `.n64`, `.v64`, `.rom`, `.zip`) aus den ROM-Verzeichnissen,
+  mit Namen aus der Mupen64Plus-Spieledatenbank, Land und Größe. Starten per Doppelklick, Enter oder „Start“.
+- **File:** Open ROM ..., Refresh List (F5), Settings ..., Quit. **Help:** Show Last Log, About GTK64.
+- **Settings:** Paths (Programm, optional Kern-Bibliothek, Plugins, Data, ROM Directories), Emulation
+  (Pure/Cached Interpreter, Dynamic Recompiler), Graphics (Fullscreen, Resolution), Plugins (Video, Audio,
+  Input, RSP), Sound (`SDL_AUDIODRIVER`, Resampler, Puffergrößen).
+- Liegt `gtk64` im selben `bin/` wie `mupen64plus`, sind die Pfade beim ersten Start schon richtig gesetzt.
+  Voreinstellungen: Dynamic Recompiler, Rice, `alsa`, `trivial`, 8192/32768/4096.
+- Einstellungen: `~/.config/gtk64/gtk64.conf`, Ausgabe des letzten Laufs: `~/.config/gtk64/last-run.log`.
+
 ## Offene Punkte
 
 - **Hardwaretest läuft:** Mario Kart 64 startet auf PPC32 (Mint PPC) mit korrekten Farben. Die Bedienung

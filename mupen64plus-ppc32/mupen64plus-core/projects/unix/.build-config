@@ -1,1 +1,1 @@
-PPC_DYNAREC=1 FLAGS=-mcpu=powerpc -mno-altivec -mabi=no-altivec
+PPC_DYNAREC=1 HOST=ppc FLAGS=-mcpu=powerpc -mno-altivec -mabi=no-altivec

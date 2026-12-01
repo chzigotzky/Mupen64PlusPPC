@@ -2,7 +2,7 @@
 # Baut mupen64plus (core, ui-console, audio-sdl, input-sdl, rsp-hle), Rice und GLideN64
 # fuer 32-bit PowerPC Linux ohne AltiVec.
 #
-#  Cross (im Container):  ./build-ppc32.sh [core|rsp-hle|audio-sdl|input-sdl|ui-console|video-rice|gliden64]
+#  Cross (im Container):  ./build-ppc32.sh [core|rsp-hle|audio-sdl|input-sdl|ui-console|video-rice|gliden64|gtk64]
 #  Nativ auf PPC-Linux:   NATIVE=1 ./build-ppc32.sh        (Ergebnis in ./install/usr/local)
 #                         NATIVE=1 PREFIX=/usr OUT=/ ./build-ppc32.sh   (direkt ins System, als root)
 #  Optionen: PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec"  JOBS=4  OUT=<dir>  PREFIX=<prefix>
@@ -80,5 +80,16 @@ if [ "$only" = all ] || [ "$only" = gliden64 ]; then
   mkdir -p "$OUT$P/lib/mupen64plus" "$OUT$P/share/mupen64plus"
   cp "$B"/plugin/Release/mupen64plus-video-GLideN64.so "$OUT$P/lib/mupen64plus/"
   cp "$TOP/GLideN64/ini/GLideN64.custom.ini" "$OUT$P/share/mupen64plus/"
+fi
+if [ "$only" = all ] || [ "$only" = gtk64 ]; then
+  echo "===== GTK64 ====="
+  if ${PKG_CONFIG:-pkg-config} --exists gtk+-2.0 2>/dev/null; then
+    eval make -C "$TOP/gtk64" $MAKEARGS clean all install
+  elif [ "$only" = gtk64 ]; then
+    echo "FEHLER: GTK2-Entwicklungsdateien fehlen (Debian: libgtk2.0-dev, Void: gtk+-devel)." >&2
+    exit 1
+  else
+    echo "GTK64 uebersprungen: GTK2-Entwicklungsdateien fehlen (Debian: libgtk2.0-dev, Void: gtk+-devel)."
+  fi
 fi
 echo "Fertig. Ergebnis in $OUT"
