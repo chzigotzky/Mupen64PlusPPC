@@ -4,6 +4,6 @@ Name=GTK64
 GenericName=Nintendo 64 Emulator Launcher
 Comment=A customizable launcher for Mupen64Plus using GTK2
 Exec=/usr/local/bin/gtk64
-Icon=applications-games
+Icon=/usr/local/share/pixmaps/gtk64.png
 Terminal=false
 Categories=Game;Emulator;

@@ -17,6 +17,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include "gtk64_logo.h"
 
 #define GTK64_NAME    "Mupen64Plus-GTK2"
 #define GTK64_VERSION "0.1"
@@ -457,9 +458,23 @@ static void child_exited(GPid pid, gint status, gpointer data)
     g_free(lf);
 }
 
+/* GLideN64 needs OpenGL 3.3 core; Mesa on r600 (Radeon HD 69xx) reports less
+ * by default, so force the version for this plugin. */
+static gboolean video_is_gliden64(void)
+{
+    gchar *l = g_ascii_strdown(cfg.video, -1);
+    gboolean r = strstr(l, "gliden64") != NULL;
+    g_free(l);
+    return r;
+}
+
 static gchar **build_env(void)
 {
     gchar **env = g_strdupv(environ);
+    if (video_is_gliden64()) {
+        env = g_environ_setenv(env, "MESA_GL_VERSION_OVERRIDE", "3.3", TRUE);
+        env = g_environ_setenv(env, "MESA_GLSL_VERSION_OVERRIDE", "330", TRUE);
+    }
     if (cfg.sound_apply && cfg.sdl_driver[0])
         env = g_environ_setenv(env, "SDL_AUDIODRIVER", cfg.sdl_driver, TRUE);
     if (cfg.corelib[0]) {
@@ -535,7 +550,9 @@ static void launch_rom(const gchar *rom)
         GString *c = g_string_new("");
         for (i = 0; env[i]; i++)
             if (g_str_has_prefix(env[i], "SDL_AUDIODRIVER=") ||
-                g_str_has_prefix(env[i], "LD_LIBRARY_PATH="))
+                g_str_has_prefix(env[i], "LD_LIBRARY_PATH=") ||
+                g_str_has_prefix(env[i], "MESA_GL_VERSION_OVERRIDE=") ||
+                g_str_has_prefix(env[i], "MESA_GLSL_VERSION_OVERRIDE="))
                 g_string_append_printf(c, "%s ", env[i]);
         for (i = 0; argv[i]; i++) {
             q = g_shell_quote(argv[i]);
@@ -898,7 +915,9 @@ static void settings_dialog(void)
     fill_plugin_combo(d.rsp, cfg.plugindir, "rsp", cfg.rsp);
     g_signal_connect(d.plugindir, "changed", G_CALLBACK(plugindir_changed), &d);
     gtk_box_pack_start(GTK_BOX(page),
-        label_left("The lists show the plugins found in the Plugins directory (tab Paths)."),
+        label_left("The lists show the plugins found in the Plugins directory (tab Paths).\n"
+                   "With GLideN64, MESA_GL_VERSION_OVERRIDE=3.3 and\n"
+                   "MESA_GLSL_VERSION_OVERRIDE=330 are set automatically."),
         FALSE, FALSE, 6);
 
     /* --- Sound --- */
@@ -1047,9 +1066,36 @@ static void on_show_log(GtkWidget *w, gpointer data)
     g_free(lf);
 }
 
+/* Logo embedded from gtk64.png, decoded once. */
+static GdkPixbuf *logo_pixbuf(void)
+{
+    static GdkPixbuf *pb;
+    if (!pb) {
+        GdkPixbufLoader *ld = gdk_pixbuf_loader_new_with_type("png", NULL);
+        if (ld && gdk_pixbuf_loader_write(ld, gtk64_logo_png, gtk64_logo_png_len, NULL) &&
+            gdk_pixbuf_loader_close(ld, NULL)) {
+            pb = gdk_pixbuf_loader_get_pixbuf(ld);
+            if (pb) g_object_ref(pb);
+        }
+        if (ld) g_object_unref(ld);
+    }
+    return pb;
+}
+
+static GdkPixbuf *logo_scaled(int size)
+{
+    GdkPixbuf *pb = logo_pixbuf();
+    return pb ? gdk_pixbuf_scale_simple(pb, size, size, GDK_INTERP_BILINEAR) : NULL;
+}
+
 static void on_about(GtkWidget *w, gpointer data)
 {
     GtkWidget *dlg = gtk_about_dialog_new();
+    GdkPixbuf *logo = logo_scaled(128);
+    if (logo) {
+        gtk_about_dialog_set_logo(GTK_ABOUT_DIALOG(dlg), logo);
+        g_object_unref(logo);
+    }
     (void)w; (void)data;
     gtk_window_set_title(GTK_WINDOW(dlg), "About GTK64");
     gtk_window_set_transient_for(GTK_WINDOW(dlg), GTK_WINDOW(main_window));
@@ -1111,6 +1157,20 @@ int main(int argc, char **argv)
         g_free(fn);
     }
 
+    {   /* application icon for all windows */
+        GList *icons = NULL;
+        static const int sizes[] = { 16, 32, 48, 64, 128 };
+        unsigned i;
+        for (i = 0; i < G_N_ELEMENTS(sizes); i++) {
+            GdkPixbuf *pb = logo_scaled(sizes[i]);
+            if (pb) icons = g_list_append(icons, pb);
+        }
+        if (icons) {
+            gtk_window_set_default_icon_list(icons);
+            g_list_foreach(icons, (GFunc)g_object_unref, NULL);
+            g_list_free(icons);
+        }
+    }
     main_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_title(GTK_WINDOW(main_window), "GTK64");
     gtk_window_set_default_size(GTK_WINDOW(main_window), 760, 480);

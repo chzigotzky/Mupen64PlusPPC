@@ -211,6 +211,10 @@ Er wird nach `bin/gtk64` installiert, dazu ein Menüeintrag `share/applications/
 - **Settings:** Paths (Programm, optional Kern-Bibliothek, Plugins, Data, ROM Directories), Emulation
   (Pure/Cached Interpreter, Dynamic Recompiler), Graphics (Fullscreen, Resolution), Plugins (Video, Audio,
   Input, RSP), Sound (`SDL_AUDIODRIVER`, Resampler, Puffergrößen).
+- Mit GLideN64 als Video-Plugin setzt GTK64 automatisch `MESA_GL_VERSION_OVERRIDE=3.3` und
+  `MESA_GLSL_VERSION_OVERRIDE=330`.
+- Das Logo (`gtk64/gtk64.png`) ist eingebettet (`gtk64_logo.h`, neu erzeugen mit `make -C gtk64 logo`) und
+  wird nach `share/pixmaps/gtk64.png` installiert.
 - Liegt `gtk64` im selben `bin/` wie `mupen64plus`, sind die Pfade beim ersten Start schon richtig gesetzt.
   Voreinstellungen: Dynamic Recompiler, Rice, `alsa`, `trivial`, 8192/32768/4096.
 - Einstellungen: `~/.config/gtk64/gtk64.conf`, Ausgabe des letzten Laufs: `~/.config/gtk64/last-run.log`.
