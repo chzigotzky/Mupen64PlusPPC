@@ -973,7 +973,9 @@ static void pd_zcopy ()
   for (wxUint16 x=0; x<width; x++)
   {
     c = ptr_src[x];
+#if !defined(M64P_BIG_ENDIAN)
     c = ((c<<8)&0xFF00) | (c >> 8);
+#endif
     ptr_dst[SHORTADDR(ul_x+x)] = c;
     //      FRDP("dst[%d]=%04x \n", SHORTADDR(x + ul_x), c);
   }
@@ -1001,8 +1003,8 @@ static void rdp_texrect()
   if (!rdp.LLE)
   {
     wxUint32 a = rdp.pc[rdp.pc_i];
-    wxUint8 cmdHalf1 = gfx.RDRAM[a+3];
-    wxUint8 cmdHalf2 = gfx.RDRAM[a+11];
+    wxUint8 cmdHalf1 = gfx.RDRAM[BYTEADDR(a)];
+    wxUint8 cmdHalf2 = gfx.RDRAM[BYTEADDR(a+8)];
     a >>= 2;
     if ((cmdHalf1 == 0xE1 && cmdHalf2 == 0xF1) || (cmdHalf1 == 0xB4 && cmdHalf2 == 0xB3) || (cmdHalf1 == 0xB3 && cmdHalf2 == 0xB2))
     {
@@ -1844,7 +1846,7 @@ void setTBufTex(wxUint16 t_mem, wxUint32 cnt)
     } else {
       FRDP("rdp.aTBuffTex[%d]=0\n", i);
     }
-    if ((rdp.aTBuffTex[i] == 0 && rdp.aTBuffTex[SHORTADDR(i)] != pTbufTex) || (rdp.aTBuffTex[i] && rdp.aTBuffTex[i]->t_mem >= t_mem && rdp.aTBuffTex[i]->t_mem < t_mem + cnt))
+    if ((rdp.aTBuffTex[i] == 0 && rdp.aTBuffTex[i^1] != pTbufTex) || (rdp.aTBuffTex[i] && rdp.aTBuffTex[i]->t_mem >= t_mem && rdp.aTBuffTex[i]->t_mem < t_mem + cnt))
     {
       if (pTbufTex)
       {
@@ -1909,7 +1911,7 @@ static inline void loadBlock(uint32_t *src, uint32_t *dst, uint32_t off, int dxt
     while ( v9 );
     v12 = *v11;
     v7 = v11 + 1;
-    *v5 = bswap32(v12);
+    *v5 = TMEM32(v12);
     ++v5;
     v6 = cnt - 1;
     if ( cnt != 1 )
@@ -1917,8 +1919,8 @@ static inline void loadBlock(uint32_t *src, uint32_t *dst, uint32_t off, int dxt
 LABEL_23:
       do
       {
-        *v5 = bswap32(*v7);
-        v5[1] = bswap32(v7[1]);
+        *v5 = TMEM32(*v7);
+        v5[1] = TMEM32(v7[1]);
         v7 += 2;
         v5 += 2;
         --v6;
@@ -2163,7 +2165,7 @@ static inline void loadTile(uint32_t *src, uint32_t *dst, int width, int height,
       while ( v15 );
       v18 = *v17;
       v13 = v17 + 1;
-      *v7 = bswap32(v18);
+      *v7 = TMEM32(v18);
       ++v7;
       --v8;
       if ( v8 )
@@ -2171,8 +2173,8 @@ static inline void loadTile(uint32_t *src, uint32_t *dst, int width, int height,
 LABEL_20:
         do
         {
-          *v7 = bswap32(*v13);
-          v7[1] = bswap32(v13[1]);
+          *v7 = TMEM32(*v13);
+          v7[1] = TMEM32(v13[1]);
           v13 += 2;
           v7 += 2;
           --v8;

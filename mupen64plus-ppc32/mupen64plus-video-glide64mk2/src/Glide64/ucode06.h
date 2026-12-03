@@ -1274,8 +1274,13 @@ static void uc6_DrawYUVImageToFrameBuffer(wxUint16 ul_x, wxUint16 ul_y, wxUint16
         wxUint8 v  = (wxUint8)(t>>8)&0xFF;
         wxUint8 y1 = (wxUint8)(t>>16)&0xFF;
         wxUint8 u  = (wxUint8)(t>>24)&0xFF;
+#if defined(M64P_BIG_ENDIAN)
+        *(dst++) = uc6_yuv_to_rgba(y1, u, v);
+        *(dst++) = uc6_yuv_to_rgba(y0, u, v);
+#else
         *(dst++) = uc6_yuv_to_rgba(y0, u, v);
         *(dst++) = uc6_yuv_to_rgba(y1, u, v);
+#endif
       }
     }
     dst += rdp.ci_width - 16;

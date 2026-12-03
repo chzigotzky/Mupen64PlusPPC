@@ -1,0 +1,1115 @@
+diff --git a/projects/unix/Makefile b/projects/unix/Makefile
+index f8149bb..23ddadc 100644
+--- a/projects/unix/Makefile
++++ b/projects/unix/Makefile
+@@ -171,6 +171,10 @@ endif
+ ifeq ($(BIG_ENDIAN), 1)
+   CFLAGS += -DM64P_BIG_ENDIAN
+ endif
++# vertex normals and light directions are read through plain "char"
++ifeq ($(CPU), PPC)
++  CFLAGS += -fsigned-char
++endif
+ 
+ # tweak flags for 32-bit build on 64-bit system
+ ifeq ($(ARCH_DETECTED), 64BITS_32)
+diff --git a/src/Glide64/Main.cpp b/src/Glide64/Main.cpp
+index 7c09722..567ea0f 100644
+--- a/src/Glide64/Main.cpp
++++ b/src/Glide64/Main.cpp
+@@ -998,7 +998,7 @@ void guLoadTextures ()
+ #ifdef __VISUALC__
+     cur = _byteswap_ulong(~*(data++));
+ #else
+-    cur = ~*(data++);
++    cur = ~LE32(*data); data++;
+     cur = ((cur&0xFF)<<24)|(((cur>>8)&0xFF)<<16)|(((cur>>16)&0xFF)<<8)|((cur>>24)&0xFF);
+ #endif
+ 
+@@ -1033,7 +1033,7 @@ void guLoadTextures ()
+   // Conversion: [16-bit 1555 (swapped) --> 16-bit 1555]
+   for (i=0; i<0x200; i++)
+   {
+-    cur = *(data++);
++    cur = LE32(*data); data++;
+     *(tex16++) = (wxUint16)(((cur&0x000000FF)<<8)|((cur&0x0000FF00)>>8));
+     *(tex16++) = (wxUint16)(((cur&0x00FF0000)>>8)|((cur&0xFF000000)>>24));
+   }
+diff --git a/src/Glide64/TexConv.h b/src/Glide64/TexConv.h
+index 9bb1729..916edf9 100644
+--- a/src/Glide64/TexConv.h
++++ b/src/Glide64/TexConv.h
+@@ -96,11 +96,11 @@ static inline void texConv_AI44_ARGB4444(uint8_t *src, uint8_t *dst, int size)
+   v5 = size;
+   do
+   {
+-    v6 = *v3;
++    v6 = LE32(*v3);
+     ++v3;
+-    *v4 = ((((uint16_t)v6 << 8) & 0xFF00 & 0xF00u) >> 8) | ((((uint16_t)v6 << 8) & 0xFF00 & 0xF00u) >> 4) | (uint16_t)(((uint16_t)v6 << 8) & 0xFF00) | (((v6 << 16) & 0xF000000) >> 8) | (((v6 << 16) & 0xF000000) >> 4) | ((v6 << 16) & 0xFF000000);
++    *v4 = TEX2X16(((((uint16_t)v6 << 8) & 0xFF00 & 0xF00u) >> 8) | ((((uint16_t)v6 << 8) & 0xFF00 & 0xF00u) >> 4) | (uint16_t)(((uint16_t)v6 << 8) & 0xFF00) | (((v6 << 16) & 0xF000000) >> 8) | (((v6 << 16) & 0xF000000) >> 4) | ((v6 << 16) & 0xFF000000));
+     v7 = v4 + 1;
+-    *v7 = (((v6 >> 8) & 0xF00) >> 8) | (((v6 >> 8) & 0xF00) >> 4) | ((v6 >> 8) & 0xFF00) | ((v6 & 0xF000000) >> 8) | ((v6 & 0xF000000) >> 4) | (v6 & 0xFF000000);
++    *v7 = TEX2X16((((v6 >> 8) & 0xF00) >> 8) | (((v6 >> 8) & 0xF00) >> 4) | ((v6 >> 8) & 0xFF00) | ((v6 & 0xF000000) >> 8) | ((v6 & 0xF000000) >> 4) | (v6 & 0xFF000000));
+     v4 = v7 + 1;
+     --v5;
+   }
+@@ -121,12 +121,12 @@ static inline void texConv_A8_ARGB4444(uint8_t *src, uint8_t *dst, int size)
+   v5 = size;
+   do
+   {
+-    v6 = *v3;
++    v6 = LE32(*v3);
+     ++v3;
+     v7 = v6;
+-    *v4 = ((v6 & 0xF0) << 8 >> 12) | (uint8_t)(v6 & 0xF0) | (16 * (uint8_t)(v6 & 0xF0) & 0xFFFFFFF) | ((uint8_t)(v6 & 0xF0) << 8) | (16 * (uint16_t)(v6 & 0xF000) & 0xFFFFF) | (((uint16_t)(v6 & 0xF000) << 8) & 0xFFFFFF) | (((uint16_t)(v6 & 0xF000) << 12) & 0xFFFFFFF) | ((uint16_t)(v6 & 0xF000) << 16);
++    *v4 = TEX2X16(((v6 & 0xF0) << 8 >> 12) | (uint8_t)(v6 & 0xF0) | (16 * (uint8_t)(v6 & 0xF0) & 0xFFFFFFF) | ((uint8_t)(v6 & 0xF0) << 8) | (16 * (uint16_t)(v6 & 0xF000) & 0xFFFFF) | (((uint16_t)(v6 & 0xF000) << 8) & 0xFFFFFF) | (((uint16_t)(v6 & 0xF000) << 12) & 0xFFFFFFF) | ((uint16_t)(v6 & 0xF000) << 16));
+     v8 = v4 + 1;
+-    *v8 = ((v7 & 0xF00000) >> 20) | ((v7 & 0xF00000) >> 16) | ((v7 & 0xF00000) >> 12) | ((v7 & 0xF00000) >> 8) | ((v6 & 0xF0000000) >> 12) | ((v6 & 0xF0000000) >> 8) | ((v6 & 0xF0000000) >> 4) | (v6 & 0xF0000000);
++    *v8 = TEX2X16(((v7 & 0xF00000) >> 20) | ((v7 & 0xF00000) >> 16) | ((v7 & 0xF00000) >> 12) | ((v7 & 0xF00000) >> 8) | ((v6 & 0xF0000000) >> 12) | ((v6 & 0xF0000000) >> 8) | ((v6 & 0xF0000000) >> 4) | (v6 & 0xF0000000));
+     v4 = v8 + 1;
+     --v5;
+   }
+diff --git a/src/Glide64/TexLoad16b.h b/src/Glide64/TexLoad16b.h
+index d5aeada..bf7bebb 100644
+--- a/src/Glide64/TexLoad16b.h
++++ b/src/Glide64/TexLoad16b.h
+@@ -62,16 +62,16 @@ static inline void load16bRGBA(uint8_t *src, uint8_t *dst, int wid_64, int heigh
+     v9 = wid_64;
+     do
+     {
+-      v10 = bswap32(*v6);
+-      v11 = bswap32(v6[1]);
++      v10 = TMEM32(*v6);
++      v11 = TMEM32(v6[1]);
+       ALOWORD(v10) = __ROR__((uint16_t)v10, 1);
+       ALOWORD(v11) = __ROR__((uint16_t)v11, 1);
+       v10 = __ROR__(v10, 16);
+       v11 = __ROR__(v11, 16);
+       ALOWORD(v10) = __ROR__((uint16_t)v10, 1);
+       ALOWORD(v11) = __ROR__((uint16_t)v11, 1);
+-      *v7 = v10;
+-      v7[1] = v11;
++      *v7 = TEX2X16(v10);
++      v7[1] = TEX2X16(v11);
+       v6 += 2;
+       v7 += 2;
+       --v9;
+@@ -85,16 +85,16 @@ static inline void load16bRGBA(uint8_t *src, uint8_t *dst, int wid_64, int heigh
+     v14 = wid_64;
+     do
+     {
+-      v15 = bswap32(v12[1]);
+-      v16 = bswap32(*v12);
++      v15 = TMEM32(v12[1]);
++      v16 = TMEM32(*v12);
+       ALOWORD(v15) = __ROR__((uint16_t)v15, 1);
+       ALOWORD(v16) = __ROR__((uint16_t)v16, 1);
+       v15 = __ROR__(v15, 16);
+       v16 = __ROR__(v16, 16);
+       ALOWORD(v15) = __ROR__((uint16_t)v15, 1);
+       ALOWORD(v16) = __ROR__((uint16_t)v16, 1);
+-      *v13 = v15;
+-      v13[1] = v16;
++      *v13 = TEX2X16(v15);
++      v13[1] = TEX2X16(v16);
+       v12 += 2;
+       v13 += 2;
+       --v14;
+@@ -131,8 +131,8 @@ static inline void load16bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v10 = v6[1];
+-      *v7 = *v6;
+-      v7[1] = v10;
++      *v7 = IA2X16(*v6);
++      v7[1] = IA2X16(v10);
+       v6 += 2;
+       v7 += 2;
+       --v9;
+@@ -147,8 +147,8 @@ static inline void load16bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v14 = *v11;
+-      *v12 = v11[1];
+-      v12[1] = v14;
++      *v12 = IA2X16(v11[1]);
++      v12[1] = IA2X16(v14);
+       v11 += 2;
+       v12 += 2;
+       --v13;
+diff --git a/src/Glide64/TexLoad4b.h b/src/Glide64/TexLoad4b.h
+index 58296fb..c2418ad 100644
+--- a/src/Glide64/TexLoad4b.h
++++ b/src/Glide64/TexLoad4b.h
+@@ -72,49 +72,49 @@ static inline void load4bCI(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v11 = v10;
+-      v12 = bswap32(*(uint32_t *)v7);
++      v12 = TMEM32(*(uint32_t *)v7);
+       v13 = v7 + 4;
+       ALOWORD(v10) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 23) & 0x1E)), 1);
+       v14 = v10 << 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 27) & 0x1E)), 1);
+-      *(uint32_t *)v8 = v14;
++      *(uint32_t *)v8 = TEX2X16(v14);
+       v15 = (uint32_t *)(v8 + 4);
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 15) & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 19) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 7) & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 11) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v12 & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 3) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+-      v16 = bswap32(*(uint32_t *)v13);
++      v16 = TMEM32(*(uint32_t *)v13);
+       v7 = v13 + 4;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 23) & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 27) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 15) & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 19) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 7) & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 11) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v16 & 0x1E)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 3) & 0x1E)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       v8 = (uint8_t *)(v15 + 1);
+       v10 = v11 - 1;
+     }
+@@ -128,48 +128,48 @@ static inline void load4bCI(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v20 = v19;
+-      v21 = bswap32(*((uint32_t *)v17 + 1));
++      v21 = TMEM32(*((uint32_t *)v17 + 1));
+       ALOWORD(v19) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 23) & 0x1E)), 1);
+       v22 = v19 << 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 27) & 0x1E)), 1);
+-      *v18 = v22;
++      *v18 = TEX2X16(v22);
+       v23 = v18 + 1;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 15) & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 19) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 7) & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 11) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v21 & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 3) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+-      v24 = bswap32(*(uint32_t *)v17);
++      v24 = TMEM32(*(uint32_t *)v17);
+       v17 = &src[((uintptr_t)v17 + 8 - (uintptr_t)src) & 0x7FF];
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 23) & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 27) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 15) & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 19) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 7) & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 11) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v24 & 0x1E)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 3) & 0x1E)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       v18 = v23 + 1;
+       v19 = v20 - 1;
+     }
+@@ -214,49 +214,49 @@ static inline void load4bIAPal(uint8_t *src, uint8_t *dst, int wid_64, int heigh
+     do
+     {
+       v11 = v10;
+-      v12 = bswap32(*(uint32_t *)v7);
++      v12 = TMEM32(*(uint32_t *)v7);
+       v13 = (uint32_t *)(v7 + 4);
+       ALOWORD(v10) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 23) & 0x1E)), 8);
+       v14 = v10 << 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 27) & 0x1E)), 8);
+-      *v8 = v14;
++      *v8 = TEX2X16(v14);
+       v15 = v8 + 1;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 15) & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 19) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 7) & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 11) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v12 & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 3) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+-      v16 = bswap32(*v13);
++      v16 = TMEM32(*v13);
+       v7 = (uint8_t *)(v13 + 1);
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 23) & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 27) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 15) & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 19) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 7) & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 11) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v16 & 0x1E)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 3) & 0x1E)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       v8 = v15 + 1;
+       v10 = v11 - 1;
+     }
+@@ -270,48 +270,48 @@ static inline void load4bIAPal(uint8_t *src, uint8_t *dst, int wid_64, int heigh
+     do
+     {
+       v20 = v19;
+-      v21 = bswap32(*((uint32_t *)v17 + 1));
++      v21 = TMEM32(*((uint32_t *)v17 + 1));
+       ALOWORD(v19) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 23) & 0x1E)), 8);
+       v22 = v19 << 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 27) & 0x1E)), 8);
+-      *v18 = v22;
++      *v18 = TEX2X16(v22);
+       v23 = v18 + 1;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 15) & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 19) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 7) & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 11) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v21 & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 3) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+-      v24 = bswap32(*(uint32_t *)v17);
++      v24 = TMEM32(*(uint32_t *)v17);
+       v17 = &src[((uintptr_t)v17 + 8 - (uintptr_t)src) & 0x7FF];
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 23) & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 27) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 15) & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 19) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 7) & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 11) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint8_t)v24 & 0x1E)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 3) & 0x1E)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       v18 = v23 + 1;
+       v19 = v20 - 1;
+     }
+@@ -389,7 +389,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v10 = v9;
+-      v11 = bswap32(*v6);
++      v11 = TMEM32(*v6);
+       v12 = v6 + 1;
+       v13 = v11;
+       v14 = (8 * (v11 & 0x100000)) | (4 * (v11 & 0x100000)) | (2 * (v11 & 0x100000)) | (v11 & 0x100000) | ((((v11 >> 16) & 0xE00) >> 3) & 0x100) | ((v11 >> 16) & 0xE00) | (8 * ((v11 >> 12) & 0x1000)) | (4 * ((v11 >> 12) & 0x1000)) | (2 * ((v11 >> 12) & 0x1000)) | ((v11 >> 12) & 0x1000) | ((((v11 >> 28) & 0xE) >> 3)) | ((v11 >> 28) & 0xE) | (8 * ((v11 >> 24) & 0x10)) | (4 * ((v11 >> 24) & 0x10)) | (2 * ((v11 >> 24) & 0x10)) | ((v11 >> 24) & 0x10);
+@@ -397,7 +397,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v11 &= 0xE0000u;
+       v15 = v11 | v14;
+       v11 >>= 3;
+-      *v7 = ((((v13 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v13 << 8) & 0xE000000) | (8 * ((v13 << 12) & 0x10000000)) | (4 * ((v13 << 12) & 0x10000000)) | (2 * ((v13 << 12) & 0x10000000)) | ((v13 << 12) & 0x10000000) | (v11 & 0x10000) | v15;
++      *v7 = TEX4X8(((((v13 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v13 << 8) & 0xE000000) | (8 * ((v13 << 12) & 0x10000000)) | (4 * ((v13 << 12) & 0x10000000)) | (2 * ((v13 << 12) & 0x10000000)) | ((v13 << 12) & 0x10000000) | (v11 & 0x10000) | v15);
+       v16 = v7 + 1;
+       v17 = 16 * (uint16_t)v13 & 0x1000;
+       v18 = (((v13 & 0xE00) >> 3) & 0x100) | (v13 & 0xE00) | (8 * v17) | (4 * v17) | (2 * v17) | (v17) | ((((v13 >> 12) & 0xE) >> 3)) | ((v13 >> 12) & 0xE) | (8 * ((v13 >> 8) & 0x10)) | (4 * ((v13 >> 8) & 0x10)) | (2 * ((v13 >> 8) & 0x10)) | ((v13 >> 8) & 0x10);
+@@ -407,9 +407,9 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v21 &= 0xE0000u;
+       v22 = v21 | v20;
+       v21 >>= 3;
+-      *v16 = ((((v13 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v13 << 24) & 0xE000000) | (8 * ((v13 << 28) & 0x10000000)) | (4 * ((v13 << 28) & 0x10000000)) | (2 * ((v13 << 28) & 0x10000000)) | ((v13 << 28) & 0x10000000) | (v21 & 0x10000) | v22;
++      *v16 = TEX4X8(((((v13 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v13 << 24) & 0xE000000) | (8 * ((v13 << 28) & 0x10000000)) | (4 * ((v13 << 28) & 0x10000000)) | (2 * ((v13 << 28) & 0x10000000)) | ((v13 << 28) & 0x10000000) | (v21 & 0x10000) | v22);
+       ++v16;
+-      v23 = bswap32(*v12);
++      v23 = TMEM32(*v12);
+       v6 = v12 + 1;
+       v24 = v23;
+       v25 = (8 * (v23 & 0x100000)) | (4 * (v23 & 0x100000)) | (2 * (v23 & 0x100000)) | (v23 & 0x100000) | ((((v23 >> 16) & 0xE00) >> 3) & 0x100) | ((v23 >> 16) & 0xE00) | (8 * ((v23 >> 12) & 0x1000)) | (4 * ((v23 >> 12) & 0x1000)) | (2 * ((v23 >> 12) & 0x1000)) | ((v23 >> 12) & 0x1000) | (((v23 >> 28) & 0xE) >> 3) | ((v23 >> 28) & 0xE) | (8 * ((v23 >> 24) & 0x10)) | (4 * ((v23 >> 24) & 0x10)) | (2 * ((v23 >> 24) & 0x10)) | ((v23 >> 24) & 0x10);
+@@ -417,7 +417,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v23 &= 0xE0000u;
+       v26 = v23 | v25;
+       v23 >>= 3;
+-      *v16 = ((((v24 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v24 << 8) & 0xE000000) | (8 * ((v24 << 12) & 0x10000000)) | (4 * ((v24 << 12) & 0x10000000)) | (2 * ((v24 << 12) & 0x10000000)) | ((v24 << 12) & 0x10000000) | (v23 & 0x10000) | (v26);
++      *v16 = TEX4X8(((((v24 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v24 << 8) & 0xE000000) | (8 * ((v24 << 12) & 0x10000000)) | (4 * ((v24 << 12) & 0x10000000)) | (2 * ((v24 << 12) & 0x10000000)) | ((v24 << 12) & 0x10000000) | (v23 & 0x10000) | (v26));
+       ++v16;
+       v27 = 16 * (uint16_t)v24 & 0x1000;
+       v28 = (((v24 & 0xE00) >> 3) & 0x100) | (v24 & 0xE00) | (8 * v27) | (4 * v27) | (2 * v27) | (v27) | ((((v24 >> 12) & 0xE) >> 3)) | ((v24 >> 12) & 0xE) | (8 * ((v24 >> 8) & 0x10)) | (4 * ((v24 >> 8) & 0x10)) | (2 * ((v24 >> 8) & 0x10)) | ((v24 >> 8) & 0x10);
+@@ -427,7 +427,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v31 &= 0xE0000u;
+       v32 = v31 | v30;
+       v31 >>= 3;
+-      *v16 = ((((v24 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v24 << 24) & 0xE000000) | (8 * ((v24 << 28) & 0x10000000)) | (4 * ((v24 << 28) & 0x10000000)) | (2 * ((v24 << 28) & 0x10000000)) | ((v24 << 28) & 0x10000000) | (v31 & 0x10000) | v32;
++      *v16 = TEX4X8(((((v24 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v24 << 24) & 0xE000000) | (8 * ((v24 << 28) & 0x10000000)) | (4 * ((v24 << 28) & 0x10000000)) | (2 * ((v24 << 28) & 0x10000000)) | ((v24 << 28) & 0x10000000) | (v31 & 0x10000) | v32);
+       v7 = v16 + 1;
+       v9 = v10 - 1;
+     }
+@@ -441,12 +441,12 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v36 = v35;
+-      v37 = bswap32(v33[1]);
++      v37 = TMEM32(v33[1]);
+       v38 = v37 >> 4;
+       v38 &= 0xE0000u;
+       v39 = v38 | (8 * (v37 & 0x100000)) | (4 * (v37 & 0x100000)) | (2 * (v37 & 0x100000)) | (v37 & 0x100000) | ((((v37 >> 16) & 0xE00) >> 3) & 0x100) | ((v37 >> 16) & 0xE00) | (8 * ((v37 >> 12) & 0x1000)) | (4 * ((v37 >> 12) & 0x1000)) | (2 * ((v37 >> 12) & 0x1000)) | ((v37 >> 12) & 0x1000) | (((v37 >> 28) & 0xE) >> 3) | ((v37 >> 28) & 0xE) | (8 * ((v37 >> 24) & 0x10)) | (4 * ((v37 >> 24) & 0x10)) | (2 * ((v37 >> 24) & 0x10)) | ((v37 >> 24) & 0x10);
+       v38 >>= 3;
+-      *v34 = ((((v37 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v37 << 8) & 0xE000000) | (8 * ((v37 << 12) & 0x10000000)) | (4 * ((v37 << 12) & 0x10000000)) | (2 * ((v37 << 12) & 0x10000000)) | ((v37 << 12) & 0x10000000) | (v38 & 0x10000) | v39;
++      *v34 = TEX4X8(((((v37 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v37 << 8) & 0xE000000) | (8 * ((v37 << 12) & 0x10000000)) | (4 * ((v37 << 12) & 0x10000000)) | (2 * ((v37 << 12) & 0x10000000)) | ((v37 << 12) & 0x10000000) | (v38 & 0x10000) | v39);
+       v40 = v34 + 1;
+       v41 = 16 * (uint16_t)v37 & 0x1000;
+       v42 = (((v37 & 0xE00) >> 3) & 0x100) | (v37 & 0xE00) | (8 * v41) | (4 * v41) | (2 * v41) | v41 | (((v37 >> 12) & 0xE) >> 3) | ((v37 >> 12) & 0xE) | (8 * ((v37 >> 8) & 0x10)) | (4 * ((v37 >> 8) & 0x10)) | (2 * ((v37 >> 8) & 0x10)) | ((v37 >> 8) & 0x10);
+@@ -456,9 +456,9 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v45 &= 0xE0000u;
+       v46 = v45 | v44;
+       v45 >>= 3;
+-      *v40 = ((((v37 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v37 << 24) & 0xE000000) | (8 * ((v37 << 28) & 0x10000000)) | (4 * ((v37 << 28) & 0x10000000)) | (2 * ((v37 << 28) & 0x10000000)) | ((v37 << 28) & 0x10000000) | (v45 & 0x10000) | v46;
++      *v40 = TEX4X8(((((v37 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v37 << 24) & 0xE000000) | (8 * ((v37 << 28) & 0x10000000)) | (4 * ((v37 << 28) & 0x10000000)) | (2 * ((v37 << 28) & 0x10000000)) | ((v37 << 28) & 0x10000000) | (v45 & 0x10000) | v46);
+       ++v40;
+-      v47 = bswap32(*v33);
++      v47 = TMEM32(*v33);
+       v33 += 2;
+       v48 = v47;
+       v49 = (8 * (v47 & 0x100000)) | (4 * (v47 & 0x100000)) | (2 * (v47 & 0x100000)) | (v47 & 0x100000) | ((((v47 >> 16) & 0xE00) >> 3) & 0x100) | ((v47 >> 16) & 0xE00) | (8 * ((v47 >> 12) & 0x1000)) | (4 * ((v47 >> 12) & 0x1000)) | (2 * ((v47 >> 12) & 0x1000)) | ((v47 >> 12) & 0x1000) | (((v47 >> 28) & 0xE) >> 3) | ((v47 >> 28) & 0xE) | (8 * ((v47 >> 24) & 0x10)) | (4 * ((v47 >> 24) & 0x10)) | (2 * ((v47 >> 24) & 0x10)) | ((v47 >> 24) & 0x10);
+@@ -466,7 +466,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v47 &= 0xE0000u;
+       v50 = v47 | v49;
+       v47 >>= 3;
+-      *v40 = ((((v48 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v48 << 8) & 0xE000000) | (8 * ((v48 << 12) & 0x10000000)) | (4 * ((v48 << 12) & 0x10000000)) | (2 * ((v48 << 12) & 0x10000000)) | ((v48 << 12) & 0x10000000) | (v47 & 0x10000) | v50;
++      *v40 = TEX4X8(((((v48 << 8) & 0xE000000) >> 3) & 0x1000000) | ((v48 << 8) & 0xE000000) | (8 * ((v48 << 12) & 0x10000000)) | (4 * ((v48 << 12) & 0x10000000)) | (2 * ((v48 << 12) & 0x10000000)) | ((v48 << 12) & 0x10000000) | (v47 & 0x10000) | v50);
+       ++v40;
+       v51 = 16 * (uint16_t)v48 & 0x1000;
+       v52 = (((v48 & 0xE00) >> 3) & 0x100) | (v48 & 0xE00) | (8 * v51) | (4 * v51) | (2 * v51) | v51 | (((v48 >> 12) & 0xE) >> 3) | ((v48 >> 12) & 0xE) | (8 * ((v48 >> 8) & 0x10)) | (4 * ((v48 >> 8) & 0x10)) | (2 * ((v48 >> 8) & 0x10)) | ((v48 >> 8) & 0x10);
+@@ -476,7 +476,7 @@ static inline void load4bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
+       v55 &= 0xE0000u;
+       v56 = v55 | v54;
+       v55 >>= 3;
+-      *v40 = ((((v48 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v48 << 24) & 0xE000000) | (8 * ((v48 << 28) & 0x10000000)) | (4 * ((v48 << 28) & 0x10000000)) | (2 * ((v48 << 28) & 0x10000000)) | ((v48 << 28) & 0x10000000) | (v55 & 0x10000) | v56;
++      *v40 = TEX4X8(((((v48 << 24) & 0xE000000) >> 3) & 0x1000000) | ((v48 << 24) & 0xE000000) | (8 * ((v48 << 28) & 0x10000000)) | (4 * ((v48 << 28) & 0x10000000)) | (2 * ((v48 << 28) & 0x10000000)) | ((v48 << 28) & 0x10000000) | (v55 & 0x10000) | v56);
+       v34 = v40 + 1;
+       v35 = v36 - 1;
+     }
+@@ -530,25 +530,25 @@ static inline void load4bI(uint8_t *src, uint8_t *dst, int wid_64, int height, i
+     do
+     {
+       v10 = v9;
+-      v11 = bswap32(*v6);
++      v11 = TMEM32(*v6);
+       v12 = v6 + 1;
+       v13 = v11;
+       v14 = (16 * ((v11 >> 16) & 0xF00)) | ((v11 >> 16) & 0xF00) | (16 * (v11 >> 28)) | (v11 >> 28);
+       v11 >>= 4;
+-      *v7 = (16 * ((v13 << 8) & 0xF000000)) | ((v13 << 8) & 0xF000000) | (16 * (v11 & 0xF0000)) | (v11 & 0xF0000) | v14;
++      *v7 = TEX4X8((16 * ((v13 << 8) & 0xF000000)) | ((v13 << 8) & 0xF000000) | (16 * (v11 & 0xF0000)) | (v11 & 0xF0000) | v14);
+       v15 = v7 + 1;
+       v16 = v13 << 12;
+-      *v15 = (16 * ((v13 << 24) & 0xF000000)) | ((v13 << 24) & 0xF000000) | (16 * (v16 & 0xF0000)) | (v16 & 0xF0000) | (16 * (v13 & 0xF00)) | (v13 & 0xF00) | (16 * ((uint16_t)v13 >> 12)) | ((uint16_t)v13 >> 12);
++      *v15 = TEX4X8((16 * ((v13 << 24) & 0xF000000)) | ((v13 << 24) & 0xF000000) | (16 * (v16 & 0xF0000)) | (v16 & 0xF0000) | (16 * (v13 & 0xF00)) | (v13 & 0xF00) | (16 * ((uint16_t)v13 >> 12)) | ((uint16_t)v13 >> 12));
+       ++v15;
+-      v17 = bswap32(*v12);
++      v17 = TMEM32(*v12);
+       v6 = v12 + 1;
+       v18 = v17;
+       v19 = (16 * ((v17 >> 16) & 0xF00)) | ((v17 >> 16) & 0xF00) | (16 * (v17 >> 28)) | (v17 >> 28);
+       v17 >>= 4;
+-      *v15 = (16 * ((v18 << 8) & 0xF000000)) | ((v18 << 8) & 0xF000000) | (16 * (v17 & 0xF0000)) | (v17 & 0xF0000) | v19;
++      *v15 = TEX4X8((16 * ((v18 << 8) & 0xF000000)) | ((v18 << 8) & 0xF000000) | (16 * (v17 & 0xF0000)) | (v17 & 0xF0000) | v19);
+       ++v15;
+       v20 = v18 << 12;
+-      *v15 = (16 * ((v18 << 24) & 0xF000000)) | ((v18 << 24) & 0xF000000) | (16 * (v20 & 0xF0000)) | (v20 & 0xF0000) | (16 * (v18 & 0xF00)) | (v18 & 0xF00) | (16 * ((uint16_t)v18 >> 12)) | ((uint16_t)v18 >> 12);
++      *v15 = TEX4X8((16 * ((v18 << 24) & 0xF000000)) | ((v18 << 24) & 0xF000000) | (16 * (v20 & 0xF0000)) | (v20 & 0xF0000) | (16 * (v18 & 0xF00)) | (v18 & 0xF00) | (16 * ((uint16_t)v18 >> 12)) | ((uint16_t)v18 >> 12));
+       v7 = v15 + 1;
+       v9 = v10 - 1;
+     }
+@@ -562,22 +562,22 @@ static inline void load4bI(uint8_t *src, uint8_t *dst, int wid_64, int height, i
+     do
+     {
+       v24 = v23;
+-      v25 = bswap32(v21[1]);
++      v25 = TMEM32(v21[1]);
+       v26 = v25 >> 4;
+-      *v22 = (16 * ((v25 << 8) & 0xF000000)) | ((v25 << 8) & 0xF000000) | (16 * (v26 & 0xF0000)) | (v26 & 0xF0000) | (16 * ((v25 >> 16) & 0xF00)) | ((v25 >> 16) & 0xF00) | (16 * (v25 >> 28)) | (v25 >> 28);
++      *v22 = TEX4X8((16 * ((v25 << 8) & 0xF000000)) | ((v25 << 8) & 0xF000000) | (16 * (v26 & 0xF0000)) | (v26 & 0xF0000) | (16 * ((v25 >> 16) & 0xF00)) | ((v25 >> 16) & 0xF00) | (16 * (v25 >> 28)) | (v25 >> 28));
+       v27 = v22 + 1;
+       v28 = v25 << 12;
+-      *v27 = (16 * ((v25 << 24) & 0xF000000)) | ((v25 << 24) & 0xF000000) | (16 * (v28 & 0xF0000)) | (v28 & 0xF0000) | (16 * (v25 & 0xF00)) | (v25 & 0xF00) | (16 * ((uint16_t)v25 >> 12)) | ((uint16_t)v25 >> 12);
++      *v27 = TEX4X8((16 * ((v25 << 24) & 0xF000000)) | ((v25 << 24) & 0xF000000) | (16 * (v28 & 0xF0000)) | (v28 & 0xF0000) | (16 * (v25 & 0xF00)) | (v25 & 0xF00) | (16 * ((uint16_t)v25 >> 12)) | ((uint16_t)v25 >> 12));
+       ++v27;
+-      v29 = bswap32(*v21);
++      v29 = TMEM32(*v21);
+       v21 += 2;
+       v30 = v29;
+       v31 = (16 * ((v29 >> 16) & 0xF00)) | ((v29 >> 16) & 0xF00) | (16 * (v29 >> 28)) | (v29 >> 28);
+       v29 >>= 4;
+-      *v27 = (16 * ((v30 << 8) & 0xF000000)) | ((v30 << 8) & 0xF000000) | (16 * (v29 & 0xF0000)) | (v29 & 0xF0000) | v31;
++      *v27 = TEX4X8((16 * ((v30 << 8) & 0xF000000)) | ((v30 << 8) & 0xF000000) | (16 * (v29 & 0xF0000)) | (v29 & 0xF0000) | v31);
+       ++v27;
+       v32 = v30 << 12;
+-      *v27 = (16 * ((v30 << 24) & 0xF000000)) | ((v30 << 24) & 0xF000000) | (16 * (v32 & 0xF0000)) | (v32 & 0xF0000) | (16 * (v30 & 0xF00)) | (v30 & 0xF00) | (16 * ((uint16_t)v30 >> 12)) | ((uint16_t)v30 >> 12);
++      *v27 = TEX4X8((16 * ((v30 << 24) & 0xF000000)) | ((v30 << 24) & 0xF000000) | (16 * (v32 & 0xF0000)) | (v32 & 0xF0000) | (16 * (v30 & 0xF00)) | (v30 & 0xF00) | (16 * ((uint16_t)v30 >> 12)) | ((uint16_t)v30 >> 12));
+       v22 = v27 + 1;
+       v23 = v24 - 1;
+     }
+diff --git a/src/Glide64/TexLoad8b.h b/src/Glide64/TexLoad8b.h
+index 85d7358..2d0feb9 100644
+--- a/src/Glide64/TexLoad8b.h
++++ b/src/Glide64/TexLoad8b.h
+@@ -71,29 +71,29 @@ static inline void load8bCI(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v11 = v10;
+-      v12 = bswap32(*(uint32_t *)v7);
++      v12 = TMEM32(*(uint32_t *)v7);
+       v13 = (uint32_t *)(v7 + 4);
+       ALOWORD(v10) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 15) & 0x1FE)), 1);
+       v14 = v10 << 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 23) & 0x1FE)), 1);
+-      *v8 = v14;
++      *v8 = TEX2X16(v14);
+       v15 = v8 + 1;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v12 & 0x1FE)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 7) & 0x1FE)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+-      v16 = bswap32(*v13);
++      v16 = TMEM32(*v13);
+       v7 = (uint8_t *)(v13 + 1);
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 15) & 0x1FE)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 23) & 0x1FE)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v16 & 0x1FE)), 1);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 7) & 0x1FE)), 1);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       v8 = v15 + 1;
+       v10 = v11 - 1;
+     }
+@@ -107,28 +107,28 @@ static inline void load8bCI(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v20 = v19;
+-      v21 = bswap32(v17[1]);
++      v21 = TMEM32(v17[1]);
+       ALOWORD(v19) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 15) & 0x1FE)), 1);
+       v22 = v19 << 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 23) & 0x1FE)), 1);
+-      *v18 = v22;
++      *v18 = TEX2X16(v22);
+       v23 = v18 + 1;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v21 & 0x1FE)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 7) & 0x1FE)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+-      v24 = bswap32(*v17);
++      v24 = TMEM32(*v17);
+       v17 = (uint32_t *)&src[((uintptr_t)v17 + 8 - (uintptr_t)src) & 0x7FF];
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 15) & 0x1FE)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 23) & 0x1FE)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v24 & 0x1FE)), 1);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 7) & 0x1FE)), 1);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       v18 = v23 + 1;
+       v19 = v20 - 1;
+     }
+@@ -173,29 +173,29 @@ static inline void load8bIA8(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v11 = v10;
+-      v12 = bswap32(*v7);
++      v12 = TMEM32(*v7);
+       v13 = v7 + 1;
+       ALOWORD(v10) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 15) & 0x1FE)), 8);
+       v14 = v10 << 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 23) & 0x1FE)), 8);
+-      *v8 = v14;
++      *v8 = TEX2X16(v14);
+       v15 = v8 + 1;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v12 & 0x1FE)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v12 >> 7) & 0x1FE)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+-      v16 = bswap32(*v13);
++      v16 = TMEM32(*v13);
+       v7 = v13 + 1;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 15) & 0x1FE)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 23) & 0x1FE)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       ++v15;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v16 & 0x1FE)), 8);
+       v14 <<= 16;
+       ALOWORD(v14) = __ROR__(*(uint16_t *)((char *)pal + ((v16 >> 7) & 0x1FE)), 8);
+-      *v15 = v14;
++      *v15 = TEX2X16(v14);
+       v8 = v15 + 1;
+       v10 = v11 - 1;
+     }
+@@ -209,28 +209,28 @@ static inline void load8bIA8(uint8_t *src, uint8_t *dst, int wid_64, int height,
+     do
+     {
+       v20 = v19;
+-      v21 = bswap32(v17[1]);
++      v21 = TMEM32(v17[1]);
+       ALOWORD(v19) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 15) & 0x1FE)), 8);
+       v22 = v19 << 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 23) & 0x1FE)), 8);
+-      *v18 = v22;
++      *v18 = TEX2X16(v22);
+       v23 = v18 + 1;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v21 & 0x1FE)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v21 >> 7) & 0x1FE)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+-      v24 = bswap32(*v17);
++      v24 = TMEM32(*v17);
+       v17 += 2;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 15) & 0x1FE)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 23) & 0x1FE)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       ++v23;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + (2 * (uint16_t)v24 & 0x1FE)), 8);
+       v22 <<= 16;
+       ALOWORD(v22) = __ROR__(*(uint16_t *)((char *)pal + ((v24 >> 7) & 0x1FE)), 8);
+-      *v23 = v22;
++      *v23 = TEX2X16(v22);
+       v18 = v23 + 1;
+       v19 = v20 - 1;
+     }
+diff --git a/src/Glide64/Util.cpp b/src/Glide64/Util.cpp
+index 7ec8030..67380fe 100644
+--- a/src/Glide64/Util.cpp
++++ b/src/Glide64/Util.cpp
+@@ -1811,6 +1811,16 @@ void update_scissor ()
+ 
+ typedef struct
+ {
++#if defined(M64P_BIG_ENDIAN)
++  unsigned short	c1_m1a:2;
++  unsigned short	c2_m1a:2;
++  unsigned short	c1_m1b:2;
++  unsigned short	c2_m1b:2;
++  unsigned short	c1_m2a:2;
++  unsigned short	c2_m2a:2;
++  unsigned short	c1_m2b:2;
++  unsigned short	c2_m2b:2;
++#else
+   unsigned int	c2_m2b:2;
+   unsigned int	c1_m2b:2;
+   unsigned int	c2_m2a:2;
+@@ -1819,6 +1829,7 @@ typedef struct
+   unsigned int	c1_m1b:2;
+   unsigned int	c2_m1a:2;
+   unsigned int	c1_m1a:2;
++#endif
+ } rdp_blender_setting;
+ 
+ void update ()
+diff --git a/src/Glide64/Util.h b/src/Glide64/Util.h
+index 73f0475..bb7999b 100644
+--- a/src/Glide64/Util.h
++++ b/src/Glide64/Util.h
+@@ -103,7 +103,28 @@ static inline uint32_t bswap32(uint32_t val)
+ }
+ #endif
+ 
+-#define ALOWORD(x)   (*((uint16_t*)&(x)))   // low word
++// Endian helpers for the texture code. rdp.tmem always holds the N64 (big-endian)
++// byte order. Textures are stored as arrays of native 8/16/32-bit texels.
++//  TMEM32(x)   32-bit word read from tmem -> value (and back)
++//  LE32(x)     32-bit word whose lowest byte is the first one in memory
++//  TEX2X16(x)  store two 16-bit texels, first texel in the low half of x
++//  TEX4X8(x)   store four 8-bit texels, first texel in the low byte of x
++//  IA2X16(x)   two intensity/alpha byte pairs from tmem -> two native A<<8|I texels
++#if defined(M64P_BIG_ENDIAN)
++  #define ALOWORD(x)   (((uint16_t*)&(x))[1])   // low word of a 32-bit variable
++  #define TMEM32(x)    ((uint32_t)(x))
++  #define LE32(x)      bswap32(x)
++  #define TEX2X16(x)   __ROR__((uint32_t)(x), 16)
++  #define TEX4X8(x)    bswap32(x)
++  #define IA2X16(x)    ((((x) & 0x00FF00FF) << 8) | (((x) >> 8) & 0x00FF00FF))
++#else
++  #define ALOWORD(x)   (*((uint16_t*)&(x)))   // low word
++  #define TMEM32(x)    bswap32(x)
++  #define LE32(x)      (x)
++  #define TEX2X16(x)   (x)
++  #define TEX4X8(x)    (x)
++  #define IA2X16(x)    (x)
++#endif
+ 
+ template<class T> static inline T __ROR__(T value, unsigned int count)
+ {
+diff --git a/src/Glide64/rdp.cpp b/src/Glide64/rdp.cpp
+index 9e1040d..6195649 100644
+--- a/src/Glide64/rdp.cpp
++++ b/src/Glide64/rdp.cpp
+@@ -973,7 +973,9 @@ static void pd_zcopy ()
+   for (wxUint16 x=0; x<width; x++)
+   {
+     c = ptr_src[x];
++#if !defined(M64P_BIG_ENDIAN)
+     c = ((c<<8)&0xFF00) | (c >> 8);
++#endif
+     ptr_dst[SHORTADDR(ul_x+x)] = c;
+     //      FRDP("dst[%d]=%04x \n", SHORTADDR(x + ul_x), c);
+   }
+@@ -1001,8 +1003,8 @@ static void rdp_texrect()
+   if (!rdp.LLE)
+   {
+     wxUint32 a = rdp.pc[rdp.pc_i];
+-    wxUint8 cmdHalf1 = gfx.RDRAM[a+3];
+-    wxUint8 cmdHalf2 = gfx.RDRAM[a+11];
++    wxUint8 cmdHalf1 = gfx.RDRAM[BYTEADDR(a)];
++    wxUint8 cmdHalf2 = gfx.RDRAM[BYTEADDR(a+8)];
+     a >>= 2;
+     if ((cmdHalf1 == 0xE1 && cmdHalf2 == 0xF1) || (cmdHalf1 == 0xB4 && cmdHalf2 == 0xB3) || (cmdHalf1 == 0xB3 && cmdHalf2 == 0xB2))
+     {
+@@ -1844,7 +1846,7 @@ void setTBufTex(wxUint16 t_mem, wxUint32 cnt)
+     } else {
+       FRDP("rdp.aTBuffTex[%d]=0\n", i);
+     }
+-    if ((rdp.aTBuffTex[i] == 0 && rdp.aTBuffTex[SHORTADDR(i)] != pTbufTex) || (rdp.aTBuffTex[i] && rdp.aTBuffTex[i]->t_mem >= t_mem && rdp.aTBuffTex[i]->t_mem < t_mem + cnt))
++    if ((rdp.aTBuffTex[i] == 0 && rdp.aTBuffTex[i^1] != pTbufTex) || (rdp.aTBuffTex[i] && rdp.aTBuffTex[i]->t_mem >= t_mem && rdp.aTBuffTex[i]->t_mem < t_mem + cnt))
+     {
+       if (pTbufTex)
+       {
+@@ -1909,7 +1911,7 @@ static inline void loadBlock(uint32_t *src, uint32_t *dst, uint32_t off, int dxt
+     while ( v9 );
+     v12 = *v11;
+     v7 = v11 + 1;
+-    *v5 = bswap32(v12);
++    *v5 = TMEM32(v12);
+     ++v5;
+     v6 = cnt - 1;
+     if ( cnt != 1 )
+@@ -1917,8 +1919,8 @@ static inline void loadBlock(uint32_t *src, uint32_t *dst, uint32_t off, int dxt
+ LABEL_23:
+       do
+       {
+-        *v5 = bswap32(*v7);
+-        v5[1] = bswap32(v7[1]);
++        *v5 = TMEM32(*v7);
++        v5[1] = TMEM32(v7[1]);
+         v7 += 2;
+         v5 += 2;
+         --v6;
+@@ -2163,7 +2165,7 @@ static inline void loadTile(uint32_t *src, uint32_t *dst, int width, int height,
+       while ( v15 );
+       v18 = *v17;
+       v13 = v17 + 1;
+-      *v7 = bswap32(v18);
++      *v7 = TMEM32(v18);
+       ++v7;
+       --v8;
+       if ( v8 )
+@@ -2171,8 +2173,8 @@ static inline void loadTile(uint32_t *src, uint32_t *dst, int width, int height,
+ LABEL_20:
+         do
+         {
+-          *v7 = bswap32(*v13);
+-          v7[1] = bswap32(v13[1]);
++          *v7 = TMEM32(*v13);
++          v7[1] = TMEM32(v13[1]);
+           v13 += 2;
+           v7 += 2;
+           --v8;
+diff --git a/src/Glide64/turbo3D.h b/src/Glide64/turbo3D.h
+index 27e8576..f0f7b63 100644
+--- a/src/Glide64/turbo3D.h
++++ b/src/Glide64/turbo3D.h
+@@ -44,13 +44,28 @@
+ /******************Turbo3D microcode*************************/
+ 
+ struct t3dGlobState {
++#if defined(M64P_BIG_ENDIAN)
++  wxUint16		perspNorm;
++  wxUint16		pad0;
++#else
+   wxUint16		pad0;
+   wxUint16		perspNorm;
++#endif
+   wxUint32		flag;
+   wxUint32		othermode0;
+   wxUint32		othermode1;
+   wxUint32		segBases[16];
+   /* the viewport to use */
++#if defined(M64P_BIG_ENDIAN)
++  short     vsacle0;
++  short     vsacle1;
++  short     vsacle2;
++  short     vsacle3;
++  short     vtrans0;
++  short     vtrans1;
++  short     vtrans2;
++  short     vtrans3;
++#else
+   short     vsacle1;
+   short     vsacle0;
+   short     vsacle3;
+@@ -59,16 +74,24 @@ struct t3dGlobState {
+   short     vtrans0;
+   short     vtrans3;
+   short     vtrans2;
++#endif
+   wxUint32  rdpCmds;
+ };
+ 
+ struct t3dState {
+     wxUint32	renderState;	/* render state */
+     wxUint32	textureState;	/* texture state */
++#if defined(M64P_BIG_ENDIAN)
++    wxUint8	vtxCount;	/* how many verts? */
++    wxUint8	vtxV0;		/* where to load verts? */
++    wxUint8	triCount;	/* how many tris? */
++    wxUint8	flag;
++#else
+     wxUint8	flag;
+     wxUint8	triCount;	/* how many tris? */
+     wxUint8	vtxV0;		/* where to load verts? */
+     wxUint8	vtxCount;	/* how many verts? */
++#endif
+     wxUint32	rdpCmds;	/* ptr (segment address) to RDP DL */
+     wxUint32	othermode0;
+     wxUint32	othermode1;
+@@ -76,7 +99,11 @@ struct t3dState {
+ 
+ 
+ struct t3dTriN{
++#if defined(M64P_BIG_ENDIAN)
++   wxUint8	v0, v1, v2, flag;	/* flag is which one for flat shade */
++#else
+    wxUint8	flag, v2, v1, v0;	/* flag is which one for flat shade */
++#endif
+ };
+ 
+ 
+diff --git a/src/Glide64/ucode05.h b/src/Glide64/ucode05.h
+index f801c98..44425e1 100644
+--- a/src/Glide64/ucode05.h
++++ b/src/Glide64/ucode05.h
+@@ -208,9 +208,9 @@ static void uc5_tridma ()
+   for (int i=0; i<num; i++)
+   {
+     start = i << 4;
+-    v0 = gfx.RDRAM[addr+start];
+-    v1 = gfx.RDRAM[addr+start+1];
+-    v2 = gfx.RDRAM[addr+start+2];
++    v0 = gfx.RDRAM[BYTEADDR((addr+start)^3)];
++    v1 = gfx.RDRAM[BYTEADDR((addr+start+1)^3)];
++    v2 = gfx.RDRAM[BYTEADDR((addr+start+2)^3)];
+ 
+     FRDP("tri #%d - %d, %d, %d\n", rdp.tri_n, v0, v1, v2);
+ 
+@@ -220,7 +220,7 @@ static void uc5_tridma ()
+         &rdp.vtx[v2]
+     };
+ 
+-    flags = gfx.RDRAM[addr+start+3];
++    flags = gfx.RDRAM[BYTEADDR((addr+start+3)^3)];
+ 
+     if (flags & 0x40) { // no cull
+       rdp.flags &= ~CULLMASK;
+@@ -239,12 +239,12 @@ static void uc5_tridma ()
+     }
+     start += 4;
+ 
+-    v[0]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 5] / 32.0f;
+-    v[0]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 4] / 32.0f;
+-    v[1]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 3] / 32.0f;
+-    v[1]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 2] / 32.0f;
+-    v[2]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 1] / 32.0f;
+-    v[2]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 0] / 32.0f;
++    v[0]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 5)^1)] / 32.0f;
++    v[0]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 4)^1)] / 32.0f;
++    v[1]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 3)^1)] / 32.0f;
++    v[1]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 2)^1)] / 32.0f;
++    v[2]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 1)^1)] / 32.0f;
++    v[2]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 0)^1)] / 32.0f;
+ 
+     v[0]->uv_calculated = 0xFFFFFFFF;
+     v[1]->uv_calculated = 0xFFFFFFFF;
+diff --git a/src/Glide64/ucode06.h b/src/Glide64/ucode06.h
+index fd3263c..4b9b3db 100644
+--- a/src/Glide64/ucode06.h
++++ b/src/Glide64/ucode06.h
+@@ -1274,8 +1274,13 @@ static void uc6_DrawYUVImageToFrameBuffer(wxUint16 ul_x, wxUint16 ul_y, wxUint16
+         wxUint8 v  = (wxUint8)(t>>8)&0xFF;
+         wxUint8 y1 = (wxUint8)(t>>16)&0xFF;
+         wxUint8 u  = (wxUint8)(t>>24)&0xFF;
++#if defined(M64P_BIG_ENDIAN)
++        *(dst++) = uc6_yuv_to_rgba(y1, u, v);
++        *(dst++) = uc6_yuv_to_rgba(y0, u, v);
++#else
+         *(dst++) = uc6_yuv_to_rgba(y0, u, v);
+         *(dst++) = uc6_yuv_to_rgba(y1, u, v);
++#endif
+       }
+     }
+     dst += rdp.ci_width - 16;
+diff --git a/src/Glide64/ucode07.h b/src/Glide64/ucode07.h
+index 4d44106..a43b555 100644
+--- a/src/Glide64/ucode07.h
++++ b/src/Glide64/ucode07.h
+@@ -54,6 +54,14 @@ static void uc7_colorbase ()
+ 
+ typedef struct 
+ {
++#if defined(M64P_BIG_ENDIAN)
++	short x;
++	short y;
++	short z;
++	wxUint16 idx;
++	short s;
++	short t;
++#else
+ 	short y;
+ 	short x;
+ 	wxUint16 idx;
+@@ -62,6 +70,7 @@ typedef struct
+ 
+ 	short t;
+ 	short s;
++#endif
+ 
+ } vtx_uc7;
+ 
+@@ -134,16 +143,16 @@ static void uc7_vertex ()
+     if (v->y > v->w) v->scr_off |= 8;
+     if (v->w < 0.1f) v->scr_off |= 16;
+ 
+-	wxUint8 *color = &gfx.RDRAM[pd_col_addr + (vertex->idx & 0xff)];
++	const wxUint32 color = pd_col_addr + (vertex->idx & 0xff);
+ 
+-    v->a = color[0];
++    v->a = gfx.RDRAM[BYTEADDR(color+3)];
+ 	CalculateFog (v);
+ 
+     if (rdp.geom_mode & 0x00020000)
+     {
+-      v->vec[0] = (char)color[3];
+-      v->vec[1] = (char)color[2];
+-      v->vec[2] = (char)color[1];
++      v->vec[0] = (char)gfx.RDRAM[BYTEADDR(color+0)];
++      v->vec[1] = (char)gfx.RDRAM[BYTEADDR(color+1)];
++      v->vec[2] = (char)gfx.RDRAM[BYTEADDR(color+2)];
+ 
+       if (rdp.geom_mode & 0x80000) 
+       {
+@@ -166,9 +175,9 @@ static void uc7_vertex ()
+     }
+     else
+     {
+-      v->r = color[3];
+-      v->g = color[2];
+-      v->b = color[1];
++      v->r = gfx.RDRAM[BYTEADDR(color+0)];
++      v->g = gfx.RDRAM[BYTEADDR(color+1)];
++      v->b = gfx.RDRAM[BYTEADDR(color+2)];
+     }
+ #ifdef EXTREME_LOGGING
+     FRDP ("v%d - x: %f, y: %f, z: %f, w: %f, u: %f, v: %f\n", i>>4, v->x, v->y, v->z, v->w, v->ou, v->ov);
+diff --git a/src/Glide64/ucode09.h b/src/Glide64/ucode09.h
+index 30ba46c..e4ef898 100644
+--- a/src/Glide64/ucode09.h
++++ b/src/Glide64/ucode09.h
+@@ -67,7 +67,7 @@ static int Calc_invw (int w) {
+ 	} else {
+ 		if (Result.W < 0) {
+ 			neg = TRUE;
+-			if (Result.UHW[1] == 0xFFFF && Result.HW[0] < 0) {
++			if ((Result.UW >> 16) == 0xFFFF && (wxInt16)(Result.UW & 0xFFFF) < 0) {
+ 				Result.W = ~Result.W + 1;
+ 			} else {
+ 				Result.W = ~Result.W;
+@@ -456,6 +456,16 @@ static void uc9_mtxcat ()
+ }
+ 
+ typedef struct  {
++#if defined(M64P_BIG_ENDIAN)
++  short sx;
++  short sy;
++  int   invw;
++  short xi;
++  short yi;
++  wxUint8 cc;
++  wxUint8 fog;
++  short wi;
++#else
+   short sy;
+   short sx;
+   int   invw;
+@@ -464,6 +474,7 @@ typedef struct  {
+   short wi;
+   wxUint8 fog;
+   wxUint8 cc;
++#endif
+ } zSortVDest;
+ 
+ static void uc9_mult_mpmtx ()
+diff --git a/src/Glitch64/OGLtextures.cpp b/src/Glitch64/OGLtextures.cpp
+index bf4d558..f4688de 100644
+--- a/src/Glitch64/OGLtextures.cpp
++++ b/src/Glitch64/OGLtextures.cpp
+@@ -425,10 +425,16 @@ grTexDownloadMipMap( GrChipID_t tmu,
+     height = width >> info->aspectRatioLog2;
+   }
+ 
++#if defined(M64P_BIG_ENDIAN)
++  // Mesa swaps red and blue in 16-bit textures on big-endian (seen on r600),
++  // so everything is converted to 32-bit RGBA below.
++  factor = -1;
++#else
+   if (!packed_pixels_support)
+     factor = -1;
+   else
+     factor = grTexFormat2GLPackedFmt(info->format, &gltexfmt, &glpixfmt, &glpackfmt);
++#endif
+ 
+   if (factor < 0) {
+ 
+@@ -504,7 +510,7 @@ grTexDownloadMipMap( GrChipID_t tmu,
+           unsigned int B = texel & 0x0000F800;
+           unsigned int G = texel & 0x000007E0;
+           unsigned int R = texel & 0x0000001F;
+-#if 0
++#if defined(M64P_BIG_ENDIAN)
+           /* accurate conversion */
+           ((unsigned int*)texture)[n] = 0xFF000000 | (R << 19) | ((R >> 2) << 16) | (G << 5) | ((G >> 9) << 8) | (B >> 8) | (B >> 13);
+ #else
+@@ -527,9 +533,9 @@ grTexDownloadMipMap( GrChipID_t tmu,
+           unsigned int B = texel & 0x00007C00;
+           unsigned int G = texel & 0x000003E0;
+           unsigned int R = texel & 0x0000001F;
+-#if 0
++#if defined(M64P_BIG_ENDIAN)
+           /* accurate conversion */
+-          ((unsigned int*)texture)[n] = A | (R << 19) | ((R >> 2) << 16) | (G << 6) | ((G >> 8) << 8) | (B >> 7) | (B >> 12);
++          ((unsigned int*)texture)[n] = A | (R << 19) | ((R >> 2) << 16) | (G << 6) | ((G >> 7) << 8) | (B >> 7) | (B >> 12);
+ #else
+           ((unsigned int*)texture)[n] = A | (R << 19) | (G << 6) | (B >> 7);
+ #endif
+@@ -566,7 +572,7 @@ grTexDownloadMipMap( GrChipID_t tmu,
+           unsigned int B = texel & 0x00000F00;
+           unsigned int G = texel & 0x000000F0;
+           unsigned int R = texel & 0x0000000F;
+-#if 0
++#if defined(M64P_BIG_ENDIAN)
+           /* accurate conversion */
+           ((unsigned int*)texture)[n] = (A << 16) | (A << 12) | (R << 20) | (R << 16) | (G << 8) | (G << 4) | (B >> 4) | (B >> 8);
+ #else
+@@ -652,7 +658,10 @@ grTexDownloadMipMap( GrChipID_t tmu,
+     break;
+   default:
+     if (glformat) {
+-      glTexImage2D(GL_TEXTURE_2D, 0, glformat, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture);
++#if defined(M64P_BIG_ENDIAN)
++      glformat = GL_RGBA8;
++#endif
++      glTexImage2D(GL_TEXTURE_2D, 0, glformat, width, height, 0, GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV, texture);
+     } else
+       glTexImage2D(GL_TEXTURE_2D, 0, gltexfmt, width, height, 0, glpixfmt, glpackfmt, info->data);
+   }

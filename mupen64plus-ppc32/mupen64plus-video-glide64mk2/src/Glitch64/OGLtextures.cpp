@@ -425,10 +425,16 @@ grTexDownloadMipMap( GrChipID_t tmu,
     height = width >> info->aspectRatioLog2;
   }
 
+#if defined(M64P_BIG_ENDIAN)
+  // Mesa swaps red and blue in 16-bit textures on big-endian (seen on r600),
+  // so everything is converted to 32-bit RGBA below.
+  factor = -1;
+#else
   if (!packed_pixels_support)
     factor = -1;
   else
     factor = grTexFormat2GLPackedFmt(info->format, &gltexfmt, &glpixfmt, &glpackfmt);
+#endif
 
   if (factor < 0) {
 
@@ -504,7 +510,7 @@ grTexDownloadMipMap( GrChipID_t tmu,
           unsigned int B = texel & 0x0000F800;
           unsigned int G = texel & 0x000007E0;
           unsigned int R = texel & 0x0000001F;
-#if 0
+#if defined(M64P_BIG_ENDIAN)
           /* accurate conversion */
           ((unsigned int*)texture)[n] = 0xFF000000 | (R << 19) | ((R >> 2) << 16) | (G << 5) | ((G >> 9) << 8) | (B >> 8) | (B >> 13);
 #else
@@ -527,9 +533,9 @@ grTexDownloadMipMap( GrChipID_t tmu,
           unsigned int B = texel & 0x00007C00;
           unsigned int G = texel & 0x000003E0;
           unsigned int R = texel & 0x0000001F;
-#if 0
+#if defined(M64P_BIG_ENDIAN)
           /* accurate conversion */
-          ((unsigned int*)texture)[n] = A | (R << 19) | ((R >> 2) << 16) | (G << 6) | ((G >> 8) << 8) | (B >> 7) | (B >> 12);
+          ((unsigned int*)texture)[n] = A | (R << 19) | ((R >> 2) << 16) | (G << 6) | ((G >> 7) << 8) | (B >> 7) | (B >> 12);
 #else
           ((unsigned int*)texture)[n] = A | (R << 19) | (G << 6) | (B >> 7);
 #endif
@@ -566,7 +572,7 @@ grTexDownloadMipMap( GrChipID_t tmu,
           unsigned int B = texel & 0x00000F00;
           unsigned int G = texel & 0x000000F0;
           unsigned int R = texel & 0x0000000F;
-#if 0
+#if defined(M64P_BIG_ENDIAN)
           /* accurate conversion */
           ((unsigned int*)texture)[n] = (A << 16) | (A << 12) | (R << 20) | (R << 16) | (G << 8) | (G << 4) | (B >> 4) | (B >> 8);
 #else
@@ -652,7 +658,10 @@ grTexDownloadMipMap( GrChipID_t tmu,
     break;
   default:
     if (glformat) {
-      glTexImage2D(GL_TEXTURE_2D, 0, glformat, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture);
+#if defined(M64P_BIG_ENDIAN)
+      glformat = GL_RGBA8;
+#endif
+      glTexImage2D(GL_TEXTURE_2D, 0, glformat, width, height, 0, GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV, texture);
     } else
       glTexImage2D(GL_TEXTURE_2D, 0, gltexfmt, width, height, 0, glpixfmt, glpackfmt, info->data);
   }

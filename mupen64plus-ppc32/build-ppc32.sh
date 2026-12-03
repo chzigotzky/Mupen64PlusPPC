@@ -1,8 +1,8 @@
 #!/bin/sh
-# Baut mupen64plus (core, ui-console, audio-sdl, input-sdl, rsp-hle), Rice und GLideN64
+# Baut mupen64plus (core, ui-console, audio-sdl, input-sdl, rsp-hle), Rice, Glide64mk2 und GLideN64
 # fuer 32-bit PowerPC Linux ohne AltiVec.
 #
-#  Cross (im Container):  ./build-ppc32.sh [core|rsp-hle|audio-sdl|input-sdl|ui-console|video-rice|gliden64|gtk64]
+#  Cross (im Container):  ./build-ppc32.sh [core|rsp-hle|audio-sdl|input-sdl|ui-console|video-rice|video-glide64mk2|gliden64|gtk64]
 #  Nativ auf PPC-Linux:   NATIVE=1 ./build-ppc32.sh        (Ergebnis in ./install/usr/local)
 #                         NATIVE=1 PREFIX=/usr OUT=/ ./build-ppc32.sh   (direkt ins System, als root)
 #  Optionen: PPC_CPU_FLAGS="-mcpu=e5500 -mno-altivec"  JOBS=4  OUT=<dir>  PREFIX=<prefix>
@@ -41,13 +41,17 @@ MAKEARGS="HOST_CPU=$HOST CROSS_COMPILE=$CROSS_COMPILE PREFIX=${PREFIX:-/usr/loca
   INSTALL_STRIP_FLAG=$STRIPFLAG"
 APIDIR=$TOP/mupen64plus-core/src/api
 only=${1:-all}
-for p in core rsp-hle audio-sdl input-sdl ui-console video-rice; do
+for p in core rsp-hle audio-sdl input-sdl ui-console video-rice video-glide64mk2; do
   [ "$only" = all ] || [ "$only" = "$p" ] || continue
   [ -d "$TOP/mupen64plus-$p" ] || continue
   echo "===== mupen64plus-$p ====="
   EXTRA=
-  # Rice sucht SDL ueber sdl2-config, das es im Cross-Sysroot nicht gibt
-  [ "$p" = video-rice ] && EXTRA="SDL_CFLAGS=\"$(pkg-config --cflags sdl2)\" SDL_LDLIBS=\"$(pkg-config --libs sdl2)\""
+  # Rice und Glide64mk2 suchen SDL ueber sdl2-config, das es im Cross-Sysroot nicht gibt
+  case "$p" in
+    video-rice|video-glide64mk2) EXTRA="SDL_CFLAGS=\"$(pkg-config --cflags sdl2)\" SDL_LDLIBS=\"$(pkg-config --libs sdl2)\"" ;;
+  esac
+  # GlideHQ (Texturfilter, Hi-Res-Texturen) ist nicht auf Big-Endian portiert
+  [ "$p" = video-glide64mk2 ] && EXTRA="$EXTRA HIRES=0 OPTFLAGS=-O3"
   # Kern komplett neu bauen, wenn sich Dynarec-Schalter oder CPU-Flags geaendert haben
   # (make erkennt geaenderte Optionen nicht; alte Objekte ohne -DDYNAREC fallen still auf den Interpreter zurueck)
   if [ "$p" = core ]; then

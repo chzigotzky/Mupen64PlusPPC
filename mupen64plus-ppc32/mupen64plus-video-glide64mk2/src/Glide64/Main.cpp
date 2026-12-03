@@ -998,7 +998,7 @@ void guLoadTextures ()
 #ifdef __VISUALC__
     cur = _byteswap_ulong(~*(data++));
 #else
-    cur = ~*(data++);
+    cur = ~LE32(*data); data++;
     cur = ((cur&0xFF)<<24)|(((cur>>8)&0xFF)<<16)|(((cur>>16)&0xFF)<<8)|((cur>>24)&0xFF);
 #endif
 
@@ -1033,7 +1033,7 @@ void guLoadTextures ()
   // Conversion: [16-bit 1555 (swapped) --> 16-bit 1555]
   for (i=0; i<0x200; i++)
   {
-    cur = *(data++);
+    cur = LE32(*data); data++;
     *(tex16++) = (wxUint16)(((cur&0x000000FF)<<8)|((cur&0x0000FF00)>>8));
     *(tex16++) = (wxUint16)(((cur&0x00FF0000)>>8)|((cur&0xFF000000)>>24));
   }

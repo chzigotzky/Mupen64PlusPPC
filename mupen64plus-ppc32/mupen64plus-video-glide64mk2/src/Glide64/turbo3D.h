@@ -44,13 +44,28 @@
 /******************Turbo3D microcode*************************/
 
 struct t3dGlobState {
+#if defined(M64P_BIG_ENDIAN)
+  wxUint16		perspNorm;
+  wxUint16		pad0;
+#else
   wxUint16		pad0;
   wxUint16		perspNorm;
+#endif
   wxUint32		flag;
   wxUint32		othermode0;
   wxUint32		othermode1;
   wxUint32		segBases[16];
   /* the viewport to use */
+#if defined(M64P_BIG_ENDIAN)
+  short     vsacle0;
+  short     vsacle1;
+  short     vsacle2;
+  short     vsacle3;
+  short     vtrans0;
+  short     vtrans1;
+  short     vtrans2;
+  short     vtrans3;
+#else
   short     vsacle1;
   short     vsacle0;
   short     vsacle3;
@@ -59,16 +74,24 @@ struct t3dGlobState {
   short     vtrans0;
   short     vtrans3;
   short     vtrans2;
+#endif
   wxUint32  rdpCmds;
 };
 
 struct t3dState {
     wxUint32	renderState;	/* render state */
     wxUint32	textureState;	/* texture state */
+#if defined(M64P_BIG_ENDIAN)
+    wxUint8	vtxCount;	/* how many verts? */
+    wxUint8	vtxV0;		/* where to load verts? */
+    wxUint8	triCount;	/* how many tris? */
+    wxUint8	flag;
+#else
     wxUint8	flag;
     wxUint8	triCount;	/* how many tris? */
     wxUint8	vtxV0;		/* where to load verts? */
     wxUint8	vtxCount;	/* how many verts? */
+#endif
     wxUint32	rdpCmds;	/* ptr (segment address) to RDP DL */
     wxUint32	othermode0;
     wxUint32	othermode1;
@@ -76,7 +99,11 @@ struct t3dState {
 
 
 struct t3dTriN{
+#if defined(M64P_BIG_ENDIAN)
+   wxUint8	v0, v1, v2, flag;	/* flag is which one for flat shade */
+#else
    wxUint8	flag, v2, v1, v0;	/* flag is which one for flat shade */
+#endif
 };
 
 

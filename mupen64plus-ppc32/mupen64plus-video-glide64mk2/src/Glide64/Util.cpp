@@ -1811,6 +1811,16 @@ void update_scissor ()
 
 typedef struct
 {
+#if defined(M64P_BIG_ENDIAN)
+  unsigned short	c1_m1a:2;
+  unsigned short	c2_m1a:2;
+  unsigned short	c1_m1b:2;
+  unsigned short	c2_m1b:2;
+  unsigned short	c1_m2a:2;
+  unsigned short	c2_m2a:2;
+  unsigned short	c1_m2b:2;
+  unsigned short	c2_m2b:2;
+#else
   unsigned int	c2_m2b:2;
   unsigned int	c1_m2b:2;
   unsigned int	c2_m2a:2;
@@ -1819,6 +1829,7 @@ typedef struct
   unsigned int	c1_m1b:2;
   unsigned int	c2_m1a:2;
   unsigned int	c1_m1a:2;
+#endif
 } rdp_blender_setting;
 
 void update ()

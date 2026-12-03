@@ -171,6 +171,10 @@ endif
 ifeq ($(BIG_ENDIAN), 1)
   CFLAGS += -DM64P_BIG_ENDIAN
 endif
+# vertex normals and light directions are read through plain "char"
+ifeq ($(CPU), PPC)
+  CFLAGS += -fsigned-char
+endif
 
 # tweak flags for 32-bit build on 64-bit system
 ifeq ($(ARCH_DETECTED), 64BITS_32)

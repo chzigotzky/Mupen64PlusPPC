@@ -54,6 +54,14 @@ static void uc7_colorbase ()
 
 typedef struct 
 {
+#if defined(M64P_BIG_ENDIAN)
+	short x;
+	short y;
+	short z;
+	wxUint16 idx;
+	short s;
+	short t;
+#else
 	short y;
 	short x;
 	wxUint16 idx;
@@ -62,6 +70,7 @@ typedef struct
 
 	short t;
 	short s;
+#endif
 
 } vtx_uc7;
 
@@ -134,16 +143,16 @@ static void uc7_vertex ()
     if (v->y > v->w) v->scr_off |= 8;
     if (v->w < 0.1f) v->scr_off |= 16;
 
-	wxUint8 *color = &gfx.RDRAM[pd_col_addr + (vertex->idx & 0xff)];
+	const wxUint32 color = pd_col_addr + (vertex->idx & 0xff);
 
-    v->a = color[0];
+    v->a = gfx.RDRAM[BYTEADDR(color+3)];
 	CalculateFog (v);
 
     if (rdp.geom_mode & 0x00020000)
     {
-      v->vec[0] = (char)color[3];
-      v->vec[1] = (char)color[2];
-      v->vec[2] = (char)color[1];
+      v->vec[0] = (char)gfx.RDRAM[BYTEADDR(color+0)];
+      v->vec[1] = (char)gfx.RDRAM[BYTEADDR(color+1)];
+      v->vec[2] = (char)gfx.RDRAM[BYTEADDR(color+2)];
 
       if (rdp.geom_mode & 0x80000) 
       {
@@ -166,9 +175,9 @@ static void uc7_vertex ()
     }
     else
     {
-      v->r = color[3];
-      v->g = color[2];
-      v->b = color[1];
+      v->r = gfx.RDRAM[BYTEADDR(color+0)];
+      v->g = gfx.RDRAM[BYTEADDR(color+1)];
+      v->b = gfx.RDRAM[BYTEADDR(color+2)];
     }
 #ifdef EXTREME_LOGGING
     FRDP ("v%d - x: %f, y: %f, z: %f, w: %f, u: %f, v: %f\n", i>>4, v->x, v->y, v->z, v->w, v->ou, v->ov);

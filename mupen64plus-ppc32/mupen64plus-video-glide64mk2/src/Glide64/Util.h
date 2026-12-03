@@ -103,7 +103,28 @@ static inline uint32_t bswap32(uint32_t val)
 }
 #endif
 
-#define ALOWORD(x)   (*((uint16_t*)&(x)))   // low word
+// Endian helpers for the texture code. rdp.tmem always holds the N64 (big-endian)
+// byte order. Textures are stored as arrays of native 8/16/32-bit texels.
+//  TMEM32(x)   32-bit word read from tmem -> value (and back)
+//  LE32(x)     32-bit word whose lowest byte is the first one in memory
+//  TEX2X16(x)  store two 16-bit texels, first texel in the low half of x
+//  TEX4X8(x)   store four 8-bit texels, first texel in the low byte of x
+//  IA2X16(x)   two intensity/alpha byte pairs from tmem -> two native A<<8|I texels
+#if defined(M64P_BIG_ENDIAN)
+  #define ALOWORD(x)   (((uint16_t*)&(x))[1])   // low word of a 32-bit variable
+  #define TMEM32(x)    ((uint32_t)(x))
+  #define LE32(x)      bswap32(x)
+  #define TEX2X16(x)   __ROR__((uint32_t)(x), 16)
+  #define TEX4X8(x)    bswap32(x)
+  #define IA2X16(x)    ((((x) & 0x00FF00FF) << 8) | (((x) >> 8) & 0x00FF00FF))
+#else
+  #define ALOWORD(x)   (*((uint16_t*)&(x)))   // low word
+  #define TMEM32(x)    bswap32(x)
+  #define LE32(x)      (x)
+  #define TEX2X16(x)   (x)
+  #define TEX4X8(x)    (x)
+  #define IA2X16(x)    (x)
+#endif
 
 template<class T> static inline T __ROR__(T value, unsigned int count)
 {

@@ -67,7 +67,7 @@ static int Calc_invw (int w) {
 	} else {
 		if (Result.W < 0) {
 			neg = TRUE;
-			if (Result.UHW[1] == 0xFFFF && Result.HW[0] < 0) {
+			if ((Result.UW >> 16) == 0xFFFF && (wxInt16)(Result.UW & 0xFFFF) < 0) {
 				Result.W = ~Result.W + 1;
 			} else {
 				Result.W = ~Result.W;
@@ -456,6 +456,16 @@ static void uc9_mtxcat ()
 }
 
 typedef struct  {
+#if defined(M64P_BIG_ENDIAN)
+  short sx;
+  short sy;
+  int   invw;
+  short xi;
+  short yi;
+  wxUint8 cc;
+  wxUint8 fog;
+  short wi;
+#else
   short sy;
   short sx;
   int   invw;
@@ -464,6 +474,7 @@ typedef struct  {
   short wi;
   wxUint8 fog;
   wxUint8 cc;
+#endif
 } zSortVDest;
 
 static void uc9_mult_mpmtx ()

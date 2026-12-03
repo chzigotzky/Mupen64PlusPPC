@@ -177,6 +177,23 @@ unter `qemu-ppc` mit dem Root-Dateisystem aus dem Image `m64p-ppc-run`. Ein Save
 für jede umgewandelte Textur eine Prüfsumme aus. Mario Kart 64, Fahrerauswahl und Rennen: alle Prüfsummen
 identisch.
 
+## Glide64mk2-Video-Plugin (Big-Endian-Port)
+
+Start mit `--gfx mupen64plus-video-glide64mk2`, in GTK64 über den Reiter Plugins. Einzeln bauen:
+`NATIVE=1 ./build-ppc32.sh video-glide64mk2`. `MESA_*_OVERRIDE` sollte nicht nötig sein (OpenGL 2.x).
+
+| Grenze | Lösung |
+|---|---|
+| Texturlader und -konverter (aus x86-Assembler entstanden) | `TMEM32`/`LE32`/`TEX2X16`/`TEX4X8`/`IA2X16` in `src/Glide64/Util.h`; Texturen liegen als native 8/16/32-Bit-Texel vor |
+| Structs und feste Byte-Offsets über RDRAM (Diddy Kong Racing, Perfect Dark, ZSort, Turbo3D, Texrect-Erkennung) | BE-Varianten bzw. `BYTEADDR`/`SHORTADDR` |
+| Blender-Bitfeld (Nebel), eingebaute Schrift und Cursor | BE-Variante bzw. `LE32` |
+| 16-Bit-Texturformate: Mesa vertauscht auf BE Rot/Blau | alle Texturen werden als RGBA8 hochgeladen |
+| `char` ist auf PPC unsigned | `-fsigned-char` |
+
+GlideHQ (Texturfilter, Hi-Res-Texturpakete) ist nicht portiert und wird mit `HIRES=0` weggelassen.
+Geprüft mit Mario Kart 64 (Titel, Fahrerauswahl, Rennen) im Vergleich zu x86. Die Microcodes von Diddy Kong
+Racing, Perfect Dark, ZSort und Turbo3D sind umgestellt, aber ohne passendes Spiel nicht getestet.
+
 ## Dynamischer Recompiler (experimentell)
 
 Für 32-bit PowerPC gibt es ein neues Backend für den `new_dynarec` (Ari64) in

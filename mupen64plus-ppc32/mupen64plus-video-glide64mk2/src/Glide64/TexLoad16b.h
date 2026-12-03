@@ -62,16 +62,16 @@ static inline void load16bRGBA(uint8_t *src, uint8_t *dst, int wid_64, int heigh
     v9 = wid_64;
     do
     {
-      v10 = bswap32(*v6);
-      v11 = bswap32(v6[1]);
+      v10 = TMEM32(*v6);
+      v11 = TMEM32(v6[1]);
       ALOWORD(v10) = __ROR__((uint16_t)v10, 1);
       ALOWORD(v11) = __ROR__((uint16_t)v11, 1);
       v10 = __ROR__(v10, 16);
       v11 = __ROR__(v11, 16);
       ALOWORD(v10) = __ROR__((uint16_t)v10, 1);
       ALOWORD(v11) = __ROR__((uint16_t)v11, 1);
-      *v7 = v10;
-      v7[1] = v11;
+      *v7 = TEX2X16(v10);
+      v7[1] = TEX2X16(v11);
       v6 += 2;
       v7 += 2;
       --v9;
@@ -85,16 +85,16 @@ static inline void load16bRGBA(uint8_t *src, uint8_t *dst, int wid_64, int heigh
     v14 = wid_64;
     do
     {
-      v15 = bswap32(v12[1]);
-      v16 = bswap32(*v12);
+      v15 = TMEM32(v12[1]);
+      v16 = TMEM32(*v12);
       ALOWORD(v15) = __ROR__((uint16_t)v15, 1);
       ALOWORD(v16) = __ROR__((uint16_t)v16, 1);
       v15 = __ROR__(v15, 16);
       v16 = __ROR__(v16, 16);
       ALOWORD(v15) = __ROR__((uint16_t)v15, 1);
       ALOWORD(v16) = __ROR__((uint16_t)v16, 1);
-      *v13 = v15;
-      v13[1] = v16;
+      *v13 = TEX2X16(v15);
+      v13[1] = TEX2X16(v16);
       v12 += 2;
       v13 += 2;
       --v14;
@@ -131,8 +131,8 @@ static inline void load16bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
     do
     {
       v10 = v6[1];
-      *v7 = *v6;
-      v7[1] = v10;
+      *v7 = IA2X16(*v6);
+      v7[1] = IA2X16(v10);
       v6 += 2;
       v7 += 2;
       --v9;
@@ -147,8 +147,8 @@ static inline void load16bIA(uint8_t *src, uint8_t *dst, int wid_64, int height,
     do
     {
       v14 = *v11;
-      *v12 = v11[1];
-      v12[1] = v14;
+      *v12 = IA2X16(v11[1]);
+      v12[1] = IA2X16(v14);
       v11 += 2;
       v12 += 2;
       --v13;

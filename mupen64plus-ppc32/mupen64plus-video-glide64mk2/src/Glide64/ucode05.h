@@ -208,9 +208,9 @@ static void uc5_tridma ()
   for (int i=0; i<num; i++)
   {
     start = i << 4;
-    v0 = gfx.RDRAM[addr+start];
-    v1 = gfx.RDRAM[addr+start+1];
-    v2 = gfx.RDRAM[addr+start+2];
+    v0 = gfx.RDRAM[BYTEADDR((addr+start)^3)];
+    v1 = gfx.RDRAM[BYTEADDR((addr+start+1)^3)];
+    v2 = gfx.RDRAM[BYTEADDR((addr+start+2)^3)];
 
     FRDP("tri #%d - %d, %d, %d\n", rdp.tri_n, v0, v1, v2);
 
@@ -220,7 +220,7 @@ static void uc5_tridma ()
         &rdp.vtx[v2]
     };
 
-    flags = gfx.RDRAM[addr+start+3];
+    flags = gfx.RDRAM[BYTEADDR((addr+start+3)^3)];
 
     if (flags & 0x40) { // no cull
       rdp.flags &= ~CULLMASK;
@@ -239,12 +239,12 @@ static void uc5_tridma ()
     }
     start += 4;
 
-    v[0]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 5] / 32.0f;
-    v[0]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 4] / 32.0f;
-    v[1]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 3] / 32.0f;
-    v[1]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 2] / 32.0f;
-    v[2]->ou = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 1] / 32.0f;
-    v[2]->ov = (float)((short*)gfx.RDRAM)[((addr+start) >> 1) + 0] / 32.0f;
+    v[0]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 5)^1)] / 32.0f;
+    v[0]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 4)^1)] / 32.0f;
+    v[1]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 3)^1)] / 32.0f;
+    v[1]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 2)^1)] / 32.0f;
+    v[2]->ou = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 1)^1)] / 32.0f;
+    v[2]->ov = (float)((short*)gfx.RDRAM)[SHORTADDR((((addr+start) >> 1) + 0)^1)] / 32.0f;
 
     v[0]->uv_calculated = 0xFFFFFFFF;
     v[1]->uv_calculated = 0xFFFFFFFF;
